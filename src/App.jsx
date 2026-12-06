@@ -62,6 +62,18 @@ function buildDefaultProgress() {
   };
 }
 
+const fullScreenShellStyle = {
+  width: '100%',
+  maxWidth: '100%',
+  minHeight: '100dvh',
+  margin: 0,
+  borderRadius: 0,
+  boxSizing: 'border-box',
+  paddingLeft: 'clamp(14px, 3vw, 40px)',
+  paddingRight: 'clamp(14px, 3vw, 40px)',
+  paddingBottom: 36
+};
+
 export default function App() {
   const [user, setUser] = useState(null);
   const [authMode, setAuthMode] = useState('login');
