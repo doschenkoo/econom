@@ -25,15 +25,16 @@ import {
   FileText,
   Briefcase,
   ClipboardCheck,
+  Delete,
 } from 'lucide-react';
 
 const STORAGE_KEY = 'econ_user_v3';
 const LEGACY_STORAGE_KEY = 'econ_user';
-const INTRO_UNLOCKED_KEY = 'econ_nani_intro_unlocked_v1';
-const GATE_PASSWORDS = ['1234', 'nani', 'нані'];
+const INTRO_UNLOCKED_KEY = 'econ_nani_intro_unlocked_v2';
+const GATE_PASSWORD = '0984';
 
-const GIRL_SPRITE_URL =
-  'https://cdn.corenexis.com/i/2178226119/96CFC12B-93B8-4F60-8CCC-28E9FB7E8A2E_IMG_8746.jpeg';
+const CAT_SPRITE_URL =
+  'https://cdn.corenexis.com/i/2178226119/486C741F-689B-4B5C-ACBF-2DF197621FBA_IMG_8730.jpeg';
 
 const AVATAR_PRESETS = [
   { id: 'av-lavender', label: 'Лаванда', emoji: '🎓', bg: 'bg-[#FFE3F4] text-[#2A1B24]' },
@@ -966,15 +967,17 @@ function PinkWaveBackdrop() {
   );
 }
 
-function GirlCharacter({ className = 'w-44 h-44' }) {
+function HeadBobbingCat({ className = 'w-24 h-24' }) {
   return (
-    <div
-      className={`${className} rounded-[32px] bg-[#FDFBF6]/95 border-2 border-[#2B1F27] shadow-[0_12px_30px_rgba(43,31,39,0.14)] p-2.5 flex items-center justify-center overflow-hidden`}
-    >
+    <div className={`${className} flex items-center justify-center select-none pointer-events-none`}>
       <img
-        src={GIRL_SPRITE_URL}
-        alt="Нані"
-        className="w-full h-full object-contain rounded-[24px] select-none pointer-events-none"
+        src={CAT_SPRITE_URL}
+        alt="Кіт Нані"
+        style={{
+          transformOrigin: '50% 65%',
+          animation: 'naniCatHeadSwing 1.8s ease-in-out infinite',
+        }}
+        className="w-full h-full object-contain rounded-2xl"
       />
     </div>
   );
@@ -982,11 +985,11 @@ function GirlCharacter({ className = 'w-44 h-44' }) {
 
 function SpeechBubble({ text }) {
   return (
-    <div className="relative bg-white border-2 border-[#2B1F27] rounded-2xl px-4 py-2.5 shadow-[0_8px_20px_rgba(43,31,39,0.12)] text-sm sm:text-base font-extrabold text-[#2B1F27] whitespace-nowrap">
+    <div className="relative bg-white border-2 border-[#2B1F27] rounded-xl px-4 py-2 shadow-[0_6px_16px_rgba(43,31,39,0.12)] text-sm sm:text-base font-extrabold text-[#2B1F27] whitespace-nowrap">
       <span>{text}</span>
       <span
         aria-hidden="true"
-        className="block w-3.5 h-3.5 bg-white border-r-2 border-b-2 border-[#2B1F27] rotate-45 mx-auto -mb-4 mt-1.5"
+        className="block w-3 h-3 bg-white border-r-2 border-b-2 border-[#2B1F27] rotate-45 mx-auto -mb-3.5 mt-1"
       />
     </div>
   );
@@ -994,7 +997,7 @@ function SpeechBubble({ text }) {
 
 export default function App() {
   const [introStage, setIntroStage] = useState('greeting');
-  const [gatePassword, setGatePassword] = useState('');
+  const [pinDigits, setPinDigits] = useState([]);
   const [gateError, setGateError] = useState('');
 
   const [user, setUser] = useState(null);
@@ -1064,7 +1067,7 @@ export default function App() {
     if (introStage !== 'moving-left') return;
     const timer = setTimeout(() => {
       setIntroStage('password-gate');
-    }, 950);
+    }, 750);
     return () => clearTimeout(timer);
   }, [introStage]);
 
@@ -1074,43 +1077,26 @@ export default function App() {
     }
   };
 
-  const handleGateSubmit = async (e) => {
-    e.preventDefault();
+  const handlePinDigitClick = (digit) => {
     setGateError('');
-    const entered = gatePassword.trim();
-    if (!entered) {
-      setGateError('Введіть пароль, щоб увійти далі.');
-      return;
-    }
+    setPinDigits((prev) => (prev.length < 4 ? [...prev, digit] : prev));
+  };
 
-    const matchesPreset = GATE_PASSWORDS.some(
-      (p) => p.toLowerCase() === entered.toLowerCase()
-    );
-    const matchesSavedUser =
-      Boolean(user?.password) && entered === String(user.password);
+  const handlePinBackspace = () => {
+    setGateError('');
+    setPinDigits((prev) => prev.slice(0, -1));
+  };
 
-    let matchesSupabaseProfile = false;
-    if (!matchesPreset && !matchesSavedUser) {
-      try {
-        const { data } = await supabase
-          .from('profiles')
-          .select('id')
-          .eq('password', entered)
-          .limit(1);
-        if (Array.isArray(data) && data.length > 0) {
-          matchesSupabaseProfile = true;
-        }
-      } catch (_) {
-        // Fallback to local/preset password check
-      }
-    }
-
-    if (matchesPreset || matchesSavedUser || matchesSupabaseProfile) {
+  const handlePinSubmit = () => {
+    const code = pinDigits.join('');
+    if (code === GATE_PASSWORD) {
       sessionStorage.setItem(INTRO_UNLOCKED_KEY, '1');
       setIntroStage('unlocked');
-      setGatePassword('');
+      setPinDigits([]);
+      setGateError('');
     } else {
-      setGateError('Невірний пароль. Спробуйте ще раз (наприклад: 1234).');
+      setGateError('Невірний пароль.');
+      setPinDigits([]);
     }
   };
 
@@ -1626,7 +1612,6 @@ export default function App() {
     );
   };
 
-  // Обов'язковий вступний сценарій при заході на сайт
   if (introStage !== 'unlocked') {
     const isGreeting = introStage === 'greeting';
     const isMovingLeft = introStage === 'moving-left';
@@ -1639,79 +1624,116 @@ export default function App() {
           isGreeting ? 'cursor-pointer select-none' : ''
         }`}
       >
+        <style>{`
+          @keyframes naniCatHeadSwing {
+            0%, 100% { transform: rotate(-11deg); }
+            50% { transform: rotate(11deg); }
+          }
+        `}</style>
+
         <PinkWaveBackdrop />
 
         <div
-          className={`relative z-10 w-full max-w-2xl flex flex-col items-center transition-all duration-700 ease-in-out ${
-            isGate ? 'justify-start pt-4 sm:pt-8 gap-5' : 'justify-center gap-4'
+          className={`relative z-10 w-full max-w-md flex flex-col items-center transition-all duration-700 ease-in-out ${
+            isGate ? 'gap-4' : 'gap-0'
           }`}
         >
           <div
-            className={`flex flex-col items-center transition-all duration-700 ease-in-out ${
-              isGreeting
-                ? 'translate-x-0 translate-y-0 scale-100'
-                : isMovingLeft
-                ? '-translate-x-24 sm:-translate-x-44 translate-y-2 scale-95'
-                : '-translate-x-24 sm:-translate-x-48 -translate-y-2 scale-90'
+            className={`w-full bg-[#FDFBF6]/95 border border-[#2B1F27]/20 rounded-[28px] p-6 sm:p-7 shadow-[0_12px_32px_rgba(43,31,39,0.12)] flex flex-col items-center transition-all duration-700 ease-in-out ${
+              isMovingLeft ? '-translate-x-10' : 'translate-x-0'
             }`}
           >
-            {(isMovingLeft || isGate) && (
-              <div className="mb-2">
+            <div className="bg-[#F9C8E4]/90 text-[#2B1F27] text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full mb-4">
+              ПІДГОТОВКА · 90 ПИТАНЬ
+            </div>
+
+            {isGate && (
+              <div className="mb-1.5">
                 <SpeechBubble text="введи пароль" />
               </div>
             )}
-            <GirlCharacter className="w-40 h-40 sm:w-48 sm:h-48" />
+
+            <HeadBobbingCat className="w-24 h-24 sm:w-28 sm:h-28 mb-2" />
+
+            {isGreeting && (
+              <div className="text-center space-y-1 mt-1">
+                <p className="text-xl sm:text-2xl font-extrabold text-[#2B1F27] lowercase">
+                  привіт від нані!
+                </p>
+                <p className="text-xs sm:text-sm font-medium text-[#2B1F27]/70 lowercase">
+                  (натисніть на екран)
+                </p>
+              </div>
+            )}
           </div>
 
-          {isGreeting && (
-            <div className="text-center bg-[#FDFBF6]/95 border-2 border-[#2B1F27] rounded-[28px] px-7 py-5 shadow-[0_12px_30px_rgba(43,31,39,0.12)] space-y-1.5">
-              <p className="text-2xl sm:text-3xl font-extrabold text-[#2B1F27] lowercase">
-                привіт від нані!
-              </p>
-              <p className="text-sm sm:text-base font-semibold text-[#2B1F27]/75 lowercase">
-                (натисни на екран)
-              </p>
-            </div>
-          )}
-
           {isGate && (
-            <div className="w-full max-w-md bg-[#FDFBF6]/95 border-2 border-[#2B1F27] rounded-[28px] p-6 sm:p-7 shadow-[0_14px_34px_rgba(43,31,39,0.14)] space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider bg-[#F9C8E4] text-[#2B1F27] px-3 py-1 rounded-full">
-                  <Lock className="w-3.5 h-3.5" />
-                  <span>Вхід за паролем</span>
-                </span>
-                <span className="text-xs font-semibold text-[#2B1F27]/65">
-                  пароль: 1234
-                </span>
+            <div className="w-full bg-[#FDFBF6]/95 border border-[#2B1F27]/20 rounded-[28px] p-6 shadow-[0_12px_32px_rgba(43,31,39,0.12)] space-y-5">
+              <div className="text-center space-y-3">
+                <p className="text-sm font-bold text-[#2B1F27]">
+                  Введіть 4-значний пароль
+                </p>
+                <div className="flex items-center justify-center gap-3">
+                  {[0, 1, 2, 3].map((slot) => {
+                    const filled = slot < pinDigits.length;
+                    return (
+                      <div
+                        key={slot}
+                        className={`w-12 h-14 rounded-2xl border-2 flex items-center justify-center text-xl font-extrabold transition ${
+                          filled
+                            ? 'bg-[#F9C8E4]/60 border-[#2B1F27] text-[#2B1F27]'
+                            : 'bg-[#FDFBF6] border-[#2B1F27]/20 text-transparent'
+                        }`}
+                      >
+                        {filled ? '•' : '0'}
+                      </div>
+                    );
+                  })}
+                </div>
+                {gateError && (
+                  <p className="text-xs font-bold text-[#2B1F27] bg-[#F9C8E4] rounded-xl py-1.5 px-3 inline-block">
+                    {gateError}
+                  </p>
+                )}
               </div>
 
-              <h1 className="text-xl font-extrabold text-[#2B1F27] lowercase">
-                введи пароль, щоб зайти далі
-              </h1>
+              <div className="grid grid-cols-3 gap-2.5">
+                {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((digit) => (
+                  <button
+                    key={digit}
+                    type="button"
+                    onClick={() => handlePinDigitClick(digit)}
+                    className="h-12 rounded-2xl bg-white hover:bg-[#FFE3F4] border border-[#2B1F27]/15 text-lg font-extrabold text-[#2B1F27] transition cursor-pointer"
+                  >
+                    {digit}
+                  </button>
+                ))}
 
-              {gateError && (
-                <div className="rounded-2xl bg-[#F9C8E4] border border-[#2B1F27]/20 px-4 py-2.5 text-sm font-semibold text-[#2B1F27]">
-                  {gateError}
-                </div>
-              )}
-
-              <form onSubmit={handleGateSubmit} className="space-y-3.5">
-                <input
-                  type="password"
-                  autoFocus
-                  value={gatePassword}
-                  onChange={(e) => setGatePassword(e.target.value)}
-                  placeholder="Введи пароль..."
-                  className="w-full rounded-2xl border-2 border-[#2B1F27]/25 focus:border-[#2B1F27] bg-white px-4 py-3 text-sm font-semibold text-[#2B1F27] focus:outline-none"
-                />
                 <button
-                  type="submit"
-                  className="w-full rounded-2xl bg-[#2B1F27] hover:bg-[#42323C] text-[#FDFBF6] font-bold py-3 px-4 text-sm transition cursor-pointer"
+                  type="button"
+                  onClick={handlePinBackspace}
+                  aria-label="Видалити"
+                  className="h-12 rounded-2xl bg-white hover:bg-[#FFE3F4] border border-[#2B1F27]/15 flex items-center justify-center text-[#2B1F27] transition cursor-pointer"
                 >
-                  Підтвердити та зайти →
+                  <Delete className="w-5 h-5" />
                 </button>
-              </form>
+
+                <button
+                  type="button"
+                  onClick={() => handlePinDigitClick('0')}
+                  className="h-12 rounded-2xl bg-white hover:bg-[#FFE3F4] border border-[#2B1F27]/15 text-lg font-extrabold text-[#2B1F27] transition cursor-pointer"
+                >
+                  0
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handlePinSubmit}
+                  className="h-12 rounded-2xl bg-[#2B1F27] hover:bg-[#42323C] text-sm font-extrabold text-[#FDFBF6] transition cursor-pointer"
+                >
+                  OK
+                </button>
+              </div>
             </div>
           )}
         </div>
