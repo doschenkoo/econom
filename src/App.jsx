@@ -3,7 +3,7 @@ import { supabase } from './supabaseClient';
 import { QUESTIONS, TERMS, SITUATIONS } from './data/examData';
 import {
   BookOpen, GraduationCap, Search, ArrowLeft, LogOut,
-  Sparkles, Brain, Gamepad2, Layers, CheckCircle2, RotateCcw, ChevronDown
+  Sparkles, Brain, Gamepad2, Layers, CheckCircle2, RotateCcw, ChevronDown, Lightbulb
 } from 'lucide-react';
 
 function checkSimilarity(userText, targetText) {
@@ -15,6 +15,18 @@ function checkSimilarity(userText, targetText) {
   const matches = targetWords.filter(w => userWords.some(uw => uw.includes(w.slice(0, 5))));
   return Math.min(100, Math.round((matches.length / Math.max(1, targetWords.length * 0.45)) * 100));
 }
+
+const fullScreenShellStyle = {
+  width: '100%',
+  maxWidth: '100%',
+  minHeight: '100dvh',
+  margin: 0,
+  borderRadius: 0,
+  boxSizing: 'border-box',
+  paddingLeft: 'clamp(14px, 3vw, 40px)',
+  paddingRight: 'clamp(14px, 3vw, 40px)',
+  paddingBottom: 36
+};
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -109,8 +121,8 @@ export default function App() {
 
   if (!user) {
     return (
-      <div className="app-shell">
-        <div className="auth-screen">
+      <div className="app-shell" style={{ ...fullScreenShellStyle, paddingLeft: 0, paddingRight: 0, paddingBottom: 0 }}>
+        <div className="auth-screen" style={{ width: '100%', maxWidth: '100%', minHeight: '100dvh' }}>
           <div className="auth-hero">
             <div className="auth-mascot">🎓</div>
             <h1 style={{ fontSize: 28, fontWeight: 800 }}>EconPrep</h1>
@@ -119,7 +131,7 @@ export default function App() {
             </p>
           </div>
 
-          <form className="auth-card" onSubmit={handleAuth}>
+          <form className="auth-card" style={{ width: '100%', maxWidth: 460, margin: '24px auto' }} onSubmit={handleAuth}>
             <div style={{ display: 'flex', gap: 8, marginBottom: 18 }}>
               <button
                 type="button"
@@ -170,9 +182,12 @@ export default function App() {
     );
   }
 
+  const learnedCount = user.progress?.learnedQuestions?.length || 0;
+  const progressPercent = QUESTIONS.length ? Math.round((learnedCount / QUESTIONS.length) * 100) : 0;
+
   return (
-    <div className="app-shell">
-      <div className="header">
+    <div className="app-shell" style={fullScreenShellStyle}>
+      <div className="header" style={{ paddingLeft: 0, paddingRight: 0 }}>
         <div>
           <p style={{ fontSize: 13, color: 'var(--gray)' }}>Привіт 👋</p>
           <h2 style={{ fontSize: 22, fontWeight: 800 }}>{user.username}</h2>
@@ -185,44 +200,46 @@ export default function App() {
         </button>
       </div>
 
-      <div style={{ margin: '0 20px 20px', background: 'white', borderRadius: 24, padding: 18, border: '1px solid var(--border)' }}>
+      <div style={{ margin: '0 0 20px', background: 'white', borderRadius: 24, padding: 18, border: '1px solid var(--border)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, fontWeight: 700, marginBottom: 8 }}>
           <span>Прогрес</span>
           <span style={{ color: 'var(--lavender)' }}>
-            {user.progress?.learnedQuestions?.length || 0} / {QUESTIONS.length} питань
+            {learnedCount} / {QUESTIONS.length} питань ({progressPercent}%)
           </span>
         </div>
         <div style={{ height: 10, background: 'var(--bg)', borderRadius: 99, overflow: 'hidden' }}>
           <div
             style={{
               height: '100%',
-              width: `${Math.round(((user.progress?.learnedQuestions?.length || 0) / QUESTIONS.length) * 100)}%`,
+              width: `${progressPercent}%`,
               background: 'var(--lavender)',
-              borderRadius: 99
+              borderRadius: 99,
+              transition: 'width 0.25s ease'
             }}
           />
         </div>
-        <div style={{ display: 'flex', gap: 14, marginTop: 12, fontSize: 12, color: 'var(--gray)' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 12, fontSize: 12, color: 'var(--gray)' }}>
           <span>🏆 Ігор виграно: <b>{user.progress?.gamesWon || 0}</b></span>
           <span>⚡ Практика: <b>{user.progress?.practiceScore || 0}</b> балів</span>
+          <span>📚 Термінів: <b>{TERMS.length}</b></span>
         </div>
       </div>
 
       {screen === 'home' && (
-        <div>
-          <div className="card-big card-lavender" onClick={() => { setScreen('prep'); setPrepTab('menu'); }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>
+          <div className="card-big card-lavender" style={{ margin: 0 }} onClick={() => { setScreen('prep'); setPrepTab('menu'); }}>
             <GraduationCap size={34} style={{ marginBottom: 12 }} />
             <h3 style={{ fontSize: 21, fontWeight: 800 }}>Готування до екзамену</h3>
             <p style={{ fontSize: 14, opacity: 0.9, marginTop: 6 }}>
-              Головні терміни, питання і відповіді, практика, ігри та флеш-картки
+              {TERMS.length} термінів, {QUESTIONS.length} питань і відповідей, практика, ігри, флеш-картки та шпаргалка
             </p>
           </div>
 
-          <div className="card-big card-pink" onClick={() => setScreen('answers')}>
+          <div className="card-big card-pink" style={{ margin: 0 }} onClick={() => setScreen('answers')}>
             <BookOpen size={34} style={{ marginBottom: 12, color: '#C2255C' }} />
             <h3 style={{ fontSize: 21, fontWeight: 800 }}>Відповіді до екзамену</h3>
             <p style={{ fontSize: 14, color: 'var(--gray)', marginTop: 6 }}>
-              Список усіх питань, пошук та свайп «Простими словами»
+              Усі {QUESTIONS.length} питань (ЕТ та ІЕД), пошук та свайп «Простими словами»
             </p>
           </div>
         </div>
@@ -251,7 +268,7 @@ export default function App() {
 
 function PrepSection({ prepTab, setPrepTab, goBack, user, updateProgress }) {
   return (
-    <div style={{ padding: '0 20px 30px' }}>
+    <div style={{ padding: '0 0 30px' }}>
       <button
         onClick={goBack}
         style={{ display: 'flex', alignItems: 'center', gap: 6, background: 'none', border: 'none', fontWeight: 700, marginBottom: 16, cursor: 'pointer' }}
@@ -260,12 +277,13 @@ function PrepSection({ prepTab, setPrepTab, goBack, user, updateProgress }) {
       </button>
 
       {prepTab === 'menu' && (
-        <div style={{ display: 'grid', gap: 12 }}>
-          <MenuTile icon={<Sparkles />} color="#ECEAFF" title="Головні терміни" desc="Натисни на термін — з'явиться опис" onClick={() => setPrepTab('terms')} />
-          <MenuTile icon={<BookOpen />} color="#FFF0F5" title="Питання і відповіді" desc="Натисни на питання — з'явиться відповідь" onClick={() => setPrepTab('qa')} />
-          <MenuTile icon={<Brain />} color="#F1FBE9" title="Практика" desc="Ситуаційні задачі, поле відповіді, тренажер пам'яті" onClick={() => setPrepTab('practice')} />
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12 }}>
+          <MenuTile icon={<Sparkles />} color="#ECEAFF" title={`Головні терміни (${TERMS.length})`} desc="Натисни на термін — з'явиться опис і визначення" onClick={() => setPrepTab('terms')} />
+          <MenuTile icon={<BookOpen />} color="#FFF0F5" title={`Питання і відповіді (${QUESTIONS.length})`} desc="Усі питання з ЕТ та ІЕД — натисни, щоб розкрити" onClick={() => setPrepTab('qa')} />
+          <MenuTile icon={<Brain />} color="#F1FBE9" title="Практика" desc={`Ситуаційні задачі (${SITUATIONS.length}), поле відповіді, тренажер пам'яті`} onClick={() => setPrepTab('practice')} />
           <MenuTile icon={<Gamepad2 />} color="#FFF9DB" title="Ігри" desc="4 терміни і 4 визначення — з'єднай пари" onClick={() => setPrepTab('game')} />
           <MenuTile icon={<Layers />} color="#E7F5FF" title="Флеш-картки" desc="1. Терміни  2. Питання" onClick={() => setPrepTab('flashcards')} />
+          <MenuTile icon={<Lightbulb />} color="#FFF4E6" title="Шпаргалка усного іспиту" desc="Алгоритм відповідей на типові ситуаційні задачі" onClick={() => setPrepTab('cheatsheet')} />
         </div>
       )}
 
@@ -274,6 +292,7 @@ function PrepSection({ prepTab, setPrepTab, goBack, user, updateProgress }) {
       {prepTab === 'practice' && <RandomPractice user={user} updateProgress={updateProgress} />}
       {prepTab === 'game' && <MatchingGame user={user} updateProgress={updateProgress} />}
       {prepTab === 'flashcards' && <FlashcardsMode />}
+      {prepTab === 'cheatsheet' && <ExamCheatsheet />}
     </div>
   );
 }
@@ -284,7 +303,7 @@ function MenuTile({ icon, color, title, desc, onClick }) {
       onClick={onClick}
       style={{ background: 'white', padding: 16, borderRadius: 22, display: 'flex', alignItems: 'center', gap: 14, border: '1px solid var(--border)', cursor: 'pointer' }}
     >
-      <div style={{ width: 48, height: 48, borderRadius: 16, background: color, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ width: 48, height: 48, borderRadius: 16, background: color, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
         {icon}
       </div>
       <div>
@@ -297,18 +316,35 @@ function MenuTile({ icon, color, title, desc, onClick }) {
 
 function AccordionTerms() {
   const [openId, setOpenId] = useState(null);
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const filteredTerms = TERMS.filter((t) =>
+    t.term.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    t.simple.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
   return (
     <div>
-      <h3 style={{ marginBottom: 12 }}>Головні терміни</h3>
-      {TERMS.map((t) => (
+      <h3 style={{ marginBottom: 12 }}>Головні терміни ({filteredTerms.length})</h3>
+      <div style={{ position: 'relative', marginBottom: 14 }}>
+        <Search size={18} style={{ position: 'absolute', left: 16, top: 16, color: 'var(--gray)' }} />
+        <input
+          className="input-field"
+          style={{ paddingLeft: 44 }}
+          placeholder="Пошук терміна..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
+      </div>
+      {filteredTerms.map((t) => (
         <div key={t.id} className="accordion-item" onClick={() => setOpenId(openId === t.id ? null : t.id)}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700 }}>
-            <span>{t.term}</span>
-            <ChevronDown size={18} />
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700, gap: 10 }}>
+            <span>{t.id}. {t.term}</span>
+            <ChevronDown size={18} style={{ flexShrink: 0 }} />
           </div>
           {openId === t.id && (
             <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--border)', fontSize: 14, lineHeight: 1.5 }}>
-              <p style={{ color: '#5F3DC4', fontWeight: 600, marginBottom: 4 }}>💡 Простими словами: {t.simple}</p>
+              <p style={{ color: '#5F3DC4', fontWeight: 600, marginBottom: 6 }}>💡 Простими словами: {t.simple}</p>
               <p style={{ color: 'var(--gray)' }}>📖 Визначення: {t.official}</p>
             </div>
           )}
@@ -322,7 +358,7 @@ function AccordionQA() {
   const [openId, setOpenId] = useState(null);
   return (
     <div>
-      <h3 style={{ marginBottom: 12 }}>Питання і відповіді</h3>
+      <h3 style={{ marginBottom: 12 }}>Питання і відповіді ({QUESTIONS.length})</h3>
       {QUESTIONS.map((q) => (
         <div key={q.id} className="accordion-item" onClick={() => setOpenId(openId === q.id ? null : q.id)}>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, fontWeight: 700, fontSize: 14 }}>
@@ -332,13 +368,48 @@ function AccordionQA() {
           {openId === q.id && (
             <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--border)', fontSize: 14, lineHeight: 1.5 }}>
               <p style={{ marginBottom: 8 }}>{q.textbook}</p>
-              <p style={{ background: 'var(--lavender-light)', padding: 10, borderRadius: 12, fontSize: 13 }}>
+              <p style={{ background: 'var(--lavender-light)', padding: 10, borderRadius: 12, fontSize: 13, marginBottom: 8 }}>
                 <b>Простими словами:</b> {q.simple}
+              </p>
+              <p style={{ fontSize: 13, color: 'var(--gray)' }}>
+                <b>Найголовніше:</b> {q.keyPoint}
               </p>
             </div>
           )}
         </div>
       ))}
+    </div>
+  );
+}
+
+function ExamCheatsheet() {
+  return (
+    <div style={{ display: 'grid', gap: 14 }}>
+      <h3 style={{ marginBottom: 2 }}>Шпаргалка для ситуаційної задачі на усному іспиті</h3>
+
+      <div style={{ background: 'white', padding: 18, borderRadius: 22, border: '1px solid var(--border)', lineHeight: 1.6, fontSize: 14 }}>
+        <h4 style={{ marginBottom: 8 }}>1. Ситуація на ринку (зміна цін на сировину, доходів, податків чи замінників)</h4>
+        <p>• <b>Крок 1:</b> Визнач, на кого впливає — на покупців (<b>попит D</b>) чи на виробників (<b>пропозиція S</b>).</p>
+        <p>• <b>Крок 2:</b> Зростання = зсув кривої <b>вправо</b>; падіння = зсув <b>вліво</b>.</p>
+        <p>• <b>Крок 3:</b> D ↑ → P ↑, Q ↑; D ↓ → P ↓, Q ↓; S ↑ → P ↓, Q ↑; S ↓ → P ↑, Q ↓.</p>
+      </div>
+
+      <div style={{ background: 'white', padding: 18, borderRadius: 22, border: '1px solid var(--border)', lineHeight: 1.6, fontSize: 14 }}>
+        <h4 style={{ marginBottom: 8 }}>2. Ситуація з еластичністю (чи зросте виручка при піднятті ціни?)</h4>
+        <p>• <b>Нееластичний попит</b> (|Ed| &lt; 1 — ліки, хліб, базові потреби): підняття ціни <b>збільшує</b> виручку.</p>
+        <p>• <b>Еластичний попит</b> (|Ed| &gt; 1 — розкіш, багато замінників): підняття ціни <b>зменшує</b> виручку.</p>
+      </div>
+
+      <div style={{ background: 'white', padding: 18, borderRadius: 22, border: '1px solid var(--border)', lineHeight: 1.6, fontSize: 14 }}>
+        <h4 style={{ marginBottom: 8 }}>3. Криза чи інфляція — що має робити держава?</h4>
+        <p>• <b>Рецесія / безробіття:</b> фіскально — збільшити держвитрати, знизити податки; монетарно (НБУ) — знизити облікову ставку.</p>
+        <p>• <b>Висока інфляція:</b> фіскально — скоротити держвитрати, підвищити податки; монетарно (НБУ) — підвищити облікову ставку, обмежити грошову масу.</p>
+      </div>
+
+      <div style={{ background: 'white', padding: 18, borderRadius: 22, border: '1px solid var(--border)', lineHeight: 1.6, fontSize: 14 }}>
+        <h4 style={{ marginBottom: 8 }}>4. Інфляція та доходи (кому вигідно?)</h4>
+        <p>• При несподіваній інфляції <b>виграють боржники</b> (повертають знеціненими грошима), а <b>програють кредитори</b> та люди з фіксованим доходом.</p>
+      </div>
     </div>
   );
 }
@@ -380,19 +451,19 @@ function RandomPractice({ user, updateProgress }) {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 10 }}>
         <span style={{ fontSize: 12, fontWeight: 700, background: 'var(--lavender-light)', padding: '6px 12px', borderRadius: 12 }}>
           {mode === 1 && '1. Ситуаційна задача'}
           {mode === 2 && '2. Питання і самостійна відповідь'}
           {mode === 3 && '3. Прочитай → сховай → напиши напамʼять'}
         </span>
-        <button onClick={nextRandom} style={{ background: 'none', border: 'none', fontWeight: 700, color: 'var(--lavender)', cursor: 'pointer' }}>
+        <button onClick={nextRandom} style={{ background: 'none', border: 'none', fontWeight: 700, color: 'var(--lavender)', cursor: 'pointer', flexShrink: 0 }}>
           Рандом →
         </button>
       </div>
 
       {mode === 1 && (
-        <div className="flashcard" onClick={() => setFlipped(!flipped)}>
+        <div className="flashcard" style={{ width: '100%', maxWidth: '100%' }} onClick={() => setFlipped(!flipped)}>
           {!flipped ? (
             <>
               <span style={{ fontSize: 12, color: 'var(--gray)', marginBottom: 8 }}>{item.topic}</span>
@@ -562,14 +633,14 @@ function FlashcardsMode() {
     <div>
       <div className="swipe-pill">
         <div className={`swipe-tab ${type === 'terms' ? 'active' : ''}`} onClick={() => { setType('terms'); setIndex(0); setFlipped(false); }}>
-          1. Терміни
+          1. Терміни ({TERMS.length})
         </div>
         <div className={`swipe-tab ${type === 'questions' ? 'active' : ''}`} onClick={() => { setType('questions'); setIndex(0); setFlipped(false); }}>
-          2. Питання
+          2. Питання ({QUESTIONS.length})
         </div>
       </div>
 
-      <div className="flashcard" onClick={() => setFlipped(!flipped)}>
+      <div className="flashcard" style={{ width: '100%', maxWidth: '100%' }} onClick={() => setFlipped(!flipped)}>
         {!flipped ? (
           <>
             <span style={{ fontSize: 12, color: 'var(--gray)', marginBottom: 10 }}>
@@ -580,7 +651,7 @@ function FlashcardsMode() {
           </>
         ) : (
           <p style={{ fontSize: 15, lineHeight: 1.6 }}>
-            {type === 'terms' ? current.simple : current.simple}
+            {current.simple}
           </p>
         )}
       </div>
@@ -606,6 +677,7 @@ function AnswersSection({ goBack, user, updateProgress }) {
   const filtered = QUESTIONS.filter(
     (q) =>
       q.title.toLowerCase().includes(query.toLowerCase()) ||
+      q.category.toLowerCase().includes(query.toLowerCase()) ||
       String(q.id).includes(query.trim())
   );
 
@@ -623,7 +695,7 @@ function AnswersSection({ goBack, user, updateProgress }) {
   };
 
   return (
-    <div style={{ padding: '0 20px 30px' }}>
+    <div style={{ padding: '0 0 30px' }}>
       <button onClick={goBack} style={{ display: 'flex', alignItems: 'center', gap: 6, background: 'none', border: 'none', fontWeight: 700, marginBottom: 14, cursor: 'pointer' }}>
         <ArrowLeft size={18} /> На головну
       </button>
@@ -633,7 +705,7 @@ function AnswersSection({ goBack, user, updateProgress }) {
         <input
           className="input-field"
           style={{ paddingLeft: 44 }}
-          placeholder="Пошук за номером або назвою..."
+          placeholder="Пошук за номером, темою або назвою..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
@@ -658,8 +730,8 @@ function AnswersSection({ goBack, user, updateProgress }) {
       })}
 
       {activeQ && (
-        <div className="fullscreen-modal" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div className="fullscreen-modal" style={{ width: '100%', maxWidth: '100%', left: 0, right: 0 }} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', maxWidth: 960, width: '100%', margin: '0 auto' }}>
             <button onClick={() => setActiveQ(null)} style={{ background: 'var(--bg)', border: 'none', padding: '10px 14px', borderRadius: 14, fontWeight: 700, cursor: 'pointer' }}>
               ← Закрити
             </button>
@@ -675,28 +747,30 @@ function AnswersSection({ goBack, user, updateProgress }) {
             </button>
           </div>
 
-          <h2 style={{ fontSize: 20, marginTop: 18 }}>{activeQ.id}. {activeQ.title}</h2>
+          <div style={{ maxWidth: 960, width: '100%', margin: '0 auto', display: 'flex', flexDirection: 'column', flex: 1 }}>
+            <h2 style={{ fontSize: 20, marginTop: 18 }}>{activeQ.id}. {activeQ.title}</h2>
 
-          <div className="swipe-pill">
-            <div className={`swipe-tab ${!simpleMode ? 'active' : ''}`} onClick={() => setSimpleMode(false)}>
-              За підручником
+            <div className="swipe-pill">
+              <div className={`swipe-tab ${!simpleMode ? 'active' : ''}`} onClick={() => setSimpleMode(false)}>
+                За підручником
+              </div>
+              <div className={`swipe-tab ${simpleMode ? 'active' : ''}`} onClick={() => setSimpleMode(true)}>
+                Простими словами (свайп →)
+              </div>
             </div>
-            <div className={`swipe-tab ${simpleMode ? 'active' : ''}`} onClick={() => setSimpleMode(true)}>
-              Простими словами (свайп →)
-            </div>
-          </div>
 
-          <div style={{ flex: 1, background: simpleMode ? 'var(--pink-light)' : 'var(--bg)', padding: 20, borderRadius: 24, fontSize: 16, lineHeight: 1.7 }}>
-            {!simpleMode ? (
-              <>
-                <p>{activeQ.textbook}</p>
-                <div style={{ marginTop: 16, padding: 14, background: 'white', borderRadius: 16, fontSize: 14 }}>
-                  <b>Найголовніше:</b> {activeQ.keyPoint}
-                </div>
-              </>
-            ) : (
-              <p>{activeQ.simple}</p>
-            )}
+            <div style={{ flex: 1, background: simpleMode ? 'var(--pink-light)' : 'var(--bg)', padding: 20, borderRadius: 24, fontSize: 16, lineHeight: 1.7 }}>
+              {!simpleMode ? (
+                <>
+                  <p>{activeQ.textbook}</p>
+                  <div style={{ marginTop: 16, padding: 14, background: 'white', borderRadius: 16, fontSize: 14 }}>
+                    <b>Найголовніше:</b> {activeQ.keyPoint}
+                  </div>
+                </>
+              ) : (
+                <p>{activeQ.simple}</p>
+              )}
+            </div>
           </div>
         </div>
       )}
