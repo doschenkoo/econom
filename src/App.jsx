@@ -7,7 +7,6 @@ import {
   Search,
   ArrowLeft,
   LogOut,
-  Sparkles,
   Brain,
   Gamepad2,
   Layers,
@@ -211,7 +210,6 @@ export default function App() {
 
   const [screen, setScreen] = useState('home');
   const [prepTab, setPrepTab] = useState('menu');
-  const [simpleMode, setSimpleMode] = useState(false);
 
   const [progress, setProgress] = useState(buildDefaultProgress);
   const [searchQuery, setSearchQuery] = useState('');
@@ -1055,17 +1053,6 @@ export default function App() {
             >
               <User className="w-4 h-4" />
               <span className="hidden sm:inline">Профіль</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setSimpleMode((v) => !v)}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium border cursor-pointer ${
-                simpleMode ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-white border-slate-200 text-slate-700'
-              }`}
-            >
-              <Sparkles className="w-4 h-4" />
-              <span className="hidden md:inline">{simpleMode ? 'Спрощений: УВІМК' : 'Спрощений'}</span>
             </button>
 
             <button
