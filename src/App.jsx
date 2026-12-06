@@ -25,7 +25,6 @@ import {
   FileText,
   Briefcase,
   ClipboardCheck,
-  Delete,
 } from 'lucide-react';
 
 const STORAGE_KEY = 'econ_user_v3';
@@ -34,12 +33,12 @@ const INTRO_UNLOCKED_KEY = 'econ_nani_intro_unlocked_v3';
 const GATE_PASSWORD = '0984';
 
 const AVATAR_PRESETS = [
-  { id: 'av-lavender', label: 'Лаванда', emoji: '🎓', bg: 'bg-[#FFE3F4] text-[#2A1B24]' },
-  { id: 'av-mint', label: 'М’ята', emoji: '🌿', bg: 'bg-[#E3FFF4] text-[#1B2A24]' },
-  { id: 'av-peach', label: 'Крем', emoji: '🍑', bg: 'bg-[#FFF9F2] text-[#2A1B24]' },
-  { id: 'av-rose', label: 'Півонія', emoji: '🌸', bg: 'bg-[#FFD6EE] text-[#2A1B24]' },
-  { id: 'av-sky', label: 'Зефір', emoji: '💎', bg: 'bg-[#FFF0F8] text-[#2A1B24]' },
-  { id: 'av-sun', label: 'Сонечко', emoji: '✨', bg: 'bg-[#FFF6E5] text-[#2A1B24]' },
+  { id: 'av-lavender', label: 'Лаванда', emoji: '🎓', bg: 'bg-[#F5E6EC] text-[#1E293B]' },
+  { id: 'av-mint', label: 'М’ята', emoji: '🌿', bg: 'bg-[#E2F4F1] text-[#1E293B]' },
+  { id: 'av-peach', label: 'Крем', emoji: '🍑', bg: 'bg-[#FDFBF6] text-[#1E293B]' },
+  { id: 'av-rose', label: 'Півонія', emoji: '🌸', bg: 'bg-[#FCE7F3] text-[#1E293B]' },
+  { id: 'av-sky', label: 'Небо', emoji: '💎', bg: 'bg-[#E6F0FA] text-[#1E293B]' },
+  { id: 'av-sun', label: 'Сонечко', emoji: '✨', bg: 'bg-[#FEF9C3] text-[#1E293B]' },
 ];
 
 const GUIDE_QUESTIONS = [
@@ -727,7 +726,7 @@ const GUIDE_TERMS = [
     term: 'Суспільне виробництво',
     simple: 'Організована діяльність людей зі створення матеріальних і нематеріальних благ.',
     definition:
-      'Сукупна організована діяльність людей із перетворення речовин і сил природи з метою створення матеріальних і нематеріальних благ.',
+      'Сукупна організована діяльність людей із перетворювання речовин і сил природи з метою створення матеріальних і нематеріальних благ.',
   },
   {
     term: 'Товар',
@@ -937,34 +936,34 @@ function getSimpleExplanation(q) {
   return 'Пояснення простими словами доповнюється.';
 }
 
-function PinkWaveBackdrop() {
+function WaveBackdrop() {
   return (
-    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#FDFBF6]">
+    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#F7F8FA]">
       <svg
         viewBox="0 0 900 1600"
         preserveAspectRatio="xMidYMid slice"
         className="w-full h-full"
         aria-hidden="true"
       >
-        <rect x="0" y="0" width="900" height="1600" fill="#FDFBF6" />
+        <rect x="0" y="0" width="900" height="1600" fill="#F7F8FA" />
         <path
           d="M0 0 H525 C530 140, 415 160, 425 270 C435 385, 390 480, 315 585 C235 695, 325 770, 310 925 C295 1045, 130 1070, 0 1125 Z"
-          fill="#F9C8E4"
+          fill="#DCE8F4"
         />
         <path
           d="M900 0 V775 C785 830, 585 750, 460 635 C340 525, 345 405, 445 435 C535 460, 550 285, 620 190 C680 110, 750 185, 765 340 C780 485, 845 555, 900 545 Z"
-          fill="#F9C8E4"
+          fill="#DCE8F4"
         />
         <path
           d="M0 1355 C95 1295, 225 1215, 310 1205 C365 1200, 345 1280, 305 1350 C275 1405, 335 1415, 410 1365 C515 1295, 710 1210, 780 1225 C835 1235, 785 1335, 760 1385 C735 1435, 815 1425, 900 1355 V1600 H0 Z"
-          fill="#F9C8E4"
+          fill="#DCE8F4"
         />
       </svg>
     </div>
   );
 }
 
-function NaniCatSvg({ className = 'w-24 h-24' }) {
+function NaniCatSvg({ className = 'w-20 h-20' }) {
   return (
     <div
       style={{
@@ -974,47 +973,92 @@ function NaniCatSvg({ className = 'w-24 h-24' }) {
       className={`${className} flex items-center justify-center select-none pointer-events-none`}
     >
       <svg viewBox="0 0 160 140" className="w-full h-full overflow-visible" aria-hidden="true">
-        {/* Ліве і праве вухо */}
+        {/* Ліве вухо */}
         <path
-          d="M36 68 C22 30, 38 10, 56 18 C68 24, 72 44, 70 56 Z"
+          d="M44 62 C26 24, 42 8, 60 18 C70 24, 73 42, 71 54 Z"
           fill="#2F5D73"
         />
-        <ellipse cx="47" cy="40" rx="8" ry="15" transform="rotate(-14 47 40)" fill="#F9C8E4" />
+        <ellipse cx="52" cy="36" rx="7" ry="14" transform="rotate(-12 52 36)" fill="#F5E6EC" />
 
+        {/* Праве вухо */}
         <path
-          d="M124 68 C138 30, 122 10, 104 18 C92 24, 88 44, 90 56 Z"
+          d="M116 62 C134 24, 118 8, 100 18 C90 24, 87 42, 89 54 Z"
           fill="#2F5D73"
         />
-        <ellipse cx="113" cy="40" rx="8" ry="15" transform="rotate(14 113 40)" fill="#F9C8E4" />
+        <ellipse cx="108" cy="36" rx="7" ry="14" transform="rotate(12 108 36)" fill="#F5E6EC" />
 
         {/* Голова */}
         <path
-          d="M32 76 C32 46, 54 38, 80 38 C106 38, 128 46, 128 76 C128 104, 108 118, 80 118 C52 118, 32 104, 32 76 Z"
+          d="M34 78 C34 48, 55 40, 80 40 C105 40, 126 48, 126 78 C126 105, 107 118, 80 118 C53 118, 34 105, 34 78 Z"
           fill="#2F5D73"
         />
 
         {/* Очі */}
-        <ellipse cx="57" cy="78" rx="12" ry="16" transform="rotate(-12 57 78)" fill="#FDFBF6" />
-        <ellipse cx="103" cy="78" rx="12" ry="16" transform="rotate(12 103 78)" fill="#FDFBF6" />
+        <ellipse cx="58" cy="80" rx="11" ry="15" transform="rotate(-14 58 80)" fill="#F7F8FA" />
+        <ellipse cx="102" cy="80" rx="11" ry="15" transform="rotate(14 102 80)" fill="#F7F8FA" />
 
         {/* Носик */}
-        <ellipse cx="80" cy="84" rx="5" ry="3.5" fill="#FDFBF6" />
+        <ellipse cx="80" cy="84" rx="4.5" ry="3.2" fill="#F7F8FA" />
 
         {/* Вуса */}
-        <path d="M31 94 L15 102 M33 100 L18 110 M37 105 L25 117" stroke="#2F5D73" strokeWidth="3.5" strokeLinecap="round" />
-        <path d="M129 94 L145 102 M127 100 L142 110 M123 105 L135 117" stroke="#2F5D73" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M33 95 L16 103 M35 101 L19 111 M39 106 L26 118" stroke="#2F5D73" strokeWidth="3.2" strokeLinecap="round" />
+        <path d="M127 95 L144 103 M125 101 L141 111 M121 106 L134 118" stroke="#2F5D73" strokeWidth="3.2" strokeLinecap="round" />
       </svg>
     </div>
   );
 }
 
-function SpeechBubble({ text }) {
+function SegmentDigit({ digit, className = 'w-4 h-6' }) {
+  const segs = {
+    '1': { tr: true, br: true },
+    '2': { t: true, tr: true, m: true, bl: true, b: true },
+    '3': { t: true, tr: true, m: true, br: true, b: true },
+    '4': { tl: true, tr: true, m: true, br: true },
+    '5': { t: true, tl: true, m: true, br: true, b: true },
+    '6': { t: true, tl: true, m: true, bl: true, br: true, b: true },
+    '7': { t: true, tr: true, br: true },
+    '8': { t: true, tl: true, tr: true, m: true, bl: true, br: true, b: true },
+    '9': { t: true, tl: true, tr: true, m: true, br: true, b: true },
+    '0': { t: true, tl: true, tr: true, bl: true, br: true, b: true },
+  }[digit] || {};
+
+  const hBar = (x, y) => (
+    <polygon
+      points={`${x + 3},${y} ${x + 21},${y} ${x + 24},${y + 3} ${x + 21},${y + 6} ${x + 3},${y + 6} ${x},${y + 3}`}
+      fill="currentColor"
+    />
+  );
+  const vBar = (x, y) => (
+    <polygon
+      points={`${x + 3},${y} ${x + 6},${y + 3} ${x + 6},${y + 21} ${x + 3},${y + 24} ${x},${y + 21} ${x},${y + 3}`}
+      fill="currentColor"
+    />
+  );
+
   return (
-    <div className="relative bg-white border-2 border-[#2B1F27] rounded-xl px-4 py-1.5 shadow-[0_6px_14px_rgba(43,31,39,0.12)] text-sm sm:text-base font-extrabold text-[#2B1F27] whitespace-nowrap">
-      <span>{text}</span>
+    <svg viewBox="0 0 30 58" className={className} aria-hidden="true">
+      {segs.t && hBar(3, 1)}
+      {segs.m && hBar(3, 26)}
+      {segs.b && hBar(3, 51)}
+      {segs.tl && vBar(1, 3)}
+      {segs.tr && vBar(23, 3)}
+      {segs.bl && vBar(1, 28)}
+      {segs.br && vBar(23, 28)}
+    </svg>
+  );
+}
+
+function CodeSpeechBubble({ lines }) {
+  return (
+    <div className="relative bg-white border-2 border-[#1E293B] rounded-md px-4 py-2.5 shadow-[4px_4px_0px_rgba(30,41,59,0.22)] text-left max-w-[230px]">
+      {lines.map((line, i) => (
+        <div key={i} className="text-[13px] leading-snug font-extrabold text-[#1E293B]">
+          {line}
+        </div>
+      ))}
       <span
         aria-hidden="true"
-        className="block w-3 h-3 bg-white border-r-2 border-b-2 border-[#2B1F27] rotate-45 mx-auto -mb-3 mt-1"
+        className="block w-2.5 h-2.5 bg-white border-r-2 border-b-2 border-[#1E293B] rotate-45 ml-6 -mb-[15px] mt-1.5"
       />
     </div>
   );
@@ -1092,7 +1136,7 @@ export default function App() {
     if (introStage !== 'moving-left') return;
     const timer = setTimeout(() => {
       setIntroStage('password-gate');
-    }, 750);
+    }, 650);
     return () => clearTimeout(timer);
   }, [introStage]);
 
@@ -1120,7 +1164,7 @@ export default function App() {
       setPinDigits([]);
       setGateError('');
     } else {
-      setGateError('Невірний пароль');
+      setGateError('Невірний код доступу');
       setPinDigits([]);
     }
   };
@@ -1631,7 +1675,7 @@ export default function App() {
   const renderAvatarBadge = (sizeClass = 'w-10 h-10 text-lg') => {
     const avatarUrl = user?.custom_avatar || customAvatarDataUrl;
     return (
-      <div className={`${sizeClass} rounded-2xl ${activeAvatarPreset.bg} flex items-center justify-center font-bold overflow-hidden border border-[#2B1F27]/20 shrink-0`}>
+      <div className={`${sizeClass} rounded-2xl ${activeAvatarPreset.bg} flex items-center justify-center font-bold overflow-hidden border border-slate-200 shrink-0`}>
         {avatarUrl ? <img src={avatarUrl} alt="Аватар" className="w-full h-full object-cover" /> : <span>{activeAvatarPreset.emoji}</span>}
       </div>
     );
@@ -1645,92 +1689,97 @@ export default function App() {
     return (
       <div
         onClick={isGreeting ? handleScreenGreetingClick : undefined}
-        className={`relative min-h-screen w-full text-[#2B1F27] overflow-hidden flex flex-col items-center justify-center p-4 ${
+        className={`relative min-h-screen w-full text-[#1E293B] overflow-hidden flex flex-col items-center justify-center p-4 ${
           isGreeting ? 'cursor-pointer select-none' : ''
         }`}
       >
         <style>{`
           @keyframes naniCatHeadSwing {
-            0%, 100% { transform: rotate(-11deg); }
-            50% { transform: rotate(11deg); }
+            0%, 100% { transform: rotate(-9deg); }
+            50% { transform: rotate(9deg); }
           }
         `}</style>
 
-        <PinkWaveBackdrop />
+        <WaveBackdrop />
 
         <div
-          className={`relative z-10 w-full max-w-md flex flex-col items-center transition-all duration-700 ease-in-out ${
-            isGate ? 'gap-4' : 'gap-0'
+          className={`relative z-10 w-full max-w-[360px] flex flex-col items-center transition-all duration-600 ease-in-out ${
+            isGate ? 'gap-3.5' : 'gap-0'
           }`}
         >
+          {/* Верхня картка з бейджем та котиком */}
           <div
-            className={`w-full bg-[#FDFBF6]/95 border border-[#2B1F27]/20 rounded-[28px] p-6 sm:p-7 shadow-[0_12px_32px_rgba(43,31,39,0.12)] flex flex-col items-center transition-all duration-700 ease-in-out ${
-              isMovingLeft ? '-translate-x-10' : 'translate-x-0'
+            className={`w-full bg-white/95 rounded-[22px] px-6 py-7 shadow-[0_14px_34px_rgba(15,23,42,0.08)] border border-white flex flex-col items-center transition-all duration-600 ease-in-out ${
+              isMovingLeft ? '-translate-x-8 opacity-95' : 'translate-x-0 opacity-100'
             }`}
           >
-            <div className="bg-[#F9C8E4]/90 text-[#2B1F27] text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full mb-4">
+            <div className="bg-[#F5E6EC] text-[#9D5C75] text-[10px] font-extrabold uppercase tracking-[0.08em] px-3.5 py-1 rounded-full mb-4">
               ПІДГОТОВКА ДО ЕКОНОМІКИ
             </div>
 
             {isGate && (
               <div className="mb-1">
-                <SpeechBubble text="введи пароль" />
+                <CodeSpeechBubble lines={['Введи код, щоб відкрити', 'матеріали!']} />
               </div>
             )}
 
-            <NaniCatSvg className="w-24 h-24 sm:w-28 sm:h-28 mb-2" />
+            <NaniCatSvg className={isGate ? 'w-20 h-20' : 'w-24 h-24 my-1'} />
 
             {isGreeting && (
-              <div className="text-center space-y-1 mt-1">
-                <p className="text-xl sm:text-2xl font-extrabold text-[#2B1F27] lowercase">
+              <div className="text-center space-y-1.5 mt-2">
+                <p className="text-xl font-extrabold text-[#1E293B] lowercase tracking-tight">
                   привіт від нані!
                 </p>
-                <p className="text-xs sm:text-sm font-medium text-[#2B1F27]/70 lowercase">
+                <p className="text-xs font-medium text-[#64748B] lowercase">
                   (натисніть на екран)
                 </p>
               </div>
             )}
           </div>
 
+          {/* Нижня картка введення 4-значного коду */}
           {isGate && (
-            <div className="w-full bg-[#FDFBF6]/95 border border-[#2B1F27]/20 rounded-[28px] p-6 shadow-[0_12px_32px_rgba(43,31,39,0.12)] space-y-5">
-              <div className="text-center space-y-3">
-                <p className="text-sm font-bold text-[#2B1F27]">
-                  Введіть 4-значний пароль
+            <div className="w-full bg-white/95 rounded-[22px] p-5 shadow-[0_14px_34px_rgba(15,23,42,0.08)] border border-white space-y-4">
+              <div className="text-center space-y-2.5">
+                <p className="text-xs font-bold text-[#334155]">
+                  Введіть 4-значний код доступу
                 </p>
-                <div className="flex items-center justify-center gap-3">
+
+                <div className="flex items-center justify-center gap-2.5">
                   {[0, 1, 2, 3].map((slot) => {
                     const filled = slot < pinDigits.length;
                     return (
                       <div
                         key={slot}
-                        className={`w-12 h-14 rounded-2xl border-2 flex items-center justify-center text-xl font-extrabold transition ${
+                        className={`w-11 h-12 rounded-xl border flex items-center justify-center transition ${
                           filled
-                            ? 'bg-[#F9C8E4]/60 border-[#2B1F27] text-[#2B1F27]'
-                            : 'bg-[#FDFBF6] border-[#2B1F27]/20 text-transparent'
+                            ? 'bg-[#EEF4FA] border-[#2F5D73] text-[#1E293B]'
+                            : 'bg-[#F8FAFC] border-[#CBD5E1] text-transparent'
                         }`}
                       >
-                        {filled ? '•' : '0'}
+                        {filled ? <span className="text-lg font-black">•</span> : null}
                       </div>
                     );
                   })}
                 </div>
+
                 {gateError && (
-                  <p className="text-xs font-bold text-[#2B1F27] bg-[#F9C8E4] rounded-xl py-1.5 px-3 inline-block">
+                  <p className="text-[11px] font-bold text-[#9D5C75] bg-[#F5E6EC] rounded-lg py-1 px-2.5 inline-block">
                     {gateError}
                   </p>
                 )}
               </div>
 
-              <div className="grid grid-cols-3 gap-2.5">
+              {/* Клавіатура 1-9, <-, 0, OK */}
+              <div className="grid grid-cols-3 gap-2">
                 {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((digit) => (
                   <button
                     key={digit}
                     type="button"
                     onClick={() => handlePinDigitClick(digit)}
-                    className="h-12 rounded-2xl bg-white hover:bg-[#FFE3F4] border border-[#2B1F27]/15 text-lg font-extrabold text-[#2B1F27] transition cursor-pointer"
+                    className="h-11 rounded-xl bg-[#F8FAFC] hover:bg-[#EBF2F9] active:scale-[0.98] border border-[#E2E8F0] flex items-center justify-center text-[#1E293B] transition cursor-pointer"
                   >
-                    {digit}
+                    <SegmentDigit digit={digit} className="w-3.5 h-5" />
                   </button>
                 ))}
 
@@ -1738,23 +1787,23 @@ export default function App() {
                   type="button"
                   onClick={handlePinBackspace}
                   aria-label="Видалити"
-                  className="h-12 rounded-2xl bg-white hover:bg-[#FFE3F4] border border-[#2B1F27]/15 flex items-center justify-center text-[#2B1F27] transition cursor-pointer"
+                  className="h-11 rounded-xl bg-[#F8FAFC] hover:bg-[#EBF2F9] active:scale-[0.98] border border-[#E2E8F0] flex items-center justify-center text-[#64748B] text-sm font-bold transition cursor-pointer"
                 >
-                  <Delete className="w-5 h-5" />
+                  ←
                 </button>
 
                 <button
                   type="button"
                   onClick={() => handlePinDigitClick('0')}
-                  className="h-12 rounded-2xl bg-white hover:bg-[#FFE3F4] border border-[#2B1F27]/15 text-lg font-extrabold text-[#2B1F27] transition cursor-pointer"
+                  className="h-11 rounded-xl bg-[#F8FAFC] hover:bg-[#EBF2F9] active:scale-[0.98] border border-[#E2E8F0] flex items-center justify-center text-[#1E293B] transition cursor-pointer"
                 >
-                  0
+                  <SegmentDigit digit="0" className="w-3.5 h-5" />
                 </button>
 
                 <button
                   type="button"
                   onClick={handlePinSubmit}
-                  className="h-12 rounded-2xl bg-[#2B1F27] hover:bg-[#42323C] text-sm font-extrabold text-[#FDFBF6] transition cursor-pointer"
+                  className="h-11 rounded-xl bg-[#2A8C82] hover:bg-[#22756D] active:scale-[0.98] flex items-center justify-center text-xs font-extrabold tracking-wide text-white transition cursor-pointer"
                 >
                   OK
                 </button>
@@ -1768,68 +1817,68 @@ export default function App() {
 
   if (!user) {
     return (
-      <div className="relative min-h-screen w-full text-[#2B1F27] flex items-center justify-center p-4">
-        <PinkWaveBackdrop />
-        <div className="relative z-10 w-full max-w-md bg-[#FDFBF6]/95 rounded-[28px] shadow-[0_12px_32px_rgba(43,31,39,0.12)] border border-[#2B1F27]/15 p-6 sm:p-8">
+      <div className="relative min-h-screen w-full text-[#1E293B] flex items-center justify-center p-4">
+        <WaveBackdrop />
+        <div className="relative z-10 w-full max-w-md bg-white/95 rounded-[28px] shadow-[0_12px_32px_rgba(15,23,42,0.08)] border border-slate-200 p-6 sm:p-8">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#2B1F27] bg-[#F9C8E4] px-3 py-1 rounded-full mb-2">
-                Економічний тренажер
+              <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#9D5C75] bg-[#F5E6EC] px-3 py-1 rounded-full mb-2">
+                Підготовка до економіки
               </span>
-              <h1 className="text-2xl font-bold text-[#2B1F27]">
+              <h1 className="text-2xl font-bold text-slate-900">
                 {authMode === 'login' ? 'Вхід до кабінету' : 'Реєстрація'}
               </h1>
             </div>
-            <div className="w-11 h-11 rounded-2xl bg-[#F9C8E4] text-[#2B1F27] flex items-center justify-center">
+            <div className="w-11 h-11 rounded-2xl bg-[#DCE8F4] text-[#2F5D73] flex items-center justify-center">
               <GraduationCap className="w-6 h-6" />
             </div>
           </div>
 
           {authError && (
-            <div className="mb-4 rounded-2xl bg-[#F9C8E4] border border-[#2B1F27]/15 px-3.5 py-2.5 text-sm text-[#2B1F27]">
+            <div className="mb-4 rounded-2xl bg-[#F5E6EC] border border-[#9D5C75]/20 px-3.5 py-2.5 text-sm text-[#9D5C75] font-medium">
               {authError}
             </div>
           )}
 
           <form onSubmit={handleAuthSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-[#2B1F27]/85 mb-1">Логін</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Логін</label>
               <input
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="student_01"
-                className="w-full rounded-2xl border border-[#2B1F27]/20 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#F9C8E4]"
+                className="w-full rounded-2xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2A8C82]"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#2B1F27]/85 mb-1">Пароль</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Пароль</label>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-2xl border border-[#2B1F27]/20 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#F9C8E4]"
+                className="w-full rounded-2xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2A8C82]"
               />
             </div>
             <button
               type="submit"
               disabled={loadingAuth}
-              className="w-full rounded-2xl bg-[#2B1F27] hover:bg-[#42323C] text-[#FDFBF6] font-semibold py-2.5 px-4 text-sm cursor-pointer"
+              className="w-full rounded-2xl bg-[#2A8C82] hover:bg-[#22756D] text-white font-semibold py-2.5 px-4 text-sm cursor-pointer"
             >
               {loadingAuth ? 'Зачекайте...' : authMode === 'login' ? 'Увійти' : 'Створити акаунт'}
             </button>
           </form>
 
-          <div className="mt-6 pt-5 border-t border-[#2B1F27]/10 flex items-center justify-between text-sm">
-            <span className="text-[#2B1F27]/70">{authMode === 'login' ? 'Немає акаунту?' : 'Вже є акаунт?'}</span>
+          <div className="mt-6 pt-5 border-t border-slate-200 flex items-center justify-between text-sm">
+            <span className="text-slate-600">{authMode === 'login' ? 'Немає акаунту?' : 'Вже є акаунт?'}</span>
             <button
               type="button"
               onClick={() => {
                 setAuthMode(authMode === 'login' ? 'register' : 'login');
                 setAuthError('');
               }}
-              className="font-semibold text-[#2B1F27] underline decoration-[#F9C8E4] decoration-2 cursor-pointer"
+              className="font-semibold text-[#2A8C82] hover:underline cursor-pointer"
             >
               {authMode === 'login' ? 'Зареєструватися' : 'Увійти'}
             </button>
@@ -1847,8 +1896,8 @@ export default function App() {
       description: 'Визначення → простими словами → свайп на перевірку.',
       cta: 'Відкрити питання →',
       icon: Brain,
-      iconBg: 'bg-[#F9C8E4] text-[#2B1F27]',
-      hoverBorder: 'hover:border-[#2B1F27]/35',
+      iconBg: 'bg-[#DCE8F4] text-[#2F5D73]',
+      hoverBorder: 'hover:border-[#2F5D73]/40',
       onClick: () => {
         setPrepTab('menu');
         setScreen('prep');
@@ -1860,8 +1909,8 @@ export default function App() {
       description: 'З’єднуй термін із точним поясненням простими словами.',
       cta: 'Грати в пари →',
       icon: Gamepad2,
-      iconBg: 'bg-[#FFE3F4] text-[#2B1F27]',
-      hoverBorder: 'hover:border-[#2B1F27]/35',
+      iconBg: 'bg-[#F5E6EC] text-[#9D5C75]',
+      hoverBorder: 'hover:border-[#9D5C75]/40',
       onClick: () => {
         setPrepTab('match');
         setScreen('prep');
@@ -1873,8 +1922,8 @@ export default function App() {
       description: 'Вибір пояснення простими словами або перевірка тексту.',
       cta: 'Пройти квіз →',
       icon: Trophy,
-      iconBg: 'bg-[#F9C8E4] text-[#2B1F27]',
-      hoverBorder: 'hover:border-[#2B1F27]/35',
+      iconBg: 'bg-[#E2F4F1] text-[#2A8C82]',
+      hoverBorder: 'hover:border-[#2A8C82]/40',
       onClick: () => {
         setPrepTab('quiz');
         setScreen('prep');
@@ -1886,8 +1935,8 @@ export default function App() {
       description: 'Флеш-картки для питань та термінів (визначення → простими словами).',
       cta: 'Відкрити картки →',
       icon: Layers,
-      iconBg: 'bg-[#FFE3F4] text-[#2B1F27]',
-      hoverBorder: 'hover:border-[#2B1F27]/35',
+      iconBg: 'bg-[#DCE8F4] text-[#2F5D73]',
+      hoverBorder: 'hover:border-[#2F5D73]/40',
       onClick: () => {
         setPrepTab('flashcards');
         setScreen('prep');
@@ -1899,8 +1948,8 @@ export default function App() {
       description: 'Як у питаннях: натисни → визначення → простими словами → перевірка.',
       cta: 'Відкрити словник →',
       icon: FileText,
-      iconBg: 'bg-[#F9C8E4] text-[#2B1F27]',
-      hoverBorder: 'hover:border-[#2B1F27]/35',
+      iconBg: 'bg-[#F5E6EC] text-[#9D5C75]',
+      hoverBorder: 'hover:border-[#9D5C75]/40',
       onClick: () => setScreen('terms'),
     },
     {
@@ -1909,8 +1958,8 @@ export default function App() {
       description: 'Стислі тези та пояснення для швидкого повторення.',
       cta: 'Відкрити шпаргалку →',
       icon: BookOpen,
-      iconBg: 'bg-[#FFE3F4] text-[#2B1F27]',
-      hoverBorder: 'hover:border-[#2B1F27]/35',
+      iconBg: 'bg-[#E2F4F1] text-[#2A8C82]',
+      hoverBorder: 'hover:border-[#2A8C82]/40',
       onClick: () => setScreen('cheat'),
     },
     {
@@ -1919,8 +1968,8 @@ export default function App() {
       description: 'Реальні ситуаційні кейси з покроковими розв’язками.',
       cta: 'Відкрити ситуації →',
       icon: Briefcase,
-      iconBg: 'bg-[#F9C8E4] text-[#2B1F27]',
-      hoverBorder: 'hover:border-[#2B1F27]/35',
+      iconBg: 'bg-[#DCE8F4] text-[#2F5D73]',
+      hoverBorder: 'hover:border-[#2F5D73]/40',
       onClick: () => setScreen('situations'),
     },
     {
@@ -1929,15 +1978,15 @@ export default function App() {
       description: '10 випадкових питань із самоперевіркою.',
       cta: 'Почати іспит →',
       icon: ClipboardCheck,
-      iconBg: 'bg-[#FFE3F4] text-[#2B1F27]',
-      hoverBorder: 'hover:border-[#2B1F27]/35',
+      iconBg: 'bg-[#F5E6EC] text-[#9D5C75]',
+      hoverBorder: 'hover:border-[#9D5C75]/40',
       onClick: startExam,
     },
   ];
 
   return (
-    <div ref={mainContainerRef} className="relative min-h-screen w-full text-[#2B1F27] flex flex-col">
-      <PinkWaveBackdrop />
+    <div ref={mainContainerRef} className="relative min-h-screen w-full text-[#1E293B] flex flex-col">
+      <WaveBackdrop />
 
       {activeQ && (
         <div
@@ -1952,29 +2001,29 @@ export default function App() {
           }}
           className="fixed inset-0 z-50 overflow-y-auto p-4 sm:p-8"
         >
-          <PinkWaveBackdrop />
+          <WaveBackdrop />
           <div className="relative z-10 max-w-4xl w-full mx-auto space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 bg-[#FDFBF6]/95 border border-[#2B1F27]/15 rounded-2xl p-4 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-slate-200 rounded-2xl p-4 shadow-sm">
               <button
                 type="button"
                 onClick={() => {
                   setActiveQ(null);
                   setSwipeCheckResult(null);
                 }}
-                className="inline-flex items-center gap-2 rounded-xl bg-white hover:bg-[#FFE3F4] text-[#2B1F27] border border-[#2B1F27]/15 px-3.5 py-2 text-sm font-semibold cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 px-3.5 py-2 text-sm font-semibold cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Закрити</span>
               </button>
 
               <div className="flex items-center gap-2 text-xs font-bold">
-                <span className={`px-3 py-1.5 rounded-full ${fullScreenStep === 1 ? 'bg-[#2B1F27] text-[#FDFBF6]' : 'bg-[#F9C8E4] text-[#2B1F27]'}`}>
+                <span className={`px-3 py-1.5 rounded-full ${fullScreenStep === 1 ? 'bg-[#2A8C82] text-white' : 'bg-[#DCE8F4] text-[#2F5D73]'}`}>
                   1. Визначення
                 </span>
-                <span className={`px-3 py-1.5 rounded-full ${fullScreenStep === 2 ? 'bg-[#2B1F27] text-[#FDFBF6]' : 'bg-[#FFE3F4] text-[#2B1F27]'}`}>
+                <span className={`px-3 py-1.5 rounded-full ${fullScreenStep === 2 ? 'bg-[#2A8C82] text-white' : 'bg-[#F5E6EC] text-[#9D5C75]'}`}>
                   2. Простими словами
                 </span>
-                <span className={`px-3 py-1.5 rounded-full ${fullScreenStep === 3 ? 'bg-[#2B1F27] text-[#FDFBF6]' : 'bg-[#F9C8E4]/70 text-[#2B1F27]'}`}>
+                <span className={`px-3 py-1.5 rounded-full ${fullScreenStep === 3 ? 'bg-[#2A8C82] text-white' : 'bg-slate-100 text-slate-700'}`}>
                   3. Перевірка (свайп →)
                 </span>
               </div>
@@ -1982,23 +2031,23 @@ export default function App() {
 
             <div
               onClick={handleFullScreenTap}
-              className="bg-[#FDFBF6]/95 rounded-[28px] border border-[#2B1F27]/15 p-6 sm:p-10 shadow-sm cursor-pointer select-none space-y-6"
+              className="bg-white/95 rounded-[28px] border border-slate-200 p-6 sm:p-10 shadow-sm cursor-pointer select-none space-y-6"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-[#2B1F27] bg-[#F9C8E4] px-3.5 py-1 rounded-full">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-[#2F5D73] bg-[#DCE8F4] px-3.5 py-1 rounded-full">
                   {activeQ.badgeLabel || `Питання #${activeQ.id}`}
                 </span>
-                <span className="text-xs font-semibold text-[#2B1F27]/65">
+                <span className="text-xs font-semibold text-slate-500">
                   {fullScreenStep === 1 ? 'Натисни ще раз → простими словами' : 'Натисни → визначення'}
                 </span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#2B1F27]">{activeQ.title}</h1>
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">{activeQ.title}</h1>
 
               {fullScreenStep === 1 && (
-                <div className="rounded-2xl bg-[#FFE3F4]/75 border border-[#2B1F27]/15 p-6 space-y-2">
-                  <div className="text-xs font-extrabold uppercase text-[#2B1F27]/75">Визначення (за підручником)</div>
-                  <p className="text-base sm:text-lg text-[#2B1F27] whitespace-pre-line">
+                <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-6 space-y-2">
+                  <div className="text-xs font-extrabold uppercase text-[#2F5D73]">Визначення (за підручником)</div>
+                  <p className="text-base sm:text-lg text-slate-800 whitespace-pre-line">
                     {activeQ.textbook || activeQ.keyPoint}
                   </p>
                 </div>
@@ -2006,33 +2055,33 @@ export default function App() {
 
               {fullScreenStep === 2 && (
                 <div className="space-y-4">
-                  <div className="rounded-2xl bg-[#F9C8E4]/70 border border-[#2B1F27]/15 p-6 space-y-2">
-                    <div className="text-xs font-extrabold uppercase text-[#2B1F27]/75">Простими словами</div>
-                    <p className="text-base sm:text-xl font-semibold text-[#2B1F27] whitespace-pre-line">
+                  <div className="rounded-2xl bg-[#F5E6EC]/70 border border-[#9D5C75]/20 p-6 space-y-2">
+                    <div className="text-xs font-extrabold uppercase text-[#9D5C75]">Простими словами</div>
+                    <p className="text-base sm:text-xl font-semibold text-slate-900 whitespace-pre-line">
                       {getSimpleExplanation(activeQ)}
                     </p>
                   </div>
                   {activeQ.keyPoint && (
-                    <div className="rounded-2xl bg-white border border-[#2B1F27]/15 p-5 space-y-1">
-                      <div className="text-xs font-extrabold uppercase text-[#2B1F27]/75">Найголовніше</div>
-                      <p className="text-sm sm:text-base text-[#2B1F27]">{activeQ.keyPoint}</p>
+                    <div className="rounded-2xl bg-[#DCE8F4]/60 border border-[#2F5D73]/20 p-5 space-y-1">
+                      <div className="text-xs font-extrabold uppercase text-[#2F5D73]">Найголовніше</div>
+                      <p className="text-sm sm:text-base text-slate-800">{activeQ.keyPoint}</p>
                     </div>
                   )}
                 </div>
               )}
             </div>
 
-            <div className="bg-[#FDFBF6]/95 rounded-[28px] border border-[#2B1F27]/15 p-6 shadow-sm space-y-4">
+            <div className="bg-white/95 rounded-[28px] border border-slate-200 p-6 shadow-sm space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="inline-flex items-center gap-2 text-sm font-bold text-[#2B1F27]">
-                  <CheckSquare className="w-5 h-5 text-[#2B1F27]" />
+                <div className="inline-flex items-center gap-2 text-sm font-bold text-slate-900">
+                  <CheckSquare className="w-5 h-5 text-[#2A8C82]" />
                   <span>Свайпни вправо або натисни, щоб перевірити, як ти запам’ятав(-ла)</span>
                 </div>
                 {fullScreenStep !== 3 && (
                   <button
                     type="button"
                     onClick={handleActivateSwipeCheck}
-                    className="rounded-xl bg-[#F9C8E4] hover:bg-[#F5B4DA] text-[#2B1F27] text-xs sm:text-sm font-semibold px-4 py-2 cursor-pointer"
+                    className="rounded-xl bg-[#2A8C82] hover:bg-[#22756D] text-white text-xs sm:text-sm font-semibold px-4 py-2 cursor-pointer"
                   >
                     Відкрити поле перевірки →
                   </button>
@@ -2046,13 +2095,13 @@ export default function App() {
                     value={swipeCheckText}
                     onChange={(e) => setSwipeCheckText(e.target.value)}
                     placeholder="Напиши своїми словами, як ти запам’ятав(-ла) це поняття..."
-                    className="w-full rounded-2xl border border-[#2B1F27]/20 bg-white p-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#F9C8E4]"
+                    className="w-full rounded-2xl border border-slate-300 bg-white p-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#2A8C82]"
                   />
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <button
                       type="button"
                       onClick={handleCheckSwipeExplanation}
-                      className="rounded-xl bg-[#2B1F27] hover:bg-[#42323C] text-[#FDFBF6] text-sm font-semibold px-5 py-2.5 cursor-pointer"
+                      className="rounded-xl bg-[#2A8C82] hover:bg-[#22756D] text-white text-sm font-semibold px-5 py-2.5 cursor-pointer"
                     >
                       Перевірити розуміння
                     </button>
@@ -2060,7 +2109,7 @@ export default function App() {
                       type="button"
                       onClick={() => toggleLearned(activeQ.id)}
                       className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold cursor-pointer ${
-                        progress.learnedIds.includes(activeQ.id) ? 'bg-[#F9C8E4] text-[#2B1F27]' : 'bg-white border border-[#2B1F27]/15 text-[#2B1F27]'
+                        progress.learnedIds.includes(activeQ.id) ? 'bg-[#E2F4F1] text-[#2A8C82]' : 'bg-slate-100 text-slate-700'
                       }`}
                     >
                       <CheckCircle2 className="w-4 h-4" />
@@ -2069,7 +2118,7 @@ export default function App() {
                   </div>
 
                   {swipeCheckResult && (
-                    <div className="rounded-2xl border border-[#2B1F27]/15 bg-[#FFE3F4]/80 p-4 text-sm text-[#2B1F27]">
+                    <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-800">
                       <div className="font-bold">Збіг: {swipeCheckResult.score}%</div>
                       <p>{swipeCheckResult.verdict}</p>
                     </div>
@@ -2081,14 +2130,14 @@ export default function App() {
         </div>
       )}
 
-      <header className="sticky top-0 z-30 w-full bg-[#FDFBF6]/90 backdrop-blur border-b border-[#2B1F27]/10">
+      <header className="sticky top-0 z-30 w-full bg-white/90 backdrop-blur border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             {screen !== 'home' ? (
               <button
                 type="button"
                 onClick={() => (screen === 'prep' && prepTab !== 'menu' ? setPrepTab('menu') : setScreen('home'))}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-white hover:bg-[#FFE3F4] border border-[#2B1F27]/15 text-[#2B1F27] px-3 py-2 text-sm font-medium cursor-pointer shrink-0"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-2 text-sm font-medium cursor-pointer shrink-0"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Назад</span>
@@ -2100,12 +2149,12 @@ export default function App() {
             )}
 
             <div className="truncate">
-              <div className="text-sm sm:text-base font-bold text-[#2B1F27] truncate">Економіка</div>
-              <div className="text-xs text-[#2B1F27]/70 truncate">
-                <button type="button" onClick={() => setScreen('profile')} className="font-semibold text-[#2B1F27] hover:underline cursor-pointer">
+              <div className="text-sm sm:text-base font-bold text-slate-900 truncate">Підготовка до економіки</div>
+              <div className="text-xs text-slate-600 truncate">
+                <button type="button" onClick={() => setScreen('profile')} className="font-semibold text-[#2F5D73] hover:underline cursor-pointer">
                   {user.username}
                 </button>{' '}
-                • <span className="font-semibold text-[#2B1F27] bg-[#F9C8E4] px-2 py-0.5 rounded-full">{progress.gameScore || 0} балів</span>
+                • <span className="font-semibold text-[#2A8C82]">{progress.gameScore || 0} балів</span>
               </div>
             </div>
           </div>
@@ -2114,7 +2163,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setScreen('profile')}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white hover:bg-[#FFE3F4] border border-[#2B1F27]/15 text-[#2B1F27] px-3 py-2 text-xs sm:text-sm font-medium cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-2 text-xs sm:text-sm font-medium cursor-pointer"
             >
               <User className="w-4 h-4" />
               <span className="hidden sm:inline">Профіль</span>
@@ -2123,7 +2172,7 @@ export default function App() {
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white hover:bg-[#F9C8E4] border border-[#2B1F27]/15 text-[#2B1F27] px-3 py-2 text-xs sm:text-sm font-medium cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 hover:bg-[#F5E6EC] text-slate-700 hover:text-[#9D5C75] px-3 py-2 text-xs sm:text-sm font-medium cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
               <span className="hidden lg:inline">Вийти</span>
@@ -2142,16 +2191,16 @@ export default function App() {
                   key={btn.key}
                   type="button"
                   onClick={btn.onClick}
-                  className={`min-h-[210px] w-full text-left bg-[#FDFBF6]/95 ${btn.hoverBorder} hover:shadow-md rounded-[28px] border border-[#2B1F27]/15 p-6 transition flex flex-col justify-between gap-4 cursor-pointer`}
+                  className={`min-h-[210px] w-full text-left bg-white/95 ${btn.hoverBorder} hover:shadow-md rounded-[28px] border border-slate-200 p-6 transition flex flex-col justify-between gap-4 cursor-pointer`}
                 >
                   <div>
                     <div className={`w-11 h-11 rounded-2xl ${btn.iconBg} flex items-center justify-center mb-4`}>
                       <Icon className="w-6 h-6" />
                     </div>
-                    <h3 className="text-lg font-bold text-[#2B1F27] mb-1.5">{btn.title}</h3>
-                    <p className="text-sm text-[#2B1F27]/75 leading-relaxed">{btn.description}</p>
+                    <h3 className="text-lg font-bold text-slate-900 mb-1.5">{btn.title}</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">{btn.description}</p>
                   </div>
-                  <span className="text-sm font-semibold text-[#2B1F27]">{btn.cta}</span>
+                  <span className="text-sm font-semibold text-[#2A8C82]">{btn.cta}</span>
                 </button>
               );
             })}
@@ -2160,7 +2209,7 @@ export default function App() {
 
         {screen === 'prep' && (
           <div className="space-y-6">
-            <div className="flex flex-wrap items-center gap-2 bg-[#FDFBF6]/95 p-2 rounded-2xl border border-[#2B1F27]/15">
+            <div className="flex flex-wrap items-center gap-2 bg-white/95 p-2 rounded-2xl border border-slate-200">
               {[
                 { id: 'menu', label: `Питання (${totalCount})`, icon: BookOpen },
                 { id: 'match', label: 'Гра: Пари (Терміни)', icon: Gamepad2 },
@@ -2174,7 +2223,7 @@ export default function App() {
                     type="button"
                     onClick={() => setPrepTab(tab.id)}
                     className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold cursor-pointer ${
-                      prepTab === tab.id ? 'bg-[#2B1F27] text-[#FDFBF6]' : 'text-[#2B1F27]/75 hover:bg-white'
+                      prepTab === tab.id ? 'bg-[#2A8C82] text-white' : 'text-slate-700 hover:bg-slate-100'
                     }`}
                   >
                     <Icon className="w-4 h-4" />
@@ -2186,23 +2235,23 @@ export default function App() {
 
             {prepTab === 'menu' && (
               <div className="space-y-4">
-                <div className="bg-[#FDFBF6]/95 rounded-2xl border border-[#2B1F27]/15 p-4 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+                <div className="bg-white/95 rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
                   <div className="relative flex-1">
-                    <Search className="w-4 h-4 text-[#2B1F27]/50 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Пошук за номером або назвою питання..."
-                      className="w-full rounded-xl border border-[#2B1F27]/20 bg-white pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#F9C8E4]"
+                      className="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2A8C82]"
                     />
                   </div>
-                  <label className="inline-flex items-center gap-2 text-sm font-medium text-[#2B1F27] cursor-pointer px-2">
+                  <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer px-2">
                     <input
                       type="checkbox"
                       checked={onlyUnlearned}
                       onChange={(e) => setOnlyUnlearned(e.target.checked)}
-                      className="rounded border-[#2B1F27]/30"
+                      className="rounded border-slate-300"
                     />
                     <span>Лише невивчені</span>
                   </label>
@@ -2216,21 +2265,21 @@ export default function App() {
                       <div
                         key={q.id ?? idx}
                         onClick={() => openFullScreenQuestion(q)}
-                        className="bg-[#FDFBF6]/95 hover:border-[#2B1F27]/35 rounded-[24px] border border-[#2B1F27]/15 p-5 transition cursor-pointer flex flex-col justify-between gap-4"
+                        className="bg-white/95 hover:border-[#2F5D73]/40 rounded-[24px] border border-slate-200 p-5 transition cursor-pointer flex flex-col justify-between gap-4"
                       >
                         <div className="space-y-2">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs font-extrabold uppercase text-[#2B1F27] bg-[#F9C8E4] px-2.5 py-0.5 rounded-full">
+                            <span className="text-xs font-extrabold uppercase text-[#2F5D73] bg-[#DCE8F4] px-2.5 py-0.5 rounded-full">
                               Питання #{q.id ?? idx + 1}
                             </span>
                             <div className="flex items-center gap-1.5">
-                              {isChecked && <span className="text-xs font-semibold text-[#2B1F27] bg-[#FFE3F4] px-2 py-0.5 rounded-full">Перевірено</span>}
-                              {isLearned && <span className="text-xs font-semibold text-[#2B1F27] bg-[#F9C8E4] px-2.5 py-0.5 rounded-full">Вивчено</span>}
+                              {isChecked && <span className="text-xs font-semibold text-[#9D5C75] bg-[#F5E6EC] px-2 py-0.5 rounded-full">Перевірено</span>}
+                              {isLearned && <span className="text-xs font-semibold text-[#2A8C82] bg-[#E2F4F1] px-2.5 py-0.5 rounded-full">Вивчено</span>}
                             </div>
                           </div>
-                          <h3 className="text-base font-bold text-[#2B1F27]">{q.title}</h3>
+                          <h3 className="text-base font-bold text-slate-900">{q.title}</h3>
                         </div>
-                        <div className="flex items-center justify-between text-xs font-semibold text-[#2B1F27]/80 pt-2 border-t border-[#2B1F27]/10">
+                        <div className="flex items-center justify-between text-xs font-semibold text-[#2A8C82] pt-2 border-t border-slate-100">
                           <span>Відповідь прихована — натисни</span>
                           <span>На весь екран →</span>
                         </div>
@@ -2242,16 +2291,16 @@ export default function App() {
             )}
 
             {prepTab === 'match' && (
-              <div className="bg-[#FDFBF6]/95 rounded-[28px] border border-[#2B1F27]/15 p-6 sm:p-8 space-y-5">
+              <div className="bg-white/95 rounded-[28px] border border-slate-200 p-6 sm:p-8 space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-xl font-extrabold text-[#2B1F27]">Гра на поєднання: термін і пояснення простими словами</h2>
-                    <p className="text-sm text-[#2B1F27]/75">{matchStatusText}</p>
+                    <h2 className="text-xl font-extrabold text-slate-900">Гра на поєднання: термін і пояснення простими словами</h2>
+                    <p className="text-sm text-slate-600">{matchStatusText}</p>
                   </div>
                   <button
                     type="button"
                     onClick={setupMatchGame}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#2B1F27] hover:bg-[#42323C] text-[#FDFBF6] text-sm font-semibold px-4 py-2 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#2A8C82] hover:bg-[#22756D] text-white text-sm font-semibold px-4 py-2 cursor-pointer"
                   >
                     <Shuffle className="w-4 h-4" />
                     <span>Новий раунд</span>
@@ -2260,7 +2309,7 @@ export default function App() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div className="space-y-2.5">
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#2B1F27]/55 px-1">Термін</div>
+                    <div className="text-xs font-bold uppercase tracking-wider text-slate-400 px-1">Термін</div>
                     {matchRoundPairs.terms.map((item) => {
                       const isDone = matchedPairIds.includes(item.id);
                       const isSelected = selectedMatchTerm === item.id;
@@ -2273,12 +2322,12 @@ export default function App() {
                           onClick={() => handleSelectMatchItem('term', item.id)}
                           className={`w-full text-left p-4 rounded-2xl border text-sm font-bold transition cursor-pointer ${
                             isDone
-                              ? 'bg-[#F9C8E4] border-[#2B1F27]/25 text-[#2B1F27]'
+                              ? 'bg-[#E2F4F1] border-[#2A8C82]/40 text-[#2A8C82]'
                               : isWrong
-                              ? 'bg-[#2B1F27] border-[#2B1F27] text-[#FDFBF6]'
+                              ? 'bg-[#F5E6EC] border-[#9D5C75] text-[#9D5C75]'
                               : isSelected
-                              ? 'bg-[#FFE3F4] border-[#2B1F27]/35 text-[#2B1F27]'
-                              : 'bg-white hover:bg-[#FFE3F4]/60 border-[#2B1F27]/15 text-[#2B1F27]'
+                              ? 'bg-[#DCE8F4] border-[#2F5D73] text-[#2F5D73]'
+                              : 'bg-slate-50 hover:bg-[#DCE8F4]/40 border-slate-200 text-slate-800'
                           }`}
                         >
                           {item.term}
@@ -2288,7 +2337,7 @@ export default function App() {
                   </div>
 
                   <div className="space-y-2.5">
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#2B1F27]/55 px-1">Простими словами</div>
+                    <div className="text-xs font-bold uppercase tracking-wider text-slate-400 px-1">Простими словами</div>
                     {matchRoundPairs.meanings.map((item) => {
                       const isDone = matchedPairIds.includes(item.id);
                       const isSelected = selectedMatchMeaning === item.id;
@@ -2301,12 +2350,12 @@ export default function App() {
                           onClick={() => handleSelectMatchItem('meaning', item.id)}
                           className={`w-full text-left p-4 rounded-2xl border text-sm font-medium transition cursor-pointer ${
                             isDone
-                              ? 'bg-[#F9C8E4] border-[#2B1F27]/25 text-[#2B1F27]'
+                              ? 'bg-[#E2F4F1] border-[#2A8C82]/40 text-[#2A8C82]'
                               : isWrong
-                              ? 'bg-[#2B1F27] border-[#2B1F27] text-[#FDFBF6]'
+                              ? 'bg-[#F5E6EC] border-[#9D5C75] text-[#9D5C75]'
                               : isSelected
-                              ? 'bg-[#FFE3F4] border-[#2B1F27]/35 text-[#2B1F27]'
-                              : 'bg-white hover:bg-[#FFE3F4]/60 border-[#2B1F27]/15 text-[#2B1F27]'
+                              ? 'bg-[#DCE8F4] border-[#2F5D73] text-[#2F5D73]'
+                              : 'bg-slate-50 hover:bg-[#DCE8F4]/40 border-slate-200 text-slate-800'
                           }`}
                         >
                           {item.simple}
@@ -2319,22 +2368,22 @@ export default function App() {
             )}
 
             {prepTab === 'quiz' && safeQuestions.length > 0 && quizMcqData && (
-              <div className="bg-[#FDFBF6]/95 rounded-[28px] border border-[#2B1F27]/15 p-6 sm:p-8 space-y-6">
-                <div className="flex items-center justify-between text-xs font-semibold text-[#2B1F27]/65">
+              <div className="bg-white/95 rounded-[28px] border border-slate-200 p-6 sm:p-8 space-y-6">
+                <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
                   <span>Квіз {quizIndex + 1} з {safeQuestions.length}</span>
                   <span>Бали: {progress.gameScore || 0}</span>
                 </div>
-                <h2 className="text-xl font-bold text-[#2B1F27]">
+                <h2 className="text-xl font-bold text-slate-900">
                   Обери пояснення простими словами для: «{safeQuestions[quizIndex].title}»
                 </h2>
                 <div className="grid grid-cols-1 gap-2.5">
                   {quizMcqData.options.map((opt, i) => {
                     const isPicked = selectedMcqOption === opt;
                     const isRight = opt === quizMcqData.correctSimple;
-                    let cls = 'bg-white hover:bg-[#FFE3F4]/60 border-[#2B1F27]/15 text-[#2B1F27]';
+                    let cls = 'bg-slate-50 hover:bg-[#DCE8F4]/40 border-slate-200 text-slate-800';
                     if (selectedMcqOption !== null) {
-                      if (isRight) cls = 'bg-[#F9C8E4] border-[#2B1F27]/30 text-[#2B1F27] font-semibold';
-                      else if (isPicked) cls = 'bg-[#2B1F27] border-[#2B1F27] text-[#FDFBF6]';
+                      if (isRight) cls = 'bg-[#E2F4F1] border-[#2A8C82] text-[#2A8C82] font-semibold';
+                      else if (isPicked) cls = 'bg-[#F5E6EC] border-[#9D5C75] text-[#9D5C75]';
                     }
                     return (
                       <button
@@ -2348,30 +2397,30 @@ export default function App() {
                     );
                   })}
                 </div>
-                <div className="pt-4 border-t border-[#2B1F27]/10 space-y-3">
+                <div className="pt-4 border-t border-slate-200 space-y-3">
                   <textarea
                     rows={3}
                     value={quizAnswer}
                     onChange={(e) => setQuizAnswer(e.target.value)}
                     placeholder="Або напиши своїми словами..."
-                    className="w-full rounded-xl border border-[#2B1F27]/20 bg-white p-3 text-sm"
+                    className="w-full rounded-xl border border-slate-300 p-3 text-sm"
                   />
                   <div className="flex flex-wrap items-center gap-3">
-                    <button type="button" onClick={handleCheckQuizAnswer} className="rounded-xl bg-[#2B1F27] text-[#FDFBF6] text-sm font-semibold px-4 py-2 cursor-pointer">
+                    <button type="button" onClick={handleCheckQuizAnswer} className="rounded-xl bg-[#2A8C82] text-white text-sm font-semibold px-4 py-2 cursor-pointer">
                       Перевірити текст
                     </button>
-                    <button type="button" onClick={() => setShowQuizModel((v) => !v)} className="rounded-xl bg-white border border-[#2B1F27]/15 text-[#2B1F27] text-sm font-semibold px-4 py-2 cursor-pointer">
+                    <button type="button" onClick={() => setShowQuizModel((v) => !v)} className="rounded-xl bg-slate-100 text-slate-800 text-sm font-semibold px-4 py-2 cursor-pointer">
                       {showQuizModel ? 'Сховати визначення' : 'Показати визначення'}
                     </button>
-                    <button type="button" onClick={nextQuizQuestion} className="ml-auto rounded-xl bg-[#F9C8E4] text-[#2B1F27] text-sm font-semibold px-4 py-2 cursor-pointer">
+                    <button type="button" onClick={nextQuizQuestion} className="ml-auto rounded-xl bg-[#DCE8F4] text-[#2F5D73] text-sm font-semibold px-4 py-2 cursor-pointer">
                       Наступне →
                     </button>
                   </div>
                   {quizFeedback !== null && (
-                    <div className="rounded-xl bg-[#FFE3F4] border border-[#2B1F27]/15 p-3 text-sm">Збіг: <strong>{quizFeedback}%</strong></div>
+                    <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 text-sm">Збіг: <strong>{quizFeedback}%</strong></div>
                   )}
                   {showQuizModel && (
-                    <div className="rounded-xl bg-white border border-[#2B1F27]/15 p-4 text-sm whitespace-pre-line">
+                    <div className="rounded-xl bg-[#DCE8F4]/50 border border-[#2F5D73]/20 p-4 text-sm whitespace-pre-line">
                       {safeQuestions[quizIndex].textbook || safeQuestions[quizIndex].keyPoint}
                     </div>
                   )}
@@ -2380,7 +2429,7 @@ export default function App() {
             )}
 
             {prepTab === 'flashcards' && activeFlashcardDeck.length > 0 && (
-              <div className="bg-[#FDFBF6]/95 rounded-[28px] border border-[#2B1F27]/15 p-6 sm:p-8 space-y-6">
+              <div className="bg-white/95 rounded-[28px] border border-slate-200 p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <button
@@ -2391,7 +2440,7 @@ export default function App() {
                         setCardSide('front');
                       }}
                       className={`rounded-xl px-3.5 py-1.5 text-xs sm:text-sm font-semibold cursor-pointer ${
-                        flashcardSource === 'terms' ? 'bg-[#2B1F27] text-[#FDFBF6]' : 'bg-white border border-[#2B1F27]/15 text-[#2B1F27]'
+                        flashcardSource === 'terms' ? 'bg-[#2A8C82] text-white' : 'bg-slate-100 text-slate-700'
                       }`}
                     >
                       Терміни ({safeTerms.length})
@@ -2404,7 +2453,7 @@ export default function App() {
                         setCardSide('front');
                       }}
                       className={`rounded-xl px-3.5 py-1.5 text-xs sm:text-sm font-semibold cursor-pointer ${
-                        flashcardSource === 'questions' ? 'bg-[#2B1F27] text-[#FDFBF6]' : 'bg-white border border-[#2B1F27]/15 text-[#2B1F27]'
+                        flashcardSource === 'questions' ? 'bg-[#2A8C82] text-white' : 'bg-slate-100 text-slate-700'
                       }`}
                     >
                       Питання ({safeQuestions.length})
@@ -2418,12 +2467,12 @@ export default function App() {
                         setCardSide('front');
                         setCardIndex(Math.floor(Math.random() * activeFlashcardDeck.length));
                       }}
-                      className="inline-flex items-center gap-1 rounded-xl bg-white hover:bg-[#FFE3F4] border border-[#2B1F27]/15 text-[#2B1F27] px-3 py-1.5 text-xs font-semibold cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 text-xs font-semibold cursor-pointer"
                     >
                       <Shuffle className="w-3.5 h-3.5" />
                       <span>Випадкова</span>
                     </button>
-                    <span className="text-xs font-semibold text-[#2B1F27]/65">
+                    <span className="text-xs font-semibold text-slate-500">
                       {activeFlashcardDeck[cardIndex % activeFlashcardDeck.length].label}
                     </span>
                   </div>
@@ -2434,9 +2483,9 @@ export default function App() {
                   return (
                     <div
                       onClick={() => setCardSide((s) => (s === 'front' ? 'textbook' : s === 'textbook' ? 'simple' : 'front'))}
-                      className="min-h-[240px] rounded-[24px] bg-white border border-[#2B1F27]/15 p-6 sm:p-8 flex flex-col justify-between cursor-pointer select-none"
+                      className="min-h-[240px] rounded-[24px] bg-slate-50 border border-slate-200 p-6 sm:p-8 flex flex-col justify-between cursor-pointer select-none"
                     >
-                      <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#2B1F27]/55">
+                      <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-400">
                         <span>
                           {cardSide === 'front'
                             ? flashcardSource === 'terms'
@@ -2451,20 +2500,20 @@ export default function App() {
 
                       <div className="my-auto py-4">
                         {cardSide === 'front' && (
-                          <h3 className="text-2xl font-extrabold text-[#2B1F27]">{currentCard.title}</h3>
+                          <h3 className="text-2xl font-extrabold text-slate-900">{currentCard.title}</h3>
                         )}
                         {cardSide === 'textbook' && (
-                          <p className="text-base sm:text-lg text-[#2B1F27] whitespace-pre-line">{currentCard.textbook}</p>
+                          <p className="text-base sm:text-lg text-slate-800 whitespace-pre-line">{currentCard.textbook}</p>
                         )}
                         {cardSide === 'simple' && (
-                          <p className="text-lg sm:text-xl font-semibold text-[#2B1F27] whitespace-pre-line">{currentCard.simple}</p>
+                          <p className="text-lg sm:text-xl font-semibold text-[#2A8C82] whitespace-pre-line">{currentCard.simple}</p>
                         )}
                       </div>
 
                       <div className="flex gap-1.5">
-                        <span className={`h-1.5 flex-1 rounded-full ${cardSide === 'front' ? 'bg-[#2B1F27]' : 'bg-[#2B1F27]/15'}`} />
-                        <span className={`h-1.5 flex-1 rounded-full ${cardSide === 'textbook' ? 'bg-[#F9C8E4]' : 'bg-[#2B1F27]/15'}`} />
-                        <span className={`h-1.5 flex-1 rounded-full ${cardSide === 'simple' ? 'bg-[#F9C8E4]' : 'bg-[#2B1F27]/15'}`} />
+                        <span className={`h-1.5 flex-1 rounded-full ${cardSide === 'front' ? 'bg-[#2A8C82]' : 'bg-slate-200'}`} />
+                        <span className={`h-1.5 flex-1 rounded-full ${cardSide === 'textbook' ? 'bg-[#2F5D73]' : 'bg-slate-200'}`} />
+                        <span className={`h-1.5 flex-1 rounded-full ${cardSide === 'simple' ? 'bg-[#9D5C75]' : 'bg-slate-200'}`} />
                       </div>
                     </div>
                   );
@@ -2477,7 +2526,7 @@ export default function App() {
                       setCardSide('front');
                       setCardIndex((prev) => (prev - 1 + activeFlashcardDeck.length) % activeFlashcardDeck.length);
                     }}
-                    className="rounded-xl bg-white hover:bg-[#FFE3F4] border border-[#2B1F27]/15 px-4 py-2 text-sm font-semibold cursor-pointer"
+                    className="rounded-xl bg-slate-100 hover:bg-slate-200 px-4 py-2 text-sm font-semibold cursor-pointer"
                   >
                     ← Попередня
                   </button>
@@ -2487,7 +2536,7 @@ export default function App() {
                       setCardSide('front');
                       setCardIndex((prev) => (prev + 1) % activeFlashcardDeck.length);
                     }}
-                    className="rounded-xl bg-[#2B1F27] hover:bg-[#42323C] text-[#FDFBF6] px-4 py-2 text-sm font-semibold cursor-pointer"
+                    className="rounded-xl bg-[#2A8C82] hover:bg-[#22756D] text-white px-4 py-2 text-sm font-semibold cursor-pointer"
                   >
                     Наступна →
                   </button>
@@ -2499,10 +2548,10 @@ export default function App() {
 
         {screen === 'terms' && (
           <div className="space-y-5">
-            <div className="bg-[#FDFBF6]/95 rounded-[24px] border border-[#2B1F27]/15 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="bg-white/95 rounded-[24px] border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
-                <h2 className="text-xl font-extrabold text-[#2B1F27]">Словник термінів ({safeTerms.length})</h2>
-                <p className="text-xs text-[#2B1F27]/65 mt-0.5">Натисни на термін → визначення → простими словами → свайп на перевірку</p>
+                <h2 className="text-xl font-extrabold text-slate-900">Словник термінів ({safeTerms.length})</h2>
+                <p className="text-xs text-slate-500 mt-0.5">Натисни на термін → визначення → простими словами → свайп на перевірку</p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <button
@@ -2514,7 +2563,7 @@ export default function App() {
                     setPrepTab('flashcards');
                     setScreen('prep');
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-white hover:bg-[#FFE3F4] border border-[#2B1F27]/15 text-[#2B1F27] px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#DCE8F4] hover:bg-[#CBDDF0] text-[#2F5D73] px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer"
                 >
                   <Layers className="w-4 h-4" />
                   <span>Флеш-картки</span>
@@ -2526,7 +2575,7 @@ export default function App() {
                     setPrepTab('match');
                     setScreen('prep');
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#F9C8E4] hover:bg-[#F5B4DA] text-[#2B1F27] px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#F5E6EC] hover:bg-[#EED4DF] text-[#9D5C75] px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer"
                 >
                   <Gamepad2 className="w-4 h-4" />
                   <span>Гра: Пари</span>
@@ -2534,23 +2583,23 @@ export default function App() {
               </div>
             </div>
 
-            <div className="bg-[#FDFBF6]/95 rounded-2xl border border-[#2B1F27]/15 p-4 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+            <div className="bg-white/95 rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
               <div className="relative flex-1">
-                <Search className="w-4 h-4 text-[#2B1F27]/50 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={termQuery}
                   onChange={(e) => setTermQuery(e.target.value)}
                   placeholder="Пошук за назвою або змістом терміна..."
-                  className="w-full rounded-xl border border-[#2B1F27]/20 bg-white pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#F9C8E4]"
+                  className="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2A8C82]"
                 />
               </div>
-              <label className="inline-flex items-center gap-2 text-sm font-medium text-[#2B1F27] cursor-pointer px-2">
+              <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer px-2">
                 <input
                   type="checkbox"
                   checked={onlyUnlearnedTerms}
                   onChange={(e) => setOnlyUnlearnedTerms(e.target.checked)}
-                  className="rounded border-[#2B1F27]/30"
+                  className="rounded border-slate-300"
                 />
                 <span>Лише невивчені</span>
               </label>
@@ -2565,21 +2614,21 @@ export default function App() {
                   <div
                     key={termKey}
                     onClick={() => openFullScreenTerm(item, idx)}
-                    className="bg-[#FDFBF6]/95 hover:border-[#2B1F27]/35 rounded-[24px] border border-[#2B1F27]/15 p-5 transition cursor-pointer flex flex-col justify-between gap-4"
+                    className="bg-white/95 hover:border-[#2F5D73]/40 rounded-[24px] border border-slate-200 p-5 transition cursor-pointer flex flex-col justify-between gap-4"
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-extrabold uppercase text-[#2B1F27] bg-[#FFE3F4] px-2.5 py-0.5 rounded-full">
+                        <span className="text-xs font-extrabold uppercase text-[#2F5D73] bg-[#DCE8F4] px-2.5 py-0.5 rounded-full">
                           Термін #{idx + 1}
                         </span>
                         <div className="flex items-center gap-1.5">
-                          {isChecked && <span className="text-xs font-semibold text-[#2B1F27] bg-[#F9C8E4] px-2 py-0.5 rounded-full">Перевірено</span>}
-                          {isLearned && <span className="text-xs font-semibold text-[#2B1F27] bg-[#F9C8E4] px-2.5 py-0.5 rounded-full">Вивчено</span>}
+                          {isChecked && <span className="text-xs font-semibold text-[#9D5C75] bg-[#F5E6EC] px-2 py-0.5 rounded-full">Перевірено</span>}
+                          {isLearned && <span className="text-xs font-semibold text-[#2A8C82] bg-[#E2F4F1] px-2.5 py-0.5 rounded-full">Вивчено</span>}
                         </div>
                       </div>
-                      <h3 className="text-base font-bold text-[#2B1F27]">{item.term}</h3>
+                      <h3 className="text-base font-bold text-slate-900">{item.term}</h3>
                     </div>
-                    <div className="flex items-center justify-between text-xs font-semibold text-[#2B1F27]/80 pt-2 border-t border-[#2B1F27]/10">
+                    <div className="flex items-center justify-between text-xs font-semibold text-[#2A8C82] pt-2 border-t border-slate-100">
                       <span>Визначення приховане — натисни</span>
                       <span>На весь екран →</span>
                     </div>
@@ -2591,17 +2640,17 @@ export default function App() {
         )}
 
         {screen === 'profile' && (
-          <div className="max-w-2xl mx-auto bg-[#FDFBF6]/95 rounded-[28px] border border-[#2B1F27]/15 p-6 sm:p-8 space-y-6">
-            <div className="flex items-center gap-4 pb-4 border-b border-[#2B1F27]/10">
+          <div className="max-w-2xl mx-auto bg-white/95 rounded-[28px] border border-slate-200 p-6 sm:p-8 space-y-6">
+            <div className="flex items-center gap-4 pb-4 border-b border-slate-200">
               {renderAvatarBadge('w-16 h-16 text-3xl')}
               <div>
-                <h2 className="text-xl font-extrabold text-[#2B1F27]">{user.username}</h2>
-                <p className="text-sm text-[#2B1F27]/70">Бали: {progress.gameScore || 0}</p>
+                <h2 className="text-xl font-extrabold text-slate-900">{user.username}</h2>
+                <p className="text-sm text-slate-600">Бали: {progress.gameScore || 0}</p>
               </div>
             </div>
 
             <div className="space-y-3">
-              <div className="text-sm font-bold text-[#2B1F27]">Оберіть аватарку</div>
+              <div className="text-sm font-bold text-slate-800">Оберіть аватарку</div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                 {AVATAR_PRESETS.map((av) => (
                   <button
@@ -2612,7 +2661,7 @@ export default function App() {
                       setSelectedAvatarId(av.id);
                     }}
                     className={`flex items-center gap-2.5 p-3 rounded-2xl border text-sm font-semibold cursor-pointer ${
-                      !customAvatarDataUrl && selectedAvatarId === av.id ? 'border-[#2B1F27] bg-[#F9C8E4]/70' : 'border-[#2B1F27]/15 bg-white'
+                      !customAvatarDataUrl && selectedAvatarId === av.id ? 'border-[#2A8C82] bg-[#E2F4F1]/60' : 'border-slate-200 bg-slate-50'
                     }`}
                   >
                     <span className="text-xl">{av.emoji}</span>
@@ -2620,7 +2669,7 @@ export default function App() {
                   </button>
                 ))}
               </div>
-              <label className="inline-flex items-center gap-2 rounded-xl bg-white hover:bg-[#FFE3F4] border border-[#2B1F27]/15 text-[#2B1F27] text-sm font-semibold px-4 py-2.5 cursor-pointer">
+              <label className="inline-flex items-center gap-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold px-4 py-2.5 cursor-pointer">
                 <Camera className="w-4 h-4" />
                 <span>Завантажити своє фото</span>
                 <input type="file" accept="image/*" onChange={handleCustomAvatarUpload} className="hidden" />
@@ -2629,7 +2678,7 @@ export default function App() {
 
             <form onSubmit={handleSaveProfileSettings} className="space-y-4">
               <div>
-                <label className="block text-sm font-bold text-[#2B1F27] mb-1">
+                <label className="block text-sm font-bold text-slate-700 mb-1">
                   <AtSign className="w-4 h-4 inline mr-1" />
                   Новий нік
                 </label>
@@ -2637,12 +2686,12 @@ export default function App() {
                   type="text"
                   value={editNickname}
                   onChange={(e) => setEditNickname(e.target.value)}
-                  className="w-full rounded-xl border border-[#2B1F27]/20 bg-white px-3.5 py-2.5 text-sm"
+                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
                 />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-[#2B1F27] mb-1">
+                  <label className="block text-sm font-bold text-slate-700 mb-1">
                     <Lock className="w-4 h-4 inline mr-1" />
                     Поточний пароль
                   </label>
@@ -2650,24 +2699,24 @@ export default function App() {
                     type="password"
                     value={currentPasswordInput}
                     onChange={(e) => setCurrentPasswordInput(e.target.value)}
-                    className="w-full rounded-xl border border-[#2B1F27]/20 bg-white px-3.5 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-[#2B1F27] mb-1">Новий пароль</label>
+                  <label className="block text-sm font-bold text-slate-700 mb-1">Новий пароль</label>
                   <input
                     type="password"
                     value={newPasswordInput}
                     onChange={(e) => setNewPasswordInput(e.target.value)}
-                    className="w-full rounded-xl border border-[#2B1F27]/20 bg-white px-3.5 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
                   />
                 </div>
               </div>
-              <button type="submit" className="rounded-xl bg-[#2B1F27] text-[#FDFBF6] text-sm font-semibold px-5 py-2.5 cursor-pointer">
+              <button type="submit" className="rounded-xl bg-[#2A8C82] text-white text-sm font-semibold px-5 py-2.5 cursor-pointer">
                 Зберегти зміни профілю
               </button>
               {profileMessage && (
-                <div className="rounded-xl bg-[#FFE3F4] border border-[#2B1F27]/15 p-3.5 text-sm text-[#2B1F27]">
+                <div className="rounded-xl bg-[#E2F4F1] border border-[#2A8C82]/30 p-3.5 text-sm text-[#2A8C82] font-medium">
                   {profileMessage}
                 </div>
               )}
@@ -2677,38 +2726,38 @@ export default function App() {
 
         {screen === 'cheat' && (
           <div className="space-y-5">
-            <div className="bg-[#FDFBF6]/95 rounded-[24px] border border-[#2B1F27]/15 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <h2 className="text-xl font-extrabold text-[#2B1F27]">Шпаргалка до іспиту ({totalCount})</h2>
+            <div className="bg-white/95 rounded-[24px] border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <h2 className="text-xl font-extrabold text-slate-900">Шпаргалка до іспиту ({totalCount})</h2>
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Фільтр шпаргалки..."
-                className="rounded-xl border border-[#2B1F27]/20 bg-white px-3.5 py-2 text-sm w-full sm:w-72"
+                className="rounded-xl border border-slate-300 px-3.5 py-2 text-sm w-full sm:w-72"
               />
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {filteredQuestions.map((q, idx) => {
                 const isRevealed = Boolean(revealedAnswers[q.id ?? idx]);
                 return (
-                  <div key={q.id ?? idx} className="bg-[#FDFBF6]/95 rounded-[24px] border border-[#2B1F27]/15 p-5 space-y-2.5">
+                  <div key={q.id ?? idx} className="bg-white/95 rounded-[24px] border border-slate-200 p-5 space-y-2.5">
                     <div className="flex items-start justify-between gap-3">
-                      <h3 className="text-sm sm:text-base font-bold text-[#2B1F27]">{q.id ?? idx + 1}. {q.title}</h3>
+                      <h3 className="text-sm sm:text-base font-bold text-slate-900">{q.id ?? idx + 1}. {q.title}</h3>
                       <button
                         type="button"
                         onClick={() => setRevealedAnswers((prev) => ({ ...prev, [q.id ?? idx]: !prev[q.id ?? idx] }))}
-                        className="text-[#2B1F27]/60 hover:text-[#2B1F27] cursor-pointer shrink-0"
+                        className="text-slate-400 hover:text-slate-700 cursor-pointer shrink-0"
                       >
                         {isRevealed ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
                     </div>
-                    <p className="text-sm font-medium text-[#2B1F27] bg-[#FFE3F4]/80 border border-[#2B1F27]/15 rounded-xl p-3">
-                      <span className="font-bold">Простими словами: </span>
+                    <p className="text-sm font-medium text-slate-800 bg-[#F5E6EC]/60 border border-[#9D5C75]/15 rounded-xl p-3">
+                      <span className="font-bold text-[#9D5C75]">Простими словами: </span>
                       <span>{getSimpleExplanation(q)}</span>
                     </p>
                     {isRevealed && q.textbook && (
-                      <p className="text-xs sm:text-sm text-[#2B1F27]/85 whitespace-pre-line bg-white rounded-xl p-3 border border-[#2B1F27]/15">
-                        <span className="font-bold text-[#2B1F27]">Визначення: </span>
+                      <p className="text-xs sm:text-sm text-slate-700 whitespace-pre-line bg-[#DCE8F4]/40 rounded-xl p-3 border border-[#2F5D73]/15">
+                        <span className="font-bold text-[#2F5D73]">Визначення: </span>
                         <span>{q.textbook}</span>
                       </p>
                     )}
@@ -2721,9 +2770,9 @@ export default function App() {
 
         {screen === 'situations' && (
           <div className="space-y-4">
-            <div className="bg-[#FDFBF6]/95 rounded-[24px] border border-[#2B1F27]/15 p-6">
-              <h2 className="text-xl font-extrabold text-[#2B1F27]">Практичні ситуації ({safeSituations.length})</h2>
-              <p className="text-sm text-[#2B1F27]/75 mt-1">
+            <div className="bg-white/95 rounded-[24px] border border-slate-200 p-6">
+              <h2 className="text-xl font-extrabold text-slate-900">Практичні ситуації ({safeSituations.length})</h2>
+              <p className="text-sm text-slate-600 mt-1">
                 Прочитай умову ситуації, сформулюй відповідь самостійно, а потім перевір покроковий розв’язок.
               </p>
             </div>
@@ -2732,33 +2781,33 @@ export default function App() {
               const isOpen = openSituationId === id;
               const isSolutionShown = Boolean(revealedSituations[id]);
               return (
-                <div key={id} className="bg-[#FDFBF6]/95 rounded-[24px] border border-[#2B1F27]/15 overflow-hidden">
+                <div key={id} className="bg-white/95 rounded-[24px] border border-slate-200 overflow-hidden">
                   <button
                     type="button"
                     onClick={() => setOpenSituationId(isOpen ? null : id)}
-                    className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-white/70 cursor-pointer"
+                    className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-slate-50 cursor-pointer"
                   >
-                    <span className="font-bold text-[#2B1F27] text-sm sm:text-base">
+                    <span className="font-bold text-slate-900 text-sm sm:text-base">
                       {sit.title || sit.question || `Практична ситуація #${idx + 1}`}
                     </span>
-                    <ChevronDown className={`w-5 h-5 text-[#2B1F27]/65 transition-transform shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
                   {isOpen && (
-                    <div className="px-6 pb-6 pt-3 border-t border-[#2B1F27]/10 space-y-4">
-                      <div className="rounded-xl bg-white border border-[#2B1F27]/15 p-4 text-sm sm:text-base text-[#2B1F27] whitespace-pre-line">
-                        <span className="font-bold text-[#2B1F27] block mb-1">Умова ситуації:</span>
+                    <div className="px-6 pb-6 pt-3 border-t border-slate-100 space-y-4">
+                      <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm sm:text-base text-slate-800 whitespace-pre-line">
+                        <span className="font-bold text-slate-900 block mb-1">Умова ситуації:</span>
                         {sit.description || sit.question || sit.title}
                       </div>
                       <button
                         type="button"
                         onClick={() => setRevealedSituations((prev) => ({ ...prev, [id]: !prev[id] }))}
-                        className="rounded-xl bg-[#F9C8E4] hover:bg-[#F5B4DA] text-[#2B1F27] text-sm font-semibold px-4 py-2 cursor-pointer"
+                        className="rounded-xl bg-[#DCE8F4] hover:bg-[#CBDDF0] text-[#2F5D73] text-sm font-semibold px-4 py-2 cursor-pointer"
                       >
                         {isSolutionShown ? 'Сховати розв’язок' : 'Показати розв’язок та пояснення'}
                       </button>
                       {isSolutionShown && (
-                        <div className="rounded-xl bg-[#FFE3F4]/80 border border-[#2B1F27]/15 p-4 text-sm text-[#2B1F27] whitespace-pre-line leading-relaxed">
-                          <span className="font-bold text-[#2B1F27] block mb-1">Алгоритм відповіді:</span>
+                        <div className="rounded-xl bg-[#E2F4F1] border border-[#2A8C82]/25 p-4 text-sm text-slate-800 whitespace-pre-line leading-relaxed">
+                          <span className="font-bold text-[#2A8C82] block mb-1">Алгоритм відповіді:</span>
                           {sit.solution || sit.answer}
                         </div>
                       )}
@@ -2771,26 +2820,26 @@ export default function App() {
         )}
 
         {screen === 'exam' && (
-          <div className="bg-[#FDFBF6]/95 rounded-[28px] border border-[#2B1F27]/15 p-6 sm:p-8 space-y-6">
+          <div className="bg-white/95 rounded-[28px] border border-slate-200 p-6 sm:p-8 space-y-6">
             {!examFinished && examQuestions[examIndex] ? (
               <>
-                <div className="text-xs font-semibold text-[#2B1F27]/65">
+                <div className="text-xs font-semibold text-slate-500">
                   Питання {examIndex + 1} з {examQuestions.length}
                 </div>
-                <h2 className="text-xl font-bold text-[#2B1F27]">{examQuestions[examIndex].title}</h2>
+                <h2 className="text-xl font-bold text-slate-900">{examQuestions[examIndex].title}</h2>
                 <textarea
                   rows={5}
                   value={examAnswers[examIndex] || ''}
                   onChange={(e) => setExamAnswers((prev) => ({ ...prev, [examIndex]: e.target.value }))}
                   placeholder="Напишіть відповідь..."
-                  className="w-full rounded-xl border border-[#2B1F27]/20 bg-white p-3.5 text-sm"
+                  className="w-full rounded-xl border border-slate-300 p-3.5 text-sm"
                 />
                 <div className="flex justify-between">
                   <button
                     type="button"
                     disabled={examIndex === 0}
                     onClick={() => setExamIndex((i) => Math.max(0, i - 1))}
-                    className="rounded-xl bg-white border border-[#2B1F27]/15 px-4 py-2 text-sm font-semibold cursor-pointer"
+                    className="rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold cursor-pointer"
                   >
                     ← Назад
                   </button>
@@ -2798,7 +2847,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setExamIndex((i) => i + 1)}
-                      className="rounded-xl bg-[#2B1F27] text-[#FDFBF6] px-5 py-2 text-sm font-semibold cursor-pointer"
+                      className="rounded-xl bg-[#2A8C82] text-white px-5 py-2 text-sm font-semibold cursor-pointer"
                     >
                       Далі →
                     </button>
@@ -2806,7 +2855,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setExamFinished(true)}
-                      className="rounded-xl bg-[#F9C8E4] text-[#2B1F27] px-5 py-2 text-sm font-semibold cursor-pointer"
+                      className="rounded-xl bg-[#2F5D73] text-white px-5 py-2 text-sm font-semibold cursor-pointer"
                     >
                       Завершити іспит
                     </button>
@@ -2816,11 +2865,11 @@ export default function App() {
             ) : (
               <div className="space-y-6">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-2xl font-extrabold text-[#2B1F27]">Результати іспиту</h2>
+                  <h2 className="text-2xl font-extrabold text-slate-900">Результати іспиту</h2>
                   <button
                     type="button"
                     onClick={startExam}
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#2B1F27] text-[#FDFBF6] text-sm font-semibold px-4 py-2 cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#2A8C82] text-white text-sm font-semibold px-4 py-2 cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4" />
                     <span>Пройти ще раз</span>
@@ -2831,13 +2880,13 @@ export default function App() {
                     const userAns = examAnswers[idx] || '';
                     const score = checkSimilarity(userAns, `${q.keyPoint || ''} ${q.textbook || ''}`);
                     return (
-                      <div key={idx} className="rounded-2xl border border-[#2B1F27]/15 bg-white/90 p-5 space-y-2">
+                      <div key={idx} className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-2">
                         <div className="flex justify-between font-bold text-sm">
                           <span>{idx + 1}. {q.title}</span>
                           <span>Збіг: {score}%</span>
                         </div>
-                        <div className="text-sm bg-[#FDFBF6] rounded-xl p-3 border border-[#2B1F27]/15">{userAns.trim() || 'Не введено'}</div>
-                        <div className="text-sm bg-[#FFE3F4]/80 rounded-xl p-3">{q.keyPoint || q.textbook}</div>
+                        <div className="text-sm bg-white rounded-xl p-3 border border-slate-200">{userAns.trim() || 'Не введено'}</div>
+                        <div className="text-sm bg-[#E2F4F1]/60 rounded-xl p-3">{q.keyPoint || q.textbook}</div>
                       </div>
                     );
                   })}
