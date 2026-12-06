@@ -23,6 +23,9 @@ import {
   Shuffle,
   Trophy,
   CheckSquare,
+  FileText,
+  Briefcase,
+  ClipboardCheck,
 } from 'lucide-react';
 
 const STORAGE_KEY = 'econ_user_v3';
@@ -768,23 +771,109 @@ export default function App() {
     );
   }
 
-  const learnedCount = progress.learnedIds.length;
-  const exploredSimpleCount = progress.exploredSimpleIds.length;
-  const checkedCount = progress.checkedIds.length;
   const totalCount = safeQuestions.length;
-
-  const progressPercent =
-    totalCount > 0
-      ? Math.min(
-          100,
-          Math.round(
-            ((learnedCount / totalCount) * 0.4 +
-              (exploredSimpleCount / totalCount) * 0.35 +
-              (checkedCount / totalCount) * 0.25) *
-              100
-          )
-        )
-      : 0;
+  const homeButtons = [
+    {
+      key: 'questions',
+      title: 'Питання (повний екран)',
+      description: 'Визначення → простими словами → свайп на перевірку.',
+      cta: 'Відкрити питання →',
+      icon: Brain,
+      iconBg: 'bg-indigo-50 text-indigo-600',
+      ctaColor: 'text-indigo-600',
+      hoverBorder: 'hover:border-indigo-300',
+      onClick: () => {
+        setPrepTab('menu');
+        setScreen('prep');
+      },
+    },
+    {
+      key: 'match',
+      title: 'Гра: поєднай пари',
+      description: 'З’єднуй термін із поясненням простими словами.',
+      cta: 'Грати в пари →',
+      icon: Gamepad2,
+      iconBg: 'bg-emerald-50 text-emerald-600',
+      ctaColor: 'text-emerald-600',
+      hoverBorder: 'hover:border-emerald-300',
+      onClick: () => {
+        setPrepTab('match');
+        setScreen('prep');
+      },
+    },
+    {
+      key: 'quiz',
+      title: 'Квіз та тренажер',
+      description: 'Вибір пояснення простими словами або перевірка тексту.',
+      cta: 'Пройти квіз →',
+      icon: Trophy,
+      iconBg: 'bg-amber-50 text-amber-600',
+      ctaColor: 'text-amber-600',
+      hoverBorder: 'hover:border-amber-300',
+      onClick: () => {
+        setPrepTab('quiz');
+        setScreen('prep');
+      },
+    },
+    {
+      key: 'flashcards',
+      title: 'Картки пам’яті',
+      description: 'Питання → визначення → простими словами.',
+      cta: 'Відкрити картки →',
+      icon: Layers,
+      iconBg: 'bg-purple-50 text-purple-600',
+      ctaColor: 'text-purple-600',
+      hoverBorder: 'hover:border-purple-300',
+      onClick: () => {
+        setPrepTab('flashcards');
+        setScreen('prep');
+      },
+    },
+    {
+      key: 'terms',
+      title: `Словник термінів (${safeTerms.length})`,
+      description: 'Простими словами та точне визначення кожного терміна.',
+      cta: 'Відкрити словник →',
+      icon: FileText,
+      iconBg: 'bg-sky-50 text-sky-600',
+      ctaColor: 'text-sky-600',
+      hoverBorder: 'hover:border-sky-300',
+      onClick: () => setScreen('terms'),
+    },
+    {
+      key: 'cheat',
+      title: 'Шпаргалка до іспиту',
+      description: 'Стислі тези та пояснення для швидкого повторення.',
+      cta: 'Відкрити шпаргалку →',
+      icon: BookOpen,
+      iconBg: 'bg-teal-50 text-teal-600',
+      ctaColor: 'text-teal-600',
+      hoverBorder: 'hover:border-teal-300',
+      onClick: () => setScreen('cheat'),
+    },
+    {
+      key: 'situations',
+      title: 'Практичні ситуації',
+      description: 'Ситуаційні кейси з покроковими поясненнями.',
+      cta: 'Відкрити ситуації →',
+      icon: Briefcase,
+      iconBg: 'bg-rose-50 text-rose-600',
+      ctaColor: 'text-rose-600',
+      hoverBorder: 'hover:border-rose-300',
+      onClick: () => setScreen('situations'),
+    },
+    {
+      key: 'exam',
+      title: 'Симуляція іспиту',
+      description: '10 випадкових питань із самоперевіркою.',
+      cta: 'Почати іспит →',
+      icon: ClipboardCheck,
+      iconBg: 'bg-violet-50 text-violet-600',
+      ctaColor: 'text-violet-600',
+      hoverBorder: 'hover:border-violet-300',
+      onClick: startExam,
+    },
+  ];
 
   return (
     <div ref={mainContainerRef} className="min-h-screen w-full bg-[#F4F6F9] text-[#1E293B] flex flex-col">
@@ -948,13 +1037,12 @@ export default function App() {
             )}
 
             <div className="truncate">
-              <div className="text-sm sm:text-base font-bold text-slate-900 truncate">Економіка — Підготовка до іспиту</div>
+              <div className="text-sm sm:text-base font-bold text-slate-900 truncate">Економіка</div>
               <div className="text-xs text-slate-500 truncate">
                 <button type="button" onClick={() => setScreen('profile')} className="font-semibold text-slate-700 hover:text-indigo-600 cursor-pointer">
                   {user.username}
                 </button>{' '}
-                • <span className="font-semibold text-indigo-600">Прогрес {progressPercent}% ({learnedCount}/{totalCount})</span> •{' '}
-                <span className="font-semibold text-emerald-700">{progress.gameScore || 0} балів</span>
+                • <span className="font-semibold text-emerald-700">{progress.gameScore || 0} балів</span>
               </div>
             </div>
           </div>
@@ -994,168 +1082,28 @@ export default function App() {
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         {screen === 'home' && (
-          <div className="space-y-8">
-            <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-              <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-                <div className="max-w-2xl space-y-2">
-                  <span className="inline-block text-xs font-semibold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
-                    {totalCount} питань • {safeTerms.length} термінів
-                  </span>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-                    Готуємося до іспиту через ігри та покрокові картки
-                  </h2>
-                  <p className="text-slate-600 text-sm sm:text-base">
-                    Відповіді приховані до натискання: 1-й клік — визначення, 2-й клік — простими словами, свайп вправо — самоперевірка.
-                  </p>
-                </div>
-
-                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 min-w-[260px] space-y-2.5">
-                  <div className="flex items-center justify-between text-sm font-bold text-slate-800">
-                    <span>Як рахується прогрес</span>
-                    <span className="text-indigo-600">{progressPercent}%</span>
-                  </div>
-                  <div className="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-gradient-to-r from-indigo-600 to-emerald-500 rounded-full transition-all"
-                      style={{ width: `${progressPercent}%` }}
-                    />
-                  </div>
-                  <ul className="text-xs text-slate-600 space-y-1">
-                    <li>• 40% — позначено вивченими ({learnedCount}/{totalCount})</li>
-                    <li>• 35% — відкрито простими словами ({exploredSimpleCount}/{totalCount})</li>
-                    <li>• 25% — пройдено самоперевірку ({checkedCount}/{totalCount})</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-              <button
-                type="button"
-                onClick={() => {
-                  setPrepTab('menu');
-                  setScreen('prep');
-                }}
-                className="text-left bg-white hover:border-indigo-300 rounded-2xl border border-slate-200 p-6 transition flex flex-col justify-between gap-4 cursor-pointer"
-              >
-                <div>
-                  <div className="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
-                    <Brain className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-lg font-bold text-slate-900 mb-1">Питання (повний екран)</h3>
-                  <p className="text-sm text-slate-600">Визначення → простими словами → свайп на перевірку.</p>
-                </div>
-                <span className="text-sm font-semibold text-indigo-600">Відкрити питання →</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setPrepTab('match');
-                  setScreen('prep');
-                }}
-                className="text-left bg-white hover:border-emerald-300 rounded-2xl border border-slate-200 p-6 transition flex flex-col justify-between gap-4 cursor-pointer"
-              >
-                <div>
-                  <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
-                    <Gamepad2 className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-lg font-bold text-slate-900 mb-1">Гра: поєднай пари</h3>
-                  <p className="text-sm text-slate-600">З’єднуй термін із поясненням простими словами.</p>
-                </div>
-                <span className="text-sm font-semibold text-emerald-600">Грати в пари →</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setPrepTab('quiz');
-                  setScreen('prep');
-                }}
-                className="text-left bg-white hover:border-amber-300 rounded-2xl border border-slate-200 p-6 transition flex flex-col justify-between gap-4 cursor-pointer"
-              >
-                <div>
-                  <div className="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
-                    <Trophy className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-lg font-bold text-slate-900 mb-1">Квіз та тренажер</h3>
-                  <p className="text-sm text-slate-600">Вибір пояснення простими словами або перевірка тексту.</p>
-                </div>
-                <span className="text-sm font-semibold text-amber-600">Пройти квіз →</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setPrepTab('flashcards');
-                  setScreen('prep');
-                }}
-                className="text-left bg-white hover:border-purple-300 rounded-2xl border border-slate-200 p-6 transition flex flex-col justify-between gap-4 cursor-pointer"
-              >
-                <div>
-                  <div className="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-4">
-                    <Layers className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-lg font-bold text-slate-900 mb-1">Картки пам’яті</h3>
-                  <p className="text-sm text-slate-600">Питання → визначення → простими словами.</p>
-                </div>
-                <span className="text-sm font-semibold text-purple-600">Відкрити картки →</span>
-              </button>
-            </section>
-
-            <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              <div className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-3">
-                <div>
-                  <h3 className="text-base font-bold text-slate-900">Словник термінів ({safeTerms.length})</h3>
-                  <p className="text-sm text-slate-600 mt-1">Простими словами + точне визначення.</p>
-                </div>
+          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {homeButtons.map((btn) => {
+              const Icon = btn.icon;
+              return (
                 <button
+                  key={btn.key}
                   type="button"
-                  onClick={() => setScreen('terms')}
-                  className="rounded-xl bg-slate-900 text-white text-sm font-semibold px-4 py-2.5 cursor-pointer w-fit"
+                  onClick={btn.onClick}
+                  className={`min-h-[210px] w-full text-left bg-white ${btn.hoverBorder} hover:shadow-sm rounded-3xl border border-slate-200 p-6 transition flex flex-col justify-between gap-4 cursor-pointer`}
                 >
-                  Відкрити словник
+                  <div>
+                    <div className={`w-11 h-11 rounded-xl ${btn.iconBg} flex items-center justify-center mb-4`}>
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-lg font-bold text-slate-900 mb-1.5">{btn.title}</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">{btn.description}</p>
+                  </div>
+                  <span className={`text-sm font-semibold ${btn.ctaColor}`}>{btn.cta}</span>
                 </button>
-              </div>
-
-              <div className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-3">
-                <div>
-                  <h3 className="text-base font-bold text-slate-900">Шпаргалка та ситуації</h3>
-                  <p className="text-sm text-slate-600 mt-1">Швидке повторення та практичні кейси.</p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setScreen('cheat')}
-                    className="rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 cursor-pointer"
-                  >
-                    Шпаргалка
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setScreen('situations')}
-                    className="rounded-xl bg-amber-600 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 cursor-pointer"
-                  >
-                    Ситуації
-                  </button>
-                </div>
-              </div>
-
-              <div className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-3">
-                <div>
-                  <h3 className="text-base font-bold text-slate-900">Симуляція іспиту</h3>
-                  <p className="text-sm text-slate-600 mt-1">10 випадкових питань із самоперевіркою.</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={startExam}
-                  className="rounded-xl bg-purple-600 text-white text-sm font-semibold px-4 py-2.5 cursor-pointer w-fit"
-                >
-                  Почати іспит
-                </button>
-              </div>
-            </section>
-          </div>
+              );
+            })}
+          </section>
         )}
 
         {screen === 'prep' && (
@@ -1451,7 +1399,7 @@ export default function App() {
               {renderAvatarBadge('w-16 h-16 text-3xl')}
               <div>
                 <h2 className="text-xl font-extrabold text-slate-900">{user.username}</h2>
-                <p className="text-sm text-slate-500">Прогрес: {progressPercent}% • Бали: {progress.gameScore || 0}</p>
+                <p className="text-sm text-slate-500">Бали: {progress.gameScore || 0}</p>
               </div>
             </div>
 
