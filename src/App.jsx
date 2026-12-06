@@ -965,13 +965,7 @@ function PaletteBackdrop() {
   );
 }
 
-function GateScreen({
-  unlocked,
-  onUnlock,
-}: {
-  unlocked: boolean;
-  onUnlock: () => void;
-}) {
+function GateScreen({ unlocked, onUnlock }) {
   const [codeMode, setCodeMode] = useState(false);
   const [movedLeft, setMovedLeft] = useState(false);
   const [bubbleVisible, setBubbleVisible] = useState(false);
