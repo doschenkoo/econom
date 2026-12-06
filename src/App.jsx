@@ -58,18 +58,30 @@ export default function App() {
     setLoading(true);
 
     if (authMode === 'register') {
-      const { data: existing } = await supabase.from('app_users').select('id').eq('username', username.trim()).single();
+      const { data: existing, error: checkError } = await supabase
+        .from('app_users')
+        .select('id')
+        .eq('username', username.trim())
+        .maybeSingle();
+
+      if (checkError) {
+        setLoading(false);
+        return setAuthError(`Помилка перевірки: ${checkError.message}`);
+      }
       if (existing) {
         setLoading(false);
         return setAuthError('Такий логін вже зайнятий');
       }
+
       const { data, error } = await supabase
         .from('app_users')
         .insert([{ username: username.trim(), password: password.trim() }])
         .select()
         .single();
-      if (error) setAuthError('Помилка реєстрації');
-      else {
+
+      if (error) {
+        setAuthError(`Помилка реєстрації: ${error.message}`);
+      } else {
         setUser(data);
         localStorage.setItem('econ_user', JSON.stringify(data));
       }
