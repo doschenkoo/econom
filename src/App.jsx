@@ -30,11 +30,8 @@ import {
 
 const STORAGE_KEY = 'econ_user_v3';
 const LEGACY_STORAGE_KEY = 'econ_user';
-const INTRO_UNLOCKED_KEY = 'econ_nani_intro_unlocked_v2';
+const INTRO_UNLOCKED_KEY = 'econ_nani_intro_unlocked_v3';
 const GATE_PASSWORD = '0984';
-
-const CAT_SPRITE_URL =
-  'https://cdn.corenexis.com/i/2178226119/486C741F-689B-4B5C-ACBF-2DF197621FBA_IMG_8730.jpeg';
 
 const AVATAR_PRESETS = [
   { id: 'av-lavender', label: 'Лаванда', emoji: '🎓', bg: 'bg-[#FFE3F4] text-[#2A1B24]' },
@@ -967,29 +964,57 @@ function PinkWaveBackdrop() {
   );
 }
 
-function HeadBobbingCat({ className = 'w-24 h-24' }) {
+function NaniCatSvg({ className = 'w-24 h-24' }) {
   return (
-    <div className={`${className} flex items-center justify-center select-none pointer-events-none`}>
-      <img
-        src={CAT_SPRITE_URL}
-        alt="Кіт Нані"
-        style={{
-          transformOrigin: '50% 65%',
-          animation: 'naniCatHeadSwing 1.8s ease-in-out infinite',
-        }}
-        className="w-full h-full object-contain rounded-2xl"
-      />
+    <div
+      style={{
+        transformOrigin: '50% 62%',
+        animation: 'naniCatHeadSwing 1.8s ease-in-out infinite',
+      }}
+      className={`${className} flex items-center justify-center select-none pointer-events-none`}
+    >
+      <svg viewBox="0 0 160 140" className="w-full h-full overflow-visible" aria-hidden="true">
+        {/* Ліве і праве вухо */}
+        <path
+          d="M36 68 C22 30, 38 10, 56 18 C68 24, 72 44, 70 56 Z"
+          fill="#2F5D73"
+        />
+        <ellipse cx="47" cy="40" rx="8" ry="15" transform="rotate(-14 47 40)" fill="#F9C8E4" />
+
+        <path
+          d="M124 68 C138 30, 122 10, 104 18 C92 24, 88 44, 90 56 Z"
+          fill="#2F5D73"
+        />
+        <ellipse cx="113" cy="40" rx="8" ry="15" transform="rotate(14 113 40)" fill="#F9C8E4" />
+
+        {/* Голова */}
+        <path
+          d="M32 76 C32 46, 54 38, 80 38 C106 38, 128 46, 128 76 C128 104, 108 118, 80 118 C52 118, 32 104, 32 76 Z"
+          fill="#2F5D73"
+        />
+
+        {/* Очі */}
+        <ellipse cx="57" cy="78" rx="12" ry="16" transform="rotate(-12 57 78)" fill="#FDFBF6" />
+        <ellipse cx="103" cy="78" rx="12" ry="16" transform="rotate(12 103 78)" fill="#FDFBF6" />
+
+        {/* Носик */}
+        <ellipse cx="80" cy="84" rx="5" ry="3.5" fill="#FDFBF6" />
+
+        {/* Вуса */}
+        <path d="M31 94 L15 102 M33 100 L18 110 M37 105 L25 117" stroke="#2F5D73" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M129 94 L145 102 M127 100 L142 110 M123 105 L135 117" stroke="#2F5D73" strokeWidth="3.5" strokeLinecap="round" />
+      </svg>
     </div>
   );
 }
 
 function SpeechBubble({ text }) {
   return (
-    <div className="relative bg-white border-2 border-[#2B1F27] rounded-xl px-4 py-2 shadow-[0_6px_16px_rgba(43,31,39,0.12)] text-sm sm:text-base font-extrabold text-[#2B1F27] whitespace-nowrap">
+    <div className="relative bg-white border-2 border-[#2B1F27] rounded-xl px-4 py-1.5 shadow-[0_6px_14px_rgba(43,31,39,0.12)] text-sm sm:text-base font-extrabold text-[#2B1F27] whitespace-nowrap">
       <span>{text}</span>
       <span
         aria-hidden="true"
-        className="block w-3 h-3 bg-white border-r-2 border-b-2 border-[#2B1F27] rotate-45 mx-auto -mb-3.5 mt-1"
+        className="block w-3 h-3 bg-white border-r-2 border-b-2 border-[#2B1F27] rotate-45 mx-auto -mb-3 mt-1"
       />
     </div>
   );
@@ -1095,7 +1120,7 @@ export default function App() {
       setPinDigits([]);
       setGateError('');
     } else {
-      setGateError('Невірний пароль.');
+      setGateError('Невірний пароль');
       setPinDigits([]);
     }
   };
@@ -1644,16 +1669,16 @@ export default function App() {
             }`}
           >
             <div className="bg-[#F9C8E4]/90 text-[#2B1F27] text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full mb-4">
-              ПІДГОТОВКА · 90 ПИТАНЬ
+              ПІДГОТОВКА ДО ЕКОНОМІКИ
             </div>
 
             {isGate && (
-              <div className="mb-1.5">
+              <div className="mb-1">
                 <SpeechBubble text="введи пароль" />
               </div>
             )}
 
-            <HeadBobbingCat className="w-24 h-24 sm:w-28 sm:h-28 mb-2" />
+            <NaniCatSvg className="w-24 h-24 sm:w-28 sm:h-28 mb-2" />
 
             {isGreeting && (
               <div className="text-center space-y-1 mt-1">
