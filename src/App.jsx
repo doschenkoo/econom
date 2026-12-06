@@ -84,7 +84,7 @@ const GUIDE_QUESTIONS = [
     id: 5,
     title: 'Витрати виробництва: сутність та класифікація',
     textbook:
-      'Витрати виробництва — це грошовий вираз затрат усіх факторів виробництва. Бухгалтерські (явні) — реальні платежі; Економічні = явні + неявні. Постійні (FC) не залежать від обсягу випуску; Змінні (VC) змінюються з обсягом; Загальні (TC = FC + VC).',
+      'Витрати виробництва — це грошовий вираз затрат усіх факторів виробництва. Бухгалтерські (явні) — реальні платежі; Економічні = явні + неявні (альтернативні витрати власних ресурсів). Постійні (FC) не залежать від обсягу випуску; Змінні (VC) змінюються з обсягом; Загальні (TC = FC + VC).',
     simple:
       'Усе, що фірма витрачає на створення товару: постійні витрати платиш навіть при нульовому випуску (оренда), змінні ростуть разом із виробництвом (сировина).',
     keyPoint:
@@ -92,1545 +92,555 @@ const GUIDE_QUESTIONS = [
   },
 ];
 
-const GUIDE_TERMS = [
-  {
-    term: 'Амортизація',
+const VERIFIED_TERMS_MAP = {
+  'аграрні відносини': {
+    simple: 'Економічні стосунки в сільському господарстві.',
+    definition:
+      'Економічні відносини, що складаються між суб’єктами в процесі виробництва, розподілу, обміну і використання сільськогосподарської продукції.',
+  },
+  'агропромислова інтеграція': {
+    simple: 'Об’єднання фермерів і переробних заводів в один ланцюг.',
+    definition:
+      'Об’єктивний процес об’єднання спеціалізованого, пов’язаного спільним виробничим циклом сільськогосподарського і промислового виробництва в єдину систему відтворення.',
+  },
+  'агропромисловий комплекс (апк)': {
+    simple: 'Усе, що пов’язано з вирощуванням, переробкою і продажем їжі.',
+    definition:
+      'Сукупність економічних відносин між аграрним виробництвом і пов’язаними з ним галузями з приводу виробництва і доведення до споживачів продукції із сільськогосподарської сировини.',
+  },
+  'акціонерне товариство (ат)': {
+    simple: 'Велика компанія, капітал якої поділений на акції.',
+    definition:
+      'Організаційна форма підприємства, яке здійснює господарську діяльність на основі залучення грошових коштів шляхом випуску і продажу акцій.',
+  },
+  'акція': {
+    simple: 'Папір, що підтверджує твою частку в компанії і дає дивіденди.',
+    definition:
+      'Цінний папір без установленого строку обігу, що засвідчує пайову участь у статутному фонді АТ, право на управління та одержання частини прибутку (дивіденду).',
+  },
+  'акциз': {
+    simple: 'Спеціальний податок у ціні «шкідливих» або люксових товарів (алкоголь, тютюн, паливо).',
+    definition:
+      'Державний непрямий податок на певні продукти масового попиту (предмети розкоші, тютюн, алкоголь тощо), який стягують із виробників чи продавців.',
+  },
+  'амортизація': {
     simple: 'Відкладання грошей на заміну зношеного обладнання.',
     definition:
-      'Щоперіодні відрахування на списання вартості основного капіталу в міру його зносу.',
+      'Щоперіодні відрахування на списання вартості основного капіталу (поступове перенесення його вартості на продукцію в міру зносу).',
   },
-  {
-    term: 'Акція',
-    simple: 'Папір, що підтверджує частку в компанії і дає право на дивіденди.',
+  'асигнування': {
+    simple: 'Гроші з бюджету на утримання держустанов (шкіл, лікарень).',
+    definition: 'Видатки з бюджету на утримання підприємств та установ.',
+  },
+  'банківський кредит': {
+    simple: 'Гроші, які банк дає в борг під відсотки.',
     definition:
-      'Цінний папір без установленого строку обігу, що засвідчує пайову участь у статутному фонді АТ.',
+      'Форма кредиту, за якою банк надає клієнтові в тимчасове використання частину власного або залученого грошового капіталу на умовах повернення та платності у вигляді банківського відсотка.',
   },
-  {
-    term: 'Валовий внутрішній продукт (ВВП)',
+  'безробіття': {
+    simple: 'Люди хочуть і можуть працювати, але роботи немає.',
+    definition:
+      'Соціально-економічна ситуація, за якої частина активних працездатних громадян не може знайти роботи через переважання пропозиції робочої сили над попитом.',
+  },
+  'біржа': {
+    simple: 'Організований ринок, де торгують великими партіями товарів, акцій чи валюти.',
+    definition:
+      'Постійно функціонуючий ринок, на якому концентрується інформація про товар, відбувається купівля-продаж за зразками, формуються ціни, здійснюється торгівля цінними паперами та валютою.',
+  },
+  'благо': {
+    simple: 'Усе, що приносить користь і задовольняє потреби.',
+    definition:
+      'Усе те, що здатне задовольнити людські потреби (плоди природи, продукти праці, послуги, будь-які явища).',
+  },
+  'бухгалтерські витрати': {
+    simple: 'Реальні грошові витрати фірми за чеками (явні витрати).',
+    definition:
+      'Виражені в грошовій формі поточні витрати фірми на виробництво і реалізацію продукції.',
+  },
+  'валовий внутрішній продукт (ввп)': {
     simple: 'Вартість усіх кінцевих товарів і послуг, вироблених у країні за рік.',
     definition:
       'Ринкова вартість усіх кінцевих товарів і послуг, вироблених резидентами на території країни протягом року.',
   },
-  {
-    term: 'Інфляція',
+  'ввп номінальний / реальний': {
+    simple: 'Номінальний — у поточних цінах; реальний — у постійних цінах (без інфляції).',
+    definition:
+      'Номінальний ВВП — обчислений у поточних цінах; Реальний ВВП — обчислений у постійних (базових) цінах.',
+  },
+  'валюта': {
+    simple: 'Грошова одиниця країни (гривня, долар).',
+    definition: 'Тип грошової системи, яка діє в даній країні, а також грошова одиниця даної країни.',
+  },
+  'вартість товару': {
+    simple: 'Суспільно необхідна праця, яку вклали у створення товару.',
+    definition: 'Уречевлена в товарі суспільна праця виробника.',
+  },
+  'вартість додаткова': {
+    simple: 'Неоплачена праця найманого працівника, яку привласнює власник (за Марксом).',
+    definition:
+      'Вартість, створена працівником понад вартість його робочої сили і безкоштовно привласнена власником засобів виробництва.',
+  },
+  'вексель': {
+    simple: 'Борговий цінний папір із безумовним зобов’язанням сплатити гроші в строк.',
+    definition:
+      'Цінний папір, який засвідчує безумовне грошове зобов’язання векселедавця сплатити після настання строку визначену суму грошей.',
+  },
+  'венчурне підприємство': {
+    simple: 'Ризиковий бізнес, що вкладає кошти у високотехнологічні проєкти й стартапи.',
+    definition:
+      'Підприємство, створене для робіт у сфері фінансування високотехнологічних проєктів (ризикове).',
+  },
+  'відтворення': {
+    simple: 'Постійне повторення виробництва (просте або розширене).',
+    definition: 'Постійне відновлення, безперервне повторення процесу виробництва (просте та розширене).',
+  },
+  'власність': {
+    simple: 'Відносини між людьми щодо того, хто привласнює засоби виробництва та результати.',
+    definition:
+      'Сукупність відносин між суб’єктами господарювання з приводу привласнення засобів виробництва і його результатів.',
+  },
+  'гіперінфляція': {
+    simple: 'Надзвичайно швидке зростання цін (понад 50% на місяць або тисячі % на рік).',
+    definition:
+      'Інфляція, за якої річний приріст цін вимірюється тисячами відсотків (понад 50% на місяць).',
+  },
+  'гранична корисність': {
+    simple: 'Додаткове задоволення від ще однієї (останньої) одиниці спожитого товару.',
+    definition:
+      'Додаткова корисність або задоволення, одержане від споживання додаткової одиниці товару.',
+  },
+  'гроші': {
+    simple: 'Особливий товар — загальний еквівалент і посередник в обміні.',
+    definition:
+      'Особливий товар, який виконує роль загального еквівалента і виступає посередником в обміні товарів і послуг.',
+  },
+  'грошова маса': {
+    simple: 'Усі гроші (готівка та безготівкові кошти), що є в економіці.',
+    definition:
+      'Сукупність усіх грошових засобів у готівковій і безготівковій формах, які забезпечують реалізацію товарів і послуг.',
+  },
+  'грошова система': {
+    simple: 'Законодавчо закріплені правила і форма організації грошового обігу в країні.',
+    definition:
+      'Форма організації грошового обігу, яка історично склалася в певній країні і законодавчо закріплена.',
+  },
+  'грошове правило (фрідмана)': {
+    simple: 'Збільшувати грошову масу стабільно на 3–5% щороку.',
+    definition:
+      'Монетаристський принцип регулювання грошової маси центральним банком з метою щорічного стабільного збільшення кількості грошей в обігу на 3–5%.',
+  },
+  'грошовий обіг': {
+    simple: 'Безперервний рух готівкових і безготівкових грошей в економіці.',
+    definition:
+      'Безперервний рух грошей у готівковій і безготівковій формах, який обслуговує реалізацію товарів і нетоварні платежі.',
+  },
+  'грошові агрегати': {
+    simple: 'Показники грошової маси (M0, M1, M2, M3), згруповані за ліквідністю.',
+    definition:
+      'Специфічний елемент грошової маси, що характеризує певний набір її елементів залежно від рівня ліквідності.',
+  },
+  'державний борг': {
+    simple: 'Накопичена сума позичених урядом коштів для покриття дефіциту бюджету.',
+    definition:
+      'Накопичена сума позичених урядом коштів для фінансування дефіциту державного бюджету.',
+  },
+  'державний бюджет': {
+    simple: 'Головний фінансовий план (доходи і видатки) держави на рік.',
+    definition:
+      'Головний фінансовий план держави; система грошових відносин щодо формування та використання централізованого фонду ресурсів.',
+  },
+  'державний кредит': {
+    simple: 'Кредитні відносини, де держава є позичальником, кредитором або гарантом.',
+    definition:
+      'Система економічних відносин між державою і фізичними та юридичними особами, в якій держава виступає кредитором, гарантом або позичальником.',
+  },
+  'дефлятор ввп': {
+    simple: 'Індекс зміни цін усіх товарів і послуг у ВВП (номінальний ВВП поділити на реальний).',
+    definition:
+      'Індекс, який показує, на скільки змінилися ціни в даному році порівняно з базовим (відношення номінального ВВП до реального).',
+  },
+  'дефляція': {
+    simple: 'Зниження загального рівня цін (процес, протилежний інфляції).',
+    definition: 'Протилежний інфляції процес зниження загального рівня цін.',
+  },
+  'дивіденд': {
+    simple: 'Частина прибутку акціонерного товариства, яку виплачують власникам акцій.',
+    definition:
+      'Частина прибутку акціонерного товариства, яка розподіляється серед акціонерів пропорційно їхньому вкладеному капіталу; дохід на акцію.',
+  },
+  'дотації': {
+    simple: 'Безповоротна бюджетна допомога для покриття збитків і підтримки діяльності.',
+    definition:
+      'Допомога підприємствам, організаціям, установам з метою покриття збитків для підтримки їхньої діяльності.',
+  },
+  'дохід': {
+    simple: 'Потік грошових і натуральних надходжень за певний період.',
+    definition:
+      'У широкому розумінні — грошові та натуральні надходження; у вузькому — потік грошових надходжень за певний час.',
+  },
+  'економіка': {
+    simple: 'Господарство, сфера створення й споживання благ або мистецтво господарювання.',
+    definition:
+      'Мистецтво ведення домашнього господарства; народне господарство країни; сфера створення та споживання благ.',
+  },
+  'економікс': {
+    simple: 'Назва економічної науки (А. Маршалл), що вивчає вибір за обмежених ресурсів.',
+    definition:
+      'Назва економічної науки (А. Маршалл, 1890), яка досліджує проблеми ефективного використання обмежених ресурсів для максимального задоволення потреб.',
+  },
+  'економічна категорія': {
+    simple: 'Узагальнене наукове поняття, що відображає суттєві риси економічних явищ.',
+    definition: 'Узагальнене абстрактне поняття, яке виражає певні сторони економічних явищ і процесів.',
+  },
+  'економічна система': {
+    simple: 'Спосіб організації економіки (за формою власності та механізмом координації).',
+    definition:
+      'Певний спосіб організації господарського життя, який визначається двома критеріями: пануючою формою власності та координаційним механізмом.',
+  },
+  'економічна теорія': {
+    simple: 'Наука про ефективне господарювання в умовах обмежених ресурсів і безмежних потреб.',
+    definition:
+      'Суспільна наука, яка вивчає закони розвитку економічних систем, діяльність суб’єктів щодо ефективного господарювання в умовах обмежених ресурсів для задоволення безмежних потреб.',
+  },
+  'економічне зростання': {
+    simple: 'Збільшення реального ВВП порівняно з попереднім періодом.',
+    definition: 'Зростання реального ВВП порівняно з попереднім періодом.',
+  },
+  'економічний закон': {
+    simple: 'Стійкий, об’єктивний причинно-наслідковий зв’язок в економічних процесах.',
+    definition:
+      'Стійкий, істотний, причинно-наслідковий зв’язок і взаємозалежність у явищах і процесах економічного життя.',
+  },
+  'економічний інтерес': {
+    simple: 'Усвідомлене прагнення задовольнити потреби, що спонукає до господарських дій.',
+    definition:
+      'Усвідомлене прагнення економічних суб’єктів задовольнити певні потреби, що є об’єктивним спонукальним мотивом їхньої господарської діяльності.',
+  },
+  'економічні блага': {
+    simple: 'Обмежені товари і послуги, створені в результаті економічної діяльності.',
+    definition:
+      'Товари і послуги, створені в результаті економічної діяльності, які існують в обмеженій кількості.',
+  },
+  'економічні потреби': {
+    simple: 'Потреби в економічних благах, для задоволення яких потрібне виробництво.',
+    definition:
+      'Потреби в економічних благах; потреби, для задоволення яких потрібне виробництво.',
+  },
+  'еластичність': {
+    simple: 'Міра чутливості однієї змінної (наприклад, попиту) до зміни іншої (ціни або доходу).',
+    definition:
+      'Міра чутливості (здатність реагувати) однієї економічної змінної на зміни в іншій економічній змінній.',
+  },
+  'емісія': {
+    simple: 'Випуск в обіг додаткових грошей або цінних паперів.',
+    definition: 'Випуск в обіг додаткової кількості грошей (або цінних паперів).',
+  },
+  'закон енгеля': {
+    simple: 'Зі зростанням доходу сім’ї частка витрат на їжу падає, а на послуги/розвиток зростає.',
+    definition:
+      'У міру зростання доходів сім’ї споживання збільшується в різних пропорціях: частка витрат на харчування падає, а на соціально-культурні потреби зростає.',
+  },
+  'закон попиту': {
+    simple: 'За незмінних інших умов зі зростанням ціни величина попиту зменшується (і навпаки).',
+    definition:
+      'Обернений причинно-наслідковий зв’язок між ціною і величиною попиту (рух точки вздовж кривої).',
+  },
+  'закон спадної граничної корисності': {
+    simple: 'Кожна наступна одиниця спожитого блага приносить менше додаткового задоволення.',
+    definition:
+      'Закон, згідно з яким при збільшенні споживання певного товару його гранична корисність зменшується.',
+  },
+  'заробітна плата': {
+    simple: 'Грошовий вираз вартості (ціни) робочої сили, дохід найманого працівника.',
+    definition: 'Грошовий вираз вартості (ціни) робочої сили, необхідний для її відтворення.',
+  },
+  'засоби виробництва': {
+    simple: 'Предмети праці (сировина) та засоби праці (обладнання, інструменти).',
+    definition: 'Сукупність предметів праці (сировина) і засобів праці (інструменти, обладнання).',
+  },
+  'земельна рента': {
+    simple: 'Дохід власника землі та плата за користування землею і природними ресурсами.',
+    definition:
+      'Економічна форма реалізації права власності на землю; плата за користування землею та її природними ресурсами.',
+  },
+  'змішана економіка': {
+    simple: 'Система, яка поєднує різні форми власності, ринок і державне регулювання.',
+    definition:
+      'Економічна система, яка поєднує різні форми власності, ринковий і державний механізми регулювання.',
+  },
+  'інвестиції': {
+    simple: 'Довгострокове вкладення капіталу в бізнес чи активи з метою отримання доходу.',
+    definition:
+      'Сукупність витрат, що реалізуються у формі довгострокових вкладень капіталу в різні галузі та сфери економіки.',
+  },
+  'інжиніринг': {
+    simple: 'Надання інженерно-технічних та консультаційних послуг.',
+    definition: 'Система надання інженерно-консультаційних послуг фірмою-консультантом фірмі-клієнту.',
+  },
+  'інституціоналізм': {
+    simple: 'Напрям, що вивчає вплив законів, звичок, корпорацій та інших інститутів на економіку.',
+    definition:
+      'Напрям економічної думки, який досліджує взаємозв’язок політичних, соціальних, юридичних правил («інститутів») та економіки.',
+  },
+  'інфляція': {
     simple: 'Знецінення грошей і стійке загальне зростання цін.',
     definition:
-      'Процес переповнення каналів грошового обігу надлишковою масою грошей, що веде до їх знецінення та зростання цін.',
+      'Процес переповнення каналів грошового обігу масою надлишкових грошей, що веде до їх знецінення та зростання загального рівня цін.',
   },
-  {
-    term: 'Ліквідність',
-    simple: 'Наскільки швидко актив можна перетворити на готівку без втрати ціни.',
+  'іпотечний кредит': {
+    simple: 'Довгострокова позика під заставу нерухомого майна.',
+    definition: 'Довгострокова позика під заставу нерухомого майна.',
+  },
+  'капітал': {
+    simple: 'Вартість, що самозростає (ресурси/гроші, які працюють і приносять дохід).',
+    definition:
+      'Вартість, що самозростає; багатство, яке приносить дохід. (Основний — служить багато циклів; Оборотний — 1 цикл).',
+  },
+  'картель': {
+    simple: 'Угода незалежних фірм однієї галузі про ціни, обсяги або поділ ринку.',
+    definition:
+      'Угода (закрита або відкрита) між незалежними підприємствами однієї галузі щодо проведення єдиної цінової політики чи поділу ринку.',
+  },
+  'кейнсіанство': {
+    simple: 'Течія, що обґрунтовує активне державне регулювання через стимулювання сукупного попиту.',
+    definition:
+      'Економічне вчення (Дж. М. Кейнс), яке обґрунтовує державне регулювання економіки шляхом стимулювання попиту через фіскальну та монетарну політику.',
+  },
+  'командно-адміністративна економіка': {
+    simple: 'Система з державною власністю та директивним плануванням згори.',
+    definition:
+      'Економічна система, заснована на державній власності з централізованим директивним плануванням.',
+  },
+  'комерційний кредит': {
+    simple: 'Кредит між підприємствами у формі продажу товарів із відстрочкою платежу.',
+    definition:
+      'Кредит, що надається одним підприємством іншому у вигляді продажу товару з відстрочкою платежу.',
+  },
+  'конгломерат': {
+    simple: 'Багатогалузеве об’єднання фірм із різних галузей, створене шляхом поглинань.',
+    definition:
+      'Багатогалузеве об’єднання, яке утворюється шляхом експансії (поглинання) малих фірм.',
+  },
+  'конкуренція': {
+    simple: 'Економічне суперництво між виробниками за вигідніші умови та покупця.',
+    definition:
+      'Економічне суперництво між відокремленими виробниками за найвигідніші умови виробництва та реалізації продукції.',
+  },
+  'концерн': {
+    simple: 'Об’єднання різних підприємств під єдиним фінансовим контролем.',
+    definition:
+      'Об’єднання промислових, фінансових, торговельних підприємств, які формально зберігають самостійність, але фактично підпорядковуються єдиному фінансовому контролю.',
+  },
+  'кредит': {
+    simple: 'Надання вільних коштів у тимчасове користування на умовах повернення та платності.',
+    definition:
+      'Система відносин з приводу акумуляції та використання тимчасово вільних коштів на основі повернення та платності у формі позичкового відсотка.',
+  },
+  'кредитна система': {
+    simple: 'Сукупність кредитних відносин, принципів, форм та кредитно-фінансових установ.',
+    definition:
+      'Система кредитних відносин, принципів і форм кредитування та сукупність кредитно-фінансових установ.',
+  },
+  'лізинг (лізинговий кредит)': {
+    simple: 'Довгострокова оренда майна (часто з правом викупу) через лізингову компанію.',
+    definition:
+      'Відносини між юридичними особами щодо довгострокової оренди майна, яке лізингова компанія (банк) купує на замовлення орендаря.',
+  },
+  'ліквідність': {
+    simple: 'Здатність активу швидко перетворюватися на гроші без втрати номінальної вартості.',
     definition:
       'Здатність фінансового активу перетворюватися на готівку якнайшвидше та без втрати номінальної вартості.',
   },
-  {
-    term: 'Олігополія',
-    simple: 'Кілька великих фірм ділять між собою весь ринок.',
+  'ломбардний кредит': {
+    simple: 'Короткострокова позика під заставу рухомого майна, яке можна швидко реалізувати.',
+    definition: 'Короткостроковий кредит під заставу рухомого майна, яке можна швидко реалізувати.',
+  },
+  'маржиналізм': {
+    simple: 'Підхід, заснований на аналізі граничних (додаткових) економічних величин.',
     definition:
-      'Тип ринкової структури, коли декілька великих фірм контролюють виробництво та збут основної маси продукції.',
+      'Напрям економічної думки, заснований на дослідженні граничних економічних величин (граничної корисності, витрат, продуктивності).',
   },
-];
-
-const GUIDE_SITUATIONS = [
-  {
-    id: 'sit-1',
-    title: 'На ринку зросла ціна на борошно та електроенергію — що з ціною і кількістю хліба?',
-    description: 'У пекарні зросли витрати на сировину та енергоносії. Визнач, яка крива зсувається і куди.',
-    solution:
-      'Зростання витрат виробництва зменшує пропозицію (крива S зсувається вліво). За незмінного попиту рівноважна ціна зростає (P ↑), а кількість зменшується (Q ↓).',
+  'матеріальне виробництво': {
+    simple: 'Створення матеріально-речових благ і матеріальних послуг (заводи, агро, транспорт).',
+    definition:
+      'Сукупність галузей і сфер, які виробляють матеріально-речові блага й надають матеріальні послуги.',
   },
-  {
-    id: 'sit-2',
-    title: 'Фірма продає товар із нееластичним попитом і піднімає ціну на 15%. Як зміниться виручка?',
-    description: 'Покупці слабо реагують на зміну ціни (|Ed| < 1). Оціни вплив на загальну виручку.',
-    solution:
-      'За нееластичного попиту падіння кількості продажів менше за зростання ціни, тому загальна виручка фірми (TR = P × Q) зросте.',
+  'меркантилізм': {
+    simple: 'Раннє вчення: багатство в золоті та активному торговельному балансі.',
+    definition:
+      'Економічне вчення і протекціоністська політика XV–XVII ст., що ототожнювала багатство із золотом та активним торговельним балансом.',
   },
-];
-
-function normalizeText(str = '') {
-  return String(str)
-    .toLowerCase()
-    .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()'"«»…—–?]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function checkSimilarity(userText, targetText) {
-  const clean = (str) =>
-    normalizeText(str)
-      .split(' ')
-      .filter((w) => w.length > 2);
-
-  const targetWords = clean(targetText);
-  const userWords = clean(userText);
-  if (!targetWords.length || !userWords.length) return 0;
-
-  let matches = 0;
-  for (const tw of targetWords) {
-    const prefix = tw.slice(0, Math.min(5, tw.length));
-    const found = userWords.some(
-      (uw) =>
-        uw === tw ||
-        uw.startsWith(prefix) ||
-        tw.startsWith(uw.slice(0, Math.min(5, uw.length)))
-    );
-    if (found) matches += 1;
-  }
-
-  const denominator = Math.max(1, Math.ceil(targetWords.length * 0.45));
-  return Math.min(100, Math.round((matches / denominator) * 100));
-}
-
-function buildDefaultProgress() {
-  return {
-    learnedIds: [],
-    masteredIds: [],
-    exploredSimpleIds: [],
-    checkedIds: [],
-    gameScore: 0,
-    notes: {},
-  };
-}
-
-function getSimpleExplanation(q) {
-  if (!q) return '';
-  if (q.simple) return q.simple;
-  if (q.keyPoint) return `Простими словами: ${q.keyPoint}`;
-  return 'Пояснення простими словами доповнюється.';
-}
-
-export default function App() {
-  const [user, setUser] = useState(null);
-  const [authMode, setAuthMode] = useState('login');
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
-  const [authError, setAuthError] = useState('');
-  const [loadingAuth, setLoadingAuth] = useState(false);
-
-  const [screen, setScreen] = useState('home');
-  const [prepTab, setPrepTab] = useState('menu');
-
-  const [progress, setProgress] = useState(buildDefaultProgress);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [onlyUnlearned, setOnlyUnlearned] = useState(false);
-
-  const [activeQ, setActiveQ] = useState(null);
-  const [fullScreenStep, setFullScreenStep] = useState(1);
-  const [swipeCheckText, setSwipeCheckText] = useState('');
-  const [swipeCheckResult, setSwipeCheckResult] = useState(null);
-  const fullScreenTouchStartX = useRef(null);
-
-  const [editNickname, setEditNickname] = useState('');
-  const [currentPasswordInput, setCurrentPasswordInput] = useState('');
-  const [newPasswordInput, setNewPasswordInput] = useState('');
-  const [selectedAvatarId, setSelectedAvatarId] = useState('av-lavender');
-  const [customAvatarDataUrl, setCustomAvatarDataUrl] = useState('');
-  const [profileMessage, setProfileMessage] = useState('');
-
-  const [revealedAnswers, setRevealedAnswers] = useState({});
-  const [quizIndex, setQuizIndex] = useState(0);
-  const [quizAnswer, setQuizAnswer] = useState('');
-  const [quizFeedback, setQuizFeedback] = useState(null);
-  const [selectedMcqOption, setSelectedMcqOption] = useState(null);
-  const [showQuizModel, setShowQuizModel] = useState(false);
-
-  const [cardIndex, setCardIndex] = useState(0);
-  const [cardSide, setCardSide] = useState('front');
-
-  const [matchRoundPairs, setMatchRoundPairs] = useState({ terms: [], meanings: [] });
-  const [selectedMatchTerm, setSelectedMatchTerm] = useState(null);
-  const [selectedMatchMeaning, setSelectedMatchMeaning] = useState(null);
-  const [matchedPairIds, setMatchedPairIds] = useState([]);
-  const [wrongPairFlash, setWrongPairFlash] = useState(null);
-  const [matchStatusText, setMatchStatusText] = useState('');
-
-  const [examQuestions, setExamQuestions] = useState([]);
-  const [examIndex, setExamIndex] = useState(0);
-  const [examAnswers, setExamAnswers] = useState({});
-  const [examFinished, setExamFinished] = useState(false);
-
-  const [openSituationId, setOpenSituationId] = useState(null);
-  const [revealedSituations, setRevealedSituations] = useState({});
-  const [termQuery, setTermQuery] = useState('');
-
-  const mainContainerRef = useRef(null);
-
-  const safeQuestions = useMemo(() => {
-    if (Array.isArray(QUESTIONS) && QUESTIONS.length >= 20) return QUESTIONS;
-    if (Array.isArray(QUESTIONS) && QUESTIONS.length > 0) {
-      const existingIds = new Set(QUESTIONS.map((q) => q.id));
-      return [...QUESTIONS, ...GUIDE_QUESTIONS.filter((g) => !existingIds.has(g.id))];
-    }
-    return GUIDE_QUESTIONS;
-  }, []);
-
-  const safeTerms = useMemo(() => {
-    if (Array.isArray(TERMS) && TERMS.length > 0) {
-      return TERMS.map((t, idx) => {
-        const fallback = GUIDE_TERMS[idx % GUIDE_TERMS.length];
-        return {
-          ...t,
-          simple: t.simple || fallback?.simple || 'Коротке пояснення простими словами.',
-          definition: t.definition || t.meaning || fallback?.definition || 'Визначення за підручником.',
-        };
-      });
-    }
-    return GUIDE_TERMS;
-  }, []);
-
-  const safeSituations = useMemo(() => {
-    if (Array.isArray(SITUATIONS) && SITUATIONS.length > 0) return SITUATIONS;
-    return GUIDE_SITUATIONS;
-  }, []);
-
-  useEffect(() => {
-    if (mainContainerRef.current) {
-      mainContainerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [screen, prepTab, activeQ]);
-
-  const syncProfileFields = (u) => {
-    if (!u) return;
-    setEditNickname(u.username || '');
-    setSelectedAvatarId(u.avatar_id || 'av-lavender');
-    setCustomAvatarDataUrl(u.custom_avatar || '');
-  };
-
-  const persistProgress = async (nextProgress, currentUser = user) => {
-    setProgress(nextProgress);
-    if (currentUser?.id && !currentUser.localOnly) {
-      try {
-        await supabase
-          .from('profiles')
-          .update({
-            learned_ids: nextProgress.learnedIds,
-            mastered_ids: nextProgress.masteredIds,
-            notes: nextProgress.notes,
-          })
-          .eq('id', currentUser.id);
-      } catch (err) {
-        console.error('Supabase sync error:', err);
-      }
-    }
-    if (currentUser) {
-      const updatedUser = {
-        ...currentUser,
-        learned_ids: nextProgress.learnedIds,
-        mastered_ids: nextProgress.masteredIds,
-        explored_simple_ids: nextProgress.exploredSimpleIds,
-        checked_ids: nextProgress.checkedIds,
-        game_score: nextProgress.gameScore,
-        notes: nextProgress.notes,
-      };
-      setUser(updatedUser);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedUser));
-    }
-  };
-
-  useEffect(() => {
-    const rawSaved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
-    if (!rawSaved) return;
-    try {
-      const parsed = JSON.parse(rawSaved);
-      if (parsed && parsed.username) {
-        setProgress({
-          learnedIds: Array.isArray(parsed.learned_ids) ? parsed.learned_ids : [],
-          masteredIds: Array.isArray(parsed.mastered_ids) ? parsed.mastered_ids : [],
-          exploredSimpleIds: Array.isArray(parsed.explored_simple_ids) ? parsed.explored_simple_ids : [],
-          checkedIds: Array.isArray(parsed.checked_ids) ? parsed.checked_ids : [],
-          gameScore: typeof parsed.game_score === 'number' ? parsed.game_score : 0,
-          notes: parsed.notes && typeof parsed.notes === 'object' ? parsed.notes : {},
-        });
-        setUser(parsed);
-        syncProfileFields(parsed);
-      }
-    } catch (e) {
-      console.error('Error parsing saved session:', e);
-    }
-  }, []);
-
-  const setupMatchGame = () => {
-    const sourceTerms = safeTerms.filter((t) => t.term && t.simple);
-    const pool = [...sourceTerms].sort(() => Math.random() - 0.5).slice(0, 4);
-    const pairs = pool.map((item, idx) => ({
-      id: `match-${idx}-${item.term}`,
-      term: item.term,
-      simple: item.simple,
-    }));
-    const shuffledMeanings = [...pairs].sort(() => Math.random() - 0.5);
-    setMatchRoundPairs({ terms: pairs, meanings: shuffledMeanings });
-    setSelectedMatchTerm(null);
-    setSelectedMatchMeaning(null);
-    setMatchedPairIds([]);
-    setWrongPairFlash(null);
-    setMatchStatusText('Обери термін зліва та його пояснення простими словами справа.');
-  };
-
-  useEffect(() => {
-    setupMatchGame();
-  }, [safeTerms]);
-
-  const handleSelectMatchItem = (side, pairId) => {
-    if (matchedPairIds.includes(pairId)) return;
-    setWrongPairFlash(null);
-    const nextTerm = side === 'term' ? pairId : selectedMatchTerm;
-    const nextMeaning = side === 'meaning' ? pairId : selectedMatchMeaning;
-    setSelectedMatchTerm(nextTerm);
-    setSelectedMatchMeaning(nextMeaning);
-
-    if (nextTerm && nextMeaning) {
-      if (nextTerm === nextMeaning) {
-        const nextMatched = [...matchedPairIds, nextTerm];
-        setMatchedPairIds(nextMatched);
-        persistProgress({ ...progress, gameScore: (progress.gameScore || 0) + 10 });
-        setMatchStatusText(
-          nextMatched.length === matchRoundPairs.terms.length
-            ? 'Чудово! Усі пари з’єднано! Натисни «Новий раунд».'
-            : 'Правильна пара! +10 балів.'
-        );
-      } else {
-        setWrongPairFlash({ term: nextTerm, meaning: nextMeaning });
-        setMatchStatusText('Не збігається — спробуй ще раз.');
-      }
-      setTimeout(() => {
-        setSelectedMatchTerm(null);
-        setSelectedMatchMeaning(null);
-        setWrongPairFlash(null);
-      }, 450);
-    }
-  };
-
-  const handleAuthSubmit = async (e) => {
-    e.preventDefault();
-    setAuthError('');
-    const cleanUsername = username.trim();
-    const cleanPassword = password.trim();
-    if (!cleanUsername || !cleanPassword) {
-      setAuthError('Введіть логін та пароль.');
-      return;
-    }
-    setLoadingAuth(true);
-    try {
-      if (authMode === 'register') {
-        const { data: existing } = await supabase
-          .from('profiles')
-          .select('id')
-          .eq('username', cleanUsername)
-          .maybeSingle();
-        if (existing) {
-          setAuthError('Користувач з таким логіном уже існує.');
-          setLoadingAuth(false);
-          return;
-        }
-        const { data: created, error: insertErr } = await supabase
-          .from('profiles')
-          .insert([{ username: cleanUsername, password: cleanPassword, learned_ids: [], mastered_ids: [], notes: {} }])
-          .select()
-          .single();
-        if (insertErr) throw insertErr;
-        const sessionUser = { ...created, learned_ids: [], mastered_ids: [], explored_simple_ids: [], checked_ids: [], game_score: 0, notes: {} };
-        setUser(sessionUser);
-        syncProfileFields(sessionUser);
-        setProgress(buildDefaultProgress());
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(sessionUser));
-      } else {
-        const { data: found, error: loginErr } = await supabase
-          .from('profiles')
-          .select('*')
-          .eq('username', cleanUsername)
-          .eq('password', cleanPassword)
-          .maybeSingle();
-        if (loginErr) throw loginErr;
-        if (!found) {
-          setAuthError('Невірний логін або пароль.');
-          setLoadingAuth(false);
-          return;
-        }
-        const sessionUser = {
-          ...found,
-          learned_ids: Array.isArray(found.learned_ids) ? found.learned_ids : [],
-          mastered_ids: Array.isArray(found.mastered_ids) ? found.mastered_ids : [],
-          explored_simple_ids: [],
-          checked_ids: [],
-          game_score: 0,
-          notes: found.notes && typeof found.notes === 'object' ? found.notes : {},
-        };
-        setUser(sessionUser);
-        syncProfileFields(sessionUser);
-        setProgress({
-          learnedIds: sessionUser.learned_ids,
-          masteredIds: sessionUser.mastered_ids,
-          exploredSimpleIds: [],
-          checkedIds: [],
-          gameScore: 0,
-          notes: sessionUser.notes,
-        });
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(sessionUser));
-      }
-    } catch (err) {
-      const localUser = {
-        id: `local_${cleanUsername.toLowerCase()}`,
-        username: cleanUsername,
-        password: cleanPassword,
-        localOnly: true,
-        learned_ids: progress.learnedIds,
-        mastered_ids: progress.masteredIds,
-        explored_simple_ids: progress.exploredSimpleIds,
-        checked_ids: progress.checkedIds,
-        game_score: progress.gameScore,
-        notes: progress.notes,
-      };
-      setUser(localUser);
-      syncProfileFields(localUser);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(localUser));
-    } finally {
-      setLoadingAuth(false);
-    }
-  };
-
-  const handleLogout = () => {
-    setUser(null);
-    setScreen('home');
-    setPrepTab('menu');
-    setActiveQ(null);
-    localStorage.removeItem(STORAGE_KEY);
-    localStorage.removeItem(LEGACY_STORAGE_KEY);
-  };
-
-  const handleSaveProfileSettings = async (e) => {
-    e.preventDefault();
-    setProfileMessage('');
-    const trimmedNick = editNickname.trim();
-    if (!trimmedNick) {
-      setProfileMessage('Нік не може бути порожнім.');
-      return;
-    }
-    let nextPassword = user?.password;
-    if (newPasswordInput.trim()) {
-      if (newPasswordInput.trim().length < 4) {
-        setProfileMessage('Новий пароль має містити щонайменше 4 символи.');
-        return;
-      }
-      if (user?.password && !user.localOnly && currentPasswordInput.trim() && currentPasswordInput.trim() !== user.password) {
-        setProfileMessage('Поточний пароль введено невірно.');
-        return;
-      }
-      nextPassword = newPasswordInput.trim();
-    }
-    const updatedUser = {
-      ...user,
-      username: trimmedNick,
-      password: nextPassword,
-      avatar_id: selectedAvatarId,
-      custom_avatar: customAvatarDataUrl,
-    };
-    if (user?.id && !user.localOnly) {
-      try {
-        const payload = { username: trimmedNick };
-        if (newPasswordInput.trim()) payload.password = nextPassword;
-        await supabase.from('profiles').update(payload).eq('id', user.id);
-      } catch (err) {
-        console.error(err);
-      }
-    }
-    setUser(updatedUser);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedUser));
-    setCurrentPasswordInput('');
-    setNewPasswordInput('');
-    setProfileMessage('Збережено: нік, пароль та аватарку оновлено.');
-  };
-
-  const handleCustomAvatarUpload = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setCustomAvatarDataUrl(reader.result);
-        setProfileMessage('Аватарку завантажено. Натисни «Зберегти зміни профілю».');
-      }
-    };
-    reader.readAsDataURL(file);
-  };
-
-  const openFullScreenQuestion = (q) => {
-    setActiveQ(q);
-    setFullScreenStep(1);
-    setSwipeCheckText(progress.notes?.[q.id] || '');
-    setSwipeCheckResult(null);
-  };
-
-  const handleFullScreenTap = () => {
-    if (!activeQ) return;
-    if (fullScreenStep === 1) {
-      setFullScreenStep(2);
-      if (!progress.exploredSimpleIds.includes(activeQ.id)) {
-        persistProgress({ ...progress, exploredSimpleIds: [...progress.exploredSimpleIds, activeQ.id] });
-      }
-    } else if (fullScreenStep === 2) {
-      setFullScreenStep(1);
-    }
-  };
-
-  const handleActivateSwipeCheck = () => {
-    if (!activeQ) return;
-    setFullScreenStep(3);
-    if (!progress.exploredSimpleIds.includes(activeQ.id)) {
-      persistProgress({ ...progress, exploredSimpleIds: [...progress.exploredSimpleIds, activeQ.id] });
-    }
-  };
-
-  const handleCheckSwipeExplanation = () => {
-    if (!activeQ) return;
-    const reference = `${activeQ.keyPoint || ''} ${activeQ.simple || ''} ${activeQ.textbook || ''}`;
-    const score = checkSimilarity(swipeCheckText, reference);
-    const passed = score >= 45 && swipeCheckText.trim().length >= 8;
-
-    setSwipeCheckResult({
-      score,
-      passed,
-      verdict: passed
-        ? 'Чудово! Ти правильно зрозумів(-ла) головний сенс.'
-        : 'Сенс частково схоплено — додай ще 1–2 ключові слова з визначення.',
-    });
-
-    const nextChecked = passed && !progress.checkedIds.includes(activeQ.id) ? [...progress.checkedIds, activeQ.id] : progress.checkedIds;
-    const nextLearned = passed && !progress.learnedIds.includes(activeQ.id) ? [...progress.learnedIds, activeQ.id] : progress.learnedIds;
-
-    persistProgress({
-      ...progress,
-      checkedIds: nextChecked,
-      learnedIds: nextLearned,
-      gameScore: passed ? (progress.gameScore || 0) + 15 : progress.gameScore || 0,
-      notes: { ...progress.notes, [activeQ.id]: swipeCheckText },
-    });
-  };
-
-  const toggleLearned = async (qId) => {
-    const exists = progress.learnedIds.includes(qId);
-    const nextLearned = exists ? progress.learnedIds.filter((id) => id !== qId) : [...progress.learnedIds, qId];
-    await persistProgress({ ...progress, learnedIds: nextLearned });
-  };
-
-  const startExam = () => {
-    const pool = [...safeQuestions].sort(() => Math.random() - 0.5);
-    setExamQuestions(pool.slice(0, Math.min(10, pool.length)));
-    setExamIndex(0);
-    setExamAnswers({});
-    setExamFinished(false);
-    setScreen('exam');
-  };
-
-  const quizMcqData = useMemo(() => {
-    const currentQ = safeQuestions[quizIndex];
-    if (!currentQ) return null;
-    const correctSimple = getSimpleExplanation(currentQ);
-    const distractors = safeQuestions
-      .filter((_, idx) => idx !== quizIndex)
-      .slice(0, 3)
-      .map((item) => getSimpleExplanation(item));
-    const options = [correctSimple, ...distractors].sort((a, b) => a.localeCompare(b, 'uk'));
-    return { correctSimple, options };
-  }, [safeQuestions, quizIndex]);
-
-  const handleSelectMcqOption = (opt) => {
-    if (!quizMcqData || selectedMcqOption !== null) return;
-    setSelectedMcqOption(opt);
-    const currentQ = safeQuestions[quizIndex];
-    if (opt === quizMcqData.correctSimple) {
-      const nextLearned = currentQ && !progress.learnedIds.includes(currentQ.id) ? [...progress.learnedIds, currentQ.id] : progress.learnedIds;
-      persistProgress({ ...progress, learnedIds: nextLearned, gameScore: (progress.gameScore || 0) + 10 });
-    }
-  };
-
-  const handleCheckQuizAnswer = () => {
-    const currentQ = safeQuestions[quizIndex];
-    if (!currentQ) return;
-    const score = checkSimilarity(quizAnswer, `${currentQ.keyPoint || ''} ${currentQ.simple || ''} ${currentQ.textbook || ''}`);
-    setQuizFeedback(score);
-    if (score >= 50 && !progress.learnedIds.includes(currentQ.id)) {
-      persistProgress({ ...progress, learnedIds: [...progress.learnedIds, currentQ.id] });
-    }
-  };
-
-  const nextQuizQuestion = () => {
-    if (!safeQuestions.length) return;
-    setQuizIndex((prev) => (prev + 1) % safeQuestions.length);
-    setQuizAnswer('');
-    setQuizFeedback(null);
-    setSelectedMcqOption(null);
-    setShowQuizModel(false);
-  };
-
-  const filteredQuestions = safeQuestions.filter((q) => {
-    const qStr = searchQuery.toLowerCase();
-    const matchesSearch =
-      !searchQuery.trim() ||
-      String(q.title || '').toLowerCase().includes(qStr) ||
-      String(q.textbook || '').toLowerCase().includes(qStr) ||
-      String(q.simple || '').toLowerCase().includes(qStr) ||
-      String(q.id || '').toLowerCase().includes(qStr);
-    const matchesLearned = !onlyUnlearned || !progress.learnedIds.includes(q.id);
-    return matchesSearch && matchesLearned;
-  });
-
-  const filteredTerms = safeTerms.filter((t) => {
-    if (!termQuery.trim()) return true;
-    const q = termQuery.toLowerCase();
-    return (
-      String(t.term || '').toLowerCase().includes(q) ||
-      String(t.simple || '').toLowerCase().includes(q) ||
-      String(t.definition || '').toLowerCase().includes(q)
-    );
-  });
-
-  const activeAvatarPreset = AVATAR_PRESETS.find((a) => a.id === (user?.avatar_id || selectedAvatarId)) || AVATAR_PRESETS[0];
-
-  const renderAvatarBadge = (sizeClass = 'w-10 h-10 text-lg') => {
-    const avatarUrl = user?.custom_avatar || customAvatarDataUrl;
-    return (
-      <div className={`${sizeClass} rounded-2xl ${activeAvatarPreset.bg} flex items-center justify-center font-bold overflow-hidden border border-slate-200 shrink-0`}>
-        {avatarUrl ? <img src={avatarUrl} alt="Аватар" className="w-full h-full object-cover" /> : <span>{activeAvatarPreset.emoji}</span>}
-      </div>
-    );
-  };
-
-  if (!user) {
-    return (
-      <div className="min-h-screen w-full bg-[#F4F6F9] text-[#1E293B] flex items-center justify-center p-4">
-        <div className="w-full max-w-md bg-white rounded-3xl shadow-lg border border-slate-200 p-6 sm:p-8">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <span className="inline-block text-xs font-semibold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full mb-2">
-                Економічний тренажер
-              </span>
-              <h1 className="text-2xl font-bold text-slate-900">
-                {authMode === 'login' ? 'Вхід до кабінету' : 'Реєстрація'}
-              </h1>
-            </div>
-            <div className="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center">
-              <GraduationCap className="w-6 h-6" />
-            </div>
-          </div>
-
-          {authError && (
-            <div className="mb-4 rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-sm text-rose-700">
-              {authError}
-            </div>
-          )}
-
-          <form onSubmit={handleAuthSubmit} className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Логін</label>
-              <input
-                type="text"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="student_01"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Пароль</label>
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              />
-            </div>
-            <button
-              type="submit"
-              disabled={loadingAuth}
-              className="w-full rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-4 text-sm cursor-pointer"
-            >
-              {loadingAuth ? 'Зачекайте...' : authMode === 'login' ? 'Увійти' : 'Створити акаунт'}
-            </button>
-          </form>
-
-          <div className="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between text-sm">
-            <span className="text-slate-500">{authMode === 'login' ? 'Немає акаунту?' : 'Вже є акаунт?'}</span>
-            <button
-              type="button"
-              onClick={() => {
-                setAuthMode(authMode === 'login' ? 'register' : 'login');
-                setAuthError('');
-              }}
-              className="font-semibold text-indigo-600 cursor-pointer"
-            >
-              {authMode === 'login' ? 'Зареєструватися' : 'Увійти'}
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  const totalCount = safeQuestions.length;
-  const homeButtons = [
-    {
-      key: 'questions',
-      title: 'Питання (повний екран)',
-      description: 'Визначення → простими словами → свайп на перевірку.',
-      cta: 'Відкрити питання →',
-      icon: Brain,
-      iconBg: 'bg-indigo-50 text-indigo-600',
-      ctaColor: 'text-indigo-600',
-      hoverBorder: 'hover:border-indigo-300',
-      onClick: () => {
-        setPrepTab('menu');
-        setScreen('prep');
-      },
-    },
-    {
-      key: 'match',
-      title: 'Гра: поєднай пари',
-      description: 'З’єднуй термін із поясненням простими словами.',
-      cta: 'Грати в пари →',
-      icon: Gamepad2,
-      iconBg: 'bg-emerald-50 text-emerald-600',
-      ctaColor: 'text-emerald-600',
-      hoverBorder: 'hover:border-emerald-300',
-      onClick: () => {
-        setPrepTab('match');
-        setScreen('prep');
-      },
-    },
-    {
-      key: 'quiz',
-      title: 'Квіз та тренажер',
-      description: 'Вибір пояснення простими словами або перевірка тексту.',
-      cta: 'Пройти квіз →',
-      icon: Trophy,
-      iconBg: 'bg-amber-50 text-amber-600',
-      ctaColor: 'text-amber-600',
-      hoverBorder: 'hover:border-amber-300',
-      onClick: () => {
-        setPrepTab('quiz');
-        setScreen('prep');
-      },
-    },
-    {
-      key: 'flashcards',
-      title: 'Картки пам’яті',
-      description: 'Питання → визначення → простими словами.',
-      cta: 'Відкрити картки →',
-      icon: Layers,
-      iconBg: 'bg-purple-50 text-purple-600',
-      ctaColor: 'text-purple-600',
-      hoverBorder: 'hover:border-purple-300',
-      onClick: () => {
-        setPrepTab('flashcards');
-        setScreen('prep');
-      },
-    },
-    {
-      key: 'terms',
-      title: `Словник термінів (${safeTerms.length})`,
-      description: 'Простими словами та точне визначення кожного терміна.',
-      cta: 'Відкрити словник →',
-      icon: FileText,
-      iconBg: 'bg-sky-50 text-sky-600',
-      ctaColor: 'text-sky-600',
-      hoverBorder: 'hover:border-sky-300',
-      onClick: () => setScreen('terms'),
-    },
-    {
-      key: 'cheat',
-      title: 'Шпаргалка до іспиту',
-      description: 'Стислі тези та пояснення для швидкого повторення.',
-      cta: 'Відкрити шпаргалку →',
-      icon: BookOpen,
-      iconBg: 'bg-teal-50 text-teal-600',
-      ctaColor: 'text-teal-600',
-      hoverBorder: 'hover:border-teal-300',
-      onClick: () => setScreen('cheat'),
-    },
-    {
-      key: 'situations',
-      title: 'Практичні ситуації',
-      description: 'Ситуаційні кейси з покроковими поясненнями.',
-      cta: 'Відкрити ситуації →',
-      icon: Briefcase,
-      iconBg: 'bg-rose-50 text-rose-600',
-      ctaColor: 'text-rose-600',
-      hoverBorder: 'hover:border-rose-300',
-      onClick: () => setScreen('situations'),
-    },
-    {
-      key: 'exam',
-      title: 'Симуляція іспиту',
-      description: '10 випадкових питань із самоперевіркою.',
-      cta: 'Почати іспит →',
-      icon: ClipboardCheck,
-      iconBg: 'bg-violet-50 text-violet-600',
-      ctaColor: 'text-violet-600',
-      hoverBorder: 'hover:border-violet-300',
-      onClick: startExam,
-    },
-  ];
-
-  return (
-    <div ref={mainContainerRef} className="min-h-screen w-full bg-[#F4F6F9] text-[#1E293B] flex flex-col">
-      {activeQ && (
-        <div
-          onTouchStart={(e) => {
-            fullScreenTouchStartX.current = e.touches[0].clientX;
-          }}
-          onTouchEnd={(e) => {
-            if (fullScreenTouchStartX.current === null) return;
-            const deltaX = e.changedTouches[0].clientX - fullScreenTouchStartX.current;
-            fullScreenTouchStartX.current = null;
-            if (deltaX > 60) handleActivateSwipeCheck();
-          }}
-          className="fixed inset-0 z-50 bg-gradient-to-br from-[#F7F5FF] via-[#FFF9FC] to-[#EEFBF5] overflow-y-auto p-4 sm:p-8"
-        >
-          <div className="max-w-4xl w-full mx-auto space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveQ(null);
-                  setSwipeCheckResult(null);
-                }}
-                className="inline-flex items-center gap-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 px-3.5 py-2 text-sm font-semibold cursor-pointer"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                <span>Закрити</span>
-              </button>
-
-              <div className="flex items-center gap-2 text-xs font-bold">
-                <span className={`px-3 py-1.5 rounded-full ${fullScreenStep === 1 ? 'bg-indigo-600 text-white' : 'bg-indigo-100 text-indigo-800'}`}>
-                  1. Визначення
-                </span>
-                <span className={`px-3 py-1.5 rounded-full ${fullScreenStep === 2 ? 'bg-emerald-600 text-white' : 'bg-emerald-100 text-emerald-800'}`}>
-                  2. Простими словами
-                </span>
-                <span className={`px-3 py-1.5 rounded-full ${fullScreenStep === 3 ? 'bg-rose-600 text-white' : 'bg-rose-100 text-rose-800'}`}>
-                  3. Перевірка (свайп →)
-                </span>
-              </div>
-            </div>
-
-            <div
-              onClick={handleFullScreenTap}
-              className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-md cursor-pointer select-none space-y-6"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3.5 py-1 rounded-full">
-                  Питання #{activeQ.id}
-                </span>
-                <span className="text-xs font-semibold text-slate-500">
-                  {fullScreenStep === 1 ? 'Натисни ще раз → простими словами' : 'Натисни → визначення'}
-                </span>
-              </div>
-
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">{activeQ.title}</h1>
-
-              {fullScreenStep === 1 && (
-                <div className="rounded-2xl bg-indigo-50/80 border border-indigo-200 p-6 space-y-2">
-                  <div className="text-xs font-extrabold uppercase text-indigo-700">Визначення (за підручником)</div>
-                  <p className="text-base sm:text-lg text-slate-900 whitespace-pre-line">
-                    {activeQ.textbook || activeQ.keyPoint}
-                  </p>
-                </div>
-              )}
-
-              {fullScreenStep === 2 && (
-                <div className="space-y-4">
-                  <div className="rounded-2xl bg-emerald-50/90 border border-emerald-200 p-6 space-y-2">
-                    <div className="text-xs font-extrabold uppercase text-emerald-800">Простими словами</div>
-                    <p className="text-base sm:text-xl font-semibold text-emerald-950 whitespace-pre-line">
-                      {getSimpleExplanation(activeQ)}
-                    </p>
-                  </div>
-                  {activeQ.keyPoint && (
-                    <div className="rounded-2xl bg-amber-50/80 border border-amber-200 p-5 space-y-1">
-                      <div className="text-xs font-extrabold uppercase text-amber-800">Найголовніше</div>
-                      <p className="text-sm sm:text-base text-amber-950">{activeQ.keyPoint}</p>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-
-            <div className="bg-white rounded-3xl border border-rose-200 p-6 shadow-sm space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="inline-flex items-center gap-2 text-sm font-bold text-rose-800">
-                  <CheckSquare className="w-5 h-5 text-rose-600" />
-                  <span>Свайпни вправо або натисни, щоб перевірити, як ти запам’ятав(-ла)</span>
-                </div>
-                {fullScreenStep !== 3 && (
-                  <button
-                    type="button"
-                    onClick={handleActivateSwipeCheck}
-                    className="rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 cursor-pointer"
-                  >
-                    Відкрити поле перевірки →
-                  </button>
-                )}
-              </div>
-
-              {fullScreenStep === 3 && (
-                <div className="space-y-3">
-                  <textarea
-                    rows={4}
-                    value={swipeCheckText}
-                    onChange={(e) => setSwipeCheckText(e.target.value)}
-                    placeholder="Напиши своїми словами, як ти запам’ятав(-ла) це питання..."
-                    className="w-full rounded-2xl border border-rose-200 bg-rose-50/30 p-4 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"
-                  />
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <button
-                      type="button"
-                      onClick={handleCheckSwipeExplanation}
-                      className="rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold px-5 py-2.5 cursor-pointer"
-                    >
-                      Перевірити розуміння
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => toggleLearned(activeQ.id)}
-                      className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold cursor-pointer ${
-                        progress.learnedIds.includes(activeQ.id) ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-800'
-                      }`}
-                    >
-                      <CheckCircle2 className="w-4 h-4" />
-                      <span>{progress.learnedIds.includes(activeQ.id) ? 'Вивчено' : 'Позначити вивченим'}</span>
-                    </button>
-                  </div>
-
-                  {swipeCheckResult && (
-                    <div className={`rounded-2xl border p-4 text-sm ${swipeCheckResult.passed ? 'bg-emerald-50 border-emerald-200 text-emerald-950' : 'bg-amber-50 border-amber-200 text-amber-950'}`}>
-                      <div className="font-bold">Збіг: {swipeCheckResult.score}%</div>
-                      <p>{swipeCheckResult.verdict}</p>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-
-      <header className="sticky top-0 z-30 w-full bg-white/95 backdrop-blur border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            {screen !== 'home' ? (
-              <button
-                type="button"
-                onClick={() => (screen === 'prep' && prepTab !== 'menu' ? setPrepTab('menu') : setScreen('home'))}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 text-sm font-medium cursor-pointer shrink-0"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                <span>Назад</span>
-              </button>
-            ) : (
-              <button type="button" onClick={() => setScreen('profile')} className="cursor-pointer shrink-0">
-                {renderAvatarBadge('w-10 h-10 text-lg')}
-              </button>
-            )}
-
-            <div className="truncate">
-              <div className="text-sm sm:text-base font-bold text-slate-900 truncate">Економіка</div>
-              <div className="text-xs text-slate-500 truncate">
-                <button type="button" onClick={() => setScreen('profile')} className="font-semibold text-slate-700 hover:text-indigo-600 cursor-pointer">
-                  {user.username}
-                </button>{' '}
-                • <span className="font-semibold text-emerald-700">{progress.gameScore || 0} балів</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setScreen('profile')}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 px-3 py-2 text-xs sm:text-sm font-medium cursor-pointer"
-            >
-              <User className="w-4 h-4" />
-              <span className="hidden sm:inline">Профіль</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-700 px-3 py-2 text-xs sm:text-sm font-medium cursor-pointer"
-            >
-              <LogOut className="w-4 h-4" />
-              <span className="hidden lg:inline">Вийти</span>
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-        {screen === 'home' && (
-          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {homeButtons.map((btn) => {
-              const Icon = btn.icon;
-              return (
-                <button
-                  key={btn.key}
-                  type="button"
-                  onClick={btn.onClick}
-                  className={`min-h-[210px] w-full text-left bg-white ${btn.hoverBorder} hover:shadow-sm rounded-3xl border border-slate-200 p-6 transition flex flex-col justify-between gap-4 cursor-pointer`}
-                >
-                  <div>
-                    <div className={`w-11 h-11 rounded-xl ${btn.iconBg} flex items-center justify-center mb-4`}>
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <h3 className="text-lg font-bold text-slate-900 mb-1.5">{btn.title}</h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">{btn.description}</p>
-                  </div>
-                  <span className={`text-sm font-semibold ${btn.ctaColor}`}>{btn.cta}</span>
-                </button>
-              );
-            })}
-          </section>
-        )}
-
-        {screen === 'prep' && (
-          <div className="space-y-6">
-            <div className="flex flex-wrap items-center gap-2 bg-white p-2 rounded-2xl border border-slate-200">
-              {[
-                { id: 'menu', label: `Питання (${totalCount})`, icon: BookOpen },
-                { id: 'match', label: 'Гра: Пари', icon: Gamepad2 },
-                { id: 'quiz', label: 'Квіз', icon: Trophy },
-                { id: 'flashcards', label: 'Картки', icon: Layers },
-              ].map((tab) => {
-                const Icon = tab.icon;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setPrepTab(tab.id)}
-                    className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold cursor-pointer ${
-                      prepTab === tab.id ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-100'
-                    }`}
-                  >
-                    <Icon className="w-4 h-4" />
-                    <span>{tab.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {prepTab === 'menu' && (
-              <div className="space-y-4">
-                <div className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
-                  <div className="relative flex-1">
-                    <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="text"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Пошук за номером або назвою питання..."
-                      className="w-full rounded-xl border border-slate-300 pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                    />
-                  </div>
-                  <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer px-2">
-                    <input
-                      type="checkbox"
-                      checked={onlyUnlearned}
-                      onChange={(e) => setOnlyUnlearned(e.target.checked)}
-                      className="rounded border-slate-300 text-indigo-600"
-                    />
-                    <span>Лише невивчені</span>
-                  </label>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {filteredQuestions.map((q, idx) => {
-                    const isLearned = progress.learnedIds.includes(q.id);
-                    const isChecked = progress.checkedIds.includes(q.id);
-                    return (
-                      <div
-                        key={q.id ?? idx}
-                        onClick={() => openFullScreenQuestion(q)}
-                        className="bg-white hover:border-indigo-300 rounded-2xl border border-slate-200 p-5 transition cursor-pointer flex flex-col justify-between gap-4"
-                      >
-                        <div className="space-y-2">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs font-extrabold uppercase text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full">
-                              Питання #{q.id ?? idx + 1}
-                            </span>
-                            <div className="flex items-center gap-1.5">
-                              {isChecked && <span className="text-xs font-semibold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full">Перевірено</span>}
-                              {isLearned && <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Вивчено</span>}
-                            </div>
-                          </div>
-                          <h3 className="text-base font-bold text-slate-900">{q.title}</h3>
-                        </div>
-                        <div className="flex items-center justify-between text-xs font-semibold text-indigo-600 pt-1 border-t border-slate-100">
-                          <span>Відповідь прихована — натисни</span>
-                          <span>На весь екран →</span>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            {prepTab === 'match' && (
-              <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <h2 className="text-xl font-extrabold text-slate-900">Гра на поєднання: термін і простими словами</h2>
-                    <p className="text-sm text-slate-600">{matchStatusText}</p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={setupMatchGame}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold px-4 py-2 cursor-pointer"
-                  >
-                    <Shuffle className="w-4 h-4" />
-                    <span>Новий раунд</span>
-                  </button>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <div className="space-y-2.5">
-                    {matchRoundPairs.terms.map((item) => {
-                      const isDone = matchedPairIds.includes(item.id);
-                      const isSelected = selectedMatchTerm === item.id;
-                      const isWrong = wrongPairFlash?.term === item.id;
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          disabled={isDone}
-                          onClick={() => handleSelectMatchItem('term', item.id)}
-                          className={`w-full text-left p-4 rounded-2xl border text-sm font-bold cursor-pointer ${
-                            isDone
-                              ? 'bg-emerald-50 border-emerald-300 text-emerald-900 opacity-80'
-                              : isWrong
-                              ? 'bg-rose-50 border-rose-400 text-rose-900'
-                              : isSelected
-                              ? 'bg-indigo-50 border-indigo-500 text-indigo-900'
-                              : 'bg-slate-50 border-slate-200 text-slate-900'
-                          }`}
-                        >
-                          {item.term}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <div className="space-y-2.5">
-                    {matchRoundPairs.meanings.map((item) => {
-                      const isDone = matchedPairIds.includes(item.id);
-                      const isSelected = selectedMatchMeaning === item.id;
-                      const isWrong = wrongPairFlash?.meaning === item.id;
-                      return (
-                        <button
-                          key={`m-${item.id}`}
-                          type="button"
-                          disabled={isDone}
-                          onClick={() => handleSelectMatchItem('meaning', item.id)}
-                          className={`w-full text-left p-4 rounded-2xl border text-sm font-medium cursor-pointer ${
-                            isDone
-                              ? 'bg-emerald-50 border-emerald-300 text-emerald-900 opacity-80'
-                              : isWrong
-                              ? 'bg-rose-50 border-rose-400 text-rose-900'
-                              : isSelected
-                              ? 'bg-amber-50 border-amber-500 text-amber-950'
-                              : 'bg-slate-50 border-slate-200 text-slate-800'
-                          }`}
-                        >
-                          {item.simple}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {prepTab === 'quiz' && safeQuestions.length > 0 && quizMcqData && (
-              <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-6">
-                <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
-                  <span>Квіз {quizIndex + 1} з {safeQuestions.length}</span>
-                  <span>Бали: {progress.gameScore || 0}</span>
-                </div>
-                <h2 className="text-xl font-bold text-slate-900">
-                  Обери пояснення простими словами для: «{safeQuestions[quizIndex].title}»
-                </h2>
-                <div className="grid grid-cols-1 gap-2.5">
-                  {quizMcqData.options.map((opt, i) => {
-                    const isPicked = selectedMcqOption === opt;
-                    const isRight = opt === quizMcqData.correctSimple;
-                    let cls = 'bg-slate-50 hover:bg-indigo-50/60 border-slate-200 text-slate-800';
-                    if (selectedMcqOption !== null) {
-                      if (isRight) cls = 'bg-emerald-50 border-emerald-400 text-emerald-950 font-semibold';
-                      else if (isPicked) cls = 'bg-rose-50 border-rose-400 text-rose-900';
-                    }
-                    return (
-                      <button
-                        key={i}
-                        type="button"
-                        onClick={() => handleSelectMcqOption(opt)}
-                        className={`w-full text-left p-4 rounded-2xl border text-sm cursor-pointer ${cls}`}
-                      >
-                        {opt}
-                      </button>
-                    );
-                  })}
-                </div>
-                <div className="pt-4 border-t border-slate-100 space-y-3">
-                  <textarea
-                    rows={3}
-                    value={quizAnswer}
-                    onChange={(e) => setQuizAnswer(e.target.value)}
-                    placeholder="Або напиши своїми словами..."
-                    className="w-full rounded-xl border border-slate-300 p-3 text-sm"
-                  />
-                  <div className="flex flex-wrap items-center gap-3">
-                    <button type="button" onClick={handleCheckQuizAnswer} className="rounded-xl bg-indigo-600 text-white text-sm font-semibold px-4 py-2 cursor-pointer">
-                      Перевірити текст
-                    </button>
-                    <button type="button" onClick={() => setShowQuizModel((v) => !v)} className="rounded-xl bg-slate-100 text-slate-800 text-sm font-semibold px-4 py-2 cursor-pointer">
-                      {showQuizModel ? 'Сховати визначення' : 'Показати визначення'}
-                    </button>
-                    <button type="button" onClick={nextQuizQuestion} className="ml-auto rounded-xl bg-slate-900 text-white text-sm font-semibold px-4 py-2 cursor-pointer">
-                      Наступне →
-                    </button>
-                  </div>
-                  {quizFeedback !== null && (
-                    <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-sm">Збіг: <strong>{quizFeedback}%</strong></div>
-                  )}
-                  {showQuizModel && (
-                    <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm whitespace-pre-line">
-                      {safeQuestions[quizIndex].textbook || safeQuestions[quizIndex].keyPoint}
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {prepTab === 'flashcards' && safeQuestions.length > 0 && (
-              <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-6">
-                <div className="text-xs font-semibold text-slate-500">Картка {cardIndex + 1} з {safeQuestions.length}</div>
-                <div
-                  onClick={() => setCardSide((s) => (s === 'front' ? 'textbook' : s === 'textbook' ? 'simple' : 'front'))}
-                  className="min-h-[220px] rounded-2xl bg-slate-50 border border-slate-200 p-6 flex flex-col justify-center cursor-pointer"
-                >
-                  {cardSide === 'front' && <h3 className="text-xl font-bold text-slate-900">{safeQuestions[cardIndex].title}</h3>}
-                  {cardSide === 'textbook' && <p className="text-base text-slate-900 whitespace-pre-line">{safeQuestions[cardIndex].textbook || safeQuestions[cardIndex].keyPoint}</p>}
-                  {cardSide === 'simple' && <p className="text-lg font-semibold text-emerald-950 whitespace-pre-line">{getSimpleExplanation(safeQuestions[cardIndex])}</p>}
-                </div>
-                <div className="flex justify-between">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCardSide('front');
-                      setCardIndex((prev) => (prev - 1 + safeQuestions.length) % safeQuestions.length);
-                    }}
-                    className="rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold cursor-pointer"
-                  >
-                    ← Попередня
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCardSide('front');
-                      setCardIndex((prev) => (prev + 1) % safeQuestions.length);
-                    }}
-                    className="rounded-xl bg-indigo-600 text-white px-4 py-2 text-sm font-semibold cursor-pointer"
-                  >
-                    Наступна →
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {screen === 'terms' && (
-          <div className="space-y-5">
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <h2 className="text-xl font-extrabold text-slate-900">Словник термінів ({safeTerms.length})</h2>
-              <input
-                type="text"
-                value={termQuery}
-                onChange={(e) => setTermQuery(e.target.value)}
-                placeholder="Знайти термін..."
-                className="rounded-xl border border-slate-300 px-3.5 py-2 text-sm w-full sm:w-72"
-              />
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {filteredTerms.map((item, idx) => (
-                <div key={idx} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-                  <h3 className="text-base font-extrabold text-slate-900">{item.term}</h3>
-                  <div className="rounded-xl bg-emerald-50/80 border border-emerald-100 p-3 text-sm text-emerald-950">
-                    <span className="font-bold">Простими словами: </span>
-                    <span>{item.simple}</span>
-                  </div>
-                  <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 text-sm text-slate-700">
-                    <span className="font-bold text-slate-900">Визначення: </span>
-                    <span>{item.definition}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {screen === 'profile' && (
-          <div className="max-w-2xl mx-auto bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-6">
-            <div className="flex items-center gap-4 pb-4 border-b border-slate-100">
-              {renderAvatarBadge('w-16 h-16 text-3xl')}
-              <div>
-                <h2 className="text-xl font-extrabold text-slate-900">{user.username}</h2>
-                <p className="text-sm text-slate-500">Бали: {progress.gameScore || 0}</p>
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              <div className="text-sm font-bold text-slate-800">Оберіть аватарку</div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                {AVATAR_PRESETS.map((av) => (
-                  <button
-                    key={av.id}
-                    type="button"
-                    onClick={() => {
-                      setCustomAvatarDataUrl('');
-                      setSelectedAvatarId(av.id);
-                    }}
-                    className={`flex items-center gap-2.5 p-3 rounded-2xl border text-sm font-semibold cursor-pointer ${
-                      !customAvatarDataUrl && selectedAvatarId === av.id ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-slate-50'
-                    }`}
-                  >
-                    <span className="text-xl">{av.emoji}</span>
-                    <span>{av.label}</span>
-                  </button>
-                ))}
-              </div>
-              <label className="inline-flex items-center gap-2 rounded-xl bg-slate-100 text-slate-800 text-sm font-semibold px-4 py-2.5 cursor-pointer">
-                <Camera className="w-4 h-4" />
-                <span>Завантажити своє фото</span>
-                <input type="file" accept="image/*" onChange={handleCustomAvatarUpload} className="hidden" />
-              </label>
-            </div>
-
-            <form onSubmit={handleSaveProfileSettings} className="space-y-4">
-              <div>
-                <label className="block text-sm font-bold text-slate-700 mb-1">
-                  <AtSign className="w-4 h-4 inline mr-1" />
-                  Новий нік
-                </label>
-                <input
-                  type="text"
-                  value={editNickname}
-                  onChange={(e) => setEditNickname(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
-                />
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-bold text-slate-700 mb-1">
-                    <Lock className="w-4 h-4 inline mr-1" />
-                    Поточний пароль
-                  </label>
-                  <input
-                    type="password"
-                    value={currentPasswordInput}
-                    onChange={(e) => setCurrentPasswordInput(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-bold text-slate-700 mb-1">Новий пароль</label>
-                  <input
-                    type="password"
-                    value={newPasswordInput}
-                    onChange={(e) => setNewPasswordInput(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
-                  />
-                </div>
-              </div>
-              <button type="submit" className="rounded-xl bg-indigo-600 text-white text-sm font-semibold px-5 py-2.5 cursor-pointer">
-                Зберегти зміни профілю
-              </button>
-              {profileMessage && (
-                <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-sm text-emerald-900">
-                  {profileMessage}
-                </div>
-              )}
-            </form>
-          </div>
-        )}
-
-        {screen === 'cheat' && (
-          <div className="space-y-5">
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <h2 className="text-xl font-extrabold text-slate-900">Шпаргалка до іспиту ({totalCount})</h2>
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Фільтр шпаргалки..."
-                className="rounded-xl border border-slate-300 px-3.5 py-2 text-sm w-full sm:w-72"
-              />
-            </div>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              {filteredQuestions.map((q, idx) => {
-                const isRevealed = Boolean(revealedAnswers[q.id ?? idx]);
-                return (
-                  <div key={q.id ?? idx} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-2.5">
-                    <div className="flex items-start justify-between gap-3">
-                      <h3 className="text-sm sm:text-base font-bold text-slate-900">{q.id ?? idx + 1}. {q.title}</h3>
-                      <button
-                        type="button"
-                        onClick={() => setRevealedAnswers((prev) => ({ ...prev, [q.id ?? idx]: !prev[q.id ?? idx] }))}
-                        className="text-slate-400 hover:text-slate-700 cursor-pointer shrink-0"
-                      >
-                        {isRevealed ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                      </button>
-                    </div>
-                    <p className="text-sm font-medium text-emerald-950 bg-emerald-50/80 border border-emerald-100 rounded-xl p-3">
-                      <span className="font-bold">Простими словами: </span>
-                      <span>{getSimpleExplanation(q)}</span>
-                    </p>
-                    {isRevealed && q.textbook && (
-                      <p className="text-xs sm:text-sm text-slate-700 whitespace-pre-line">
-                        <span className="font-bold text-slate-900">Визначення: </span>
-                        <span>{q.textbook}</span>
-                      </p>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {screen === 'situations' && (
-          <div className="space-y-4">
-            <div className="bg-white rounded-2xl border border-slate-200 p-6">
-              <h2 className="text-xl font-extrabold text-slate-900">Практичні ситуації ({safeSituations.length})</h2>
-            </div>
-            {safeSituations.map((sit, idx) => {
-              const id = sit.id ?? idx;
-              const isOpen = openSituationId === id;
-              const isSolutionShown = Boolean(revealedSituations[id]);
-              return (
-                <div key={id} className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => setOpenSituationId(isOpen ? null : id)}
-                    className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-slate-50 cursor-pointer"
-                  >
-                    <span className="font-bold text-slate-900 text-sm sm:text-base">
-                      Кейс #{idx + 1}: {sit.title || sit.question}
-                    </span>
-                    <ChevronDown className={`w-5 h-5 text-slate-500 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
-                  </button>
-                  {isOpen && (
-                    <div className="px-6 pb-6 pt-2 border-t border-slate-100 space-y-4">
-                      {sit.description && <p className="text-sm text-slate-700">{sit.description}</p>}
-                      <button
-                        type="button"
-                        onClick={() => setRevealedSituations((prev) => ({ ...prev, [id]: !prev[id] }))}
-                        className="rounded-xl bg-amber-600 text-white text-sm font-semibold px-4 py-2 cursor-pointer"
-                      >
-                        {isSolutionShown ? 'Сховати пояснення' : 'Показати пояснення'}
-                      </button>
-                      {isSolutionShown && (
-                        <div className="rounded-xl bg-amber-50 border border-amber-200 p-4 text-sm text-slate-800">
-                          {sit.solution || sit.answer}
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        )}
-
-        {screen === 'exam' && (
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
-            {!examFinished && examQuestions[examIndex] ? (
-              <>
-                <div className="text-xs font-semibold text-slate-500">
-                  Питання {examIndex + 1} з {examQuestions.length}
-                </div>
-                <h2 className="text-xl font-bold text-slate-900">{examQuestions[examIndex].title}</h2>
-                <textarea
-                  rows={5}
-                  value={examAnswers[examIndex] || ''}
-                  onChange={(e) => setExamAnswers((prev) => ({ ...prev, [examIndex]: e.target.value }))}
-                  placeholder="Напишіть відповідь..."
-                  className="w-full rounded-xl border border-slate-300 p-3.5 text-sm"
-                />
-                <div className="flex justify-between">
-                  <button
-                    type="button"
-                    disabled={examIndex === 0}
-                    onClick={() => setExamIndex((i) => Math.max(0, i - 1))}
-                    className="rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold cursor-pointer"
-                  >
-                    ← Назад
-                  </button>
-                  {examIndex < examQuestions.length - 1 ? (
-                    <button
-                      type="button"
-                      onClick={() => setExamIndex((i) => i + 1)}
-                      className="rounded-xl bg-purple-600 text-white px-5 py-2 text-sm font-semibold cursor-pointer"
-                    >
-                      Далі →
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setExamFinished(true)}
-                      className="rounded-xl bg-emerald-600 text-white px-5 py-2 text-sm font-semibold cursor-pointer"
-                    >
-                      Завершити іспит
-                    </button>
-                  )}
-                </div>
-              </>
-            ) : (
-              <div className="space-y-6">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-2xl font-extrabold text-slate-900">Результати іспиту</h2>
-                  <button
-                    type="button"
-                    onClick={startExam}
-                    className="inline-flex items-center gap-2 rounded-xl bg-purple-600 text-white text-sm font-semibold px-4 py-2 cursor-pointer"
-                  >
-                    <RotateCcw className="w-4 h-4" />
-                    <span>Пройти ще раз</span>
-                  </button>
-                </div>
-                <div className="space-y-4">
-                  {examQuestions.map((q, idx) => {
-                    const userAns = examAnswers[idx] || '';
-                    const score = checkSimilarity(userAns, `${q.keyPoint || ''} ${q.textbook || ''}`);
-                    return (
-                      <div key={idx} className="rounded-2xl border border-slate-200 p-5 space-y-2">
-                        <div className="flex justify-between font-bold text-sm">
-                          <span>{idx + 1}. {q.title}</span>
-                          <span>Збіг: {score}%</span>
-                        </div>
-                        <div className="text-sm bg-slate-50 rounded-xl p-3">{userAns.trim() || 'Не введено'}</div>
-                        <div className="text-sm bg-emerald-50 rounded-xl p-3">{q.keyPoint || q.textbook}</div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-      </main>
-    </div>
-  );
-}
-// END_OF_APP_JSX
+  'міжнародний кредит': {
+    simple: 'Позики між суб’єктами різних країн на умовах повернення, строковості та платності.',
+    definition:
+      'Рух міжнародного капіталу, наданого суб’єктом однієї країни суб’єкту іншої на певний строк на умовах повернення та платності.',
+  },
+  'мінова вартість': {
+    simple: 'Кількісна пропорція, в якій один товар обмінюється на інший.',
+    definition:
+      'Кількісне співвідношення (пропорція), в якому товар одного роду обмінюється на товар іншого виду.',
+  },
+  'монетаризм': {
+    simple: 'Концепція, яка ставить стабільний контроль грошової маси в основу економічної стабільності.',
+    definition:
+      'Напрям сучасного економічного консерватизму, заснований на вирішальній ролі грошової маси в обігу для стабілізації економіки.',
+  },
+  'монополія': {
+    simple: 'Виключне право або панування одного продавця на ринку певного товару.',
+    definition:
+      'Виключне право на виробництво чи збут товару, що належить одній особі, групі осіб чи державі.',
+  },
+  'натуральне господарство': {
+    simple: 'Виробництво благ для власного споживання без обміну на ринку.',
+    definition:
+      'Тип організації виробництва, при якому продукти виробляються для задоволення власних потреб виробників, а не для обміну.',
+  },
+  'нематеріальне виробництво': {
+    simple: 'Створення духовних, соціальних благ і послуг (освіта, медицина, наука, культура).',
+    definition:
+      'Сукупність галузей і сфер, що виробляють нематеріальні блага та послуги для задоволення духовних і соціальних потреб.',
+  },
+  'облігація': {
+    simple: 'Борговий цінний папір із зобов’язанням повернути номінал у строк і виплачувати відсоток.',
+    definition:
+      'Цінний папір, що підтверджує зобов’язання повернути власнику номінальну вартість у передбачений строк з виплатою фіксованого відсотка.',
+  },
+  'олігополія': {
+    simple: 'Панування кількох великих фірм на ринку з високими бар’єрами входу.',
+    definition:
+      'Тип ринкової структури, коли декілька великих фірм монополізують виробництво та збут основної маси продукції і ведуть нецінову конкуренцію.',
+  },
+  'персональний розподіл доходів': {
+    simple: 'Розподіл доходів між окремими людьми, сім’ями або домогосподарствами.',
+    definition: 'Розподіл доходів між окремими фізичними особами, сім’ями або домогосподарствами.',
+  },
+  'підприємництво': {
+    simple: 'Самостійна, ініціативна діяльність на власний ризик заради отримання прибутку.',
+    definition:
+      'Самостійна, ініціативна, систематична, на власний ризик діяльність з метою одержання прибутку.',
+  },
+  'підприємство': {
+    simple: 'Самостійна первинна виробничо-господарська ланка, що об’єднує фактори виробництва.',
+    definition:
+      'Основна організаційна і виробнича ланка економіки, що об’єднує фактори виробництва на основі єдиного майна.',
+  },
+  'платіжний баланс': {
+    simple: 'Співвідношення платежів країни за кордон і валютних надходжень з-за кордону.',
+    definition:
+      'Співвідношення між платежами держави за кордон і валютними надходженнями з-за кордону за певний період.',
+  },
+  'податки': {
+    simple: 'Обов’язкові, індивідуально безвідплатні платежі до бюджету, встановлені законом.',
+    definition: 'Обов’язкові, індивідуально безвідплатні платежі фізичних і юридичних осіб до бюджету.',
+  },
+  'попит': {
+    simple: 'Платоспроможна потреба — скільки товару готові й здатні купити за різних цін.',
+    definition: 'Платоспроможна потреба (потреба, забезпечена грошима).',
+  },
+  'потреба': {
+    simple: 'Нужда в чомусь необхідному для життєдіяльності й розвитку людини.',
+    definition:
+      'Нужда або необхідність у чому-небудь об’єктивно необхідному для підтримки життєдіяльності і розвитку людини.',
+  },
+  'право власності': {
+    simple: 'Узаконені права володіння, користування та розпорядження майном.',
+    definition:
+      'Сукупність узаконених державою прав та норм взаємовідносин щодо привласнення (володіння, користування, розпорядження).',
+  },
+  'прибуток (бухгалтерський / економічний)': {
+    simple: 'Бухгалтерський = виручка мінус явні витрати; Економічний = мінус явні й неявні витрати.',
+    definition:
+      'Бухгалтерський — різниця між виручкою і явними витратами; Економічний — надлишок валового доходу над усіма (явними і неявними) витратами.',
+  },
+  'приватизація': {
+    simple: 'Передача (продаж) державного або комунального майна у приватну власність.',
+    definition:
+      'Процес передачі (продажу) державної або комунальної власності у приватну власність громадян чи фірм.',
+  },
+  'привласнення': {
+    simple: 'Набуття власності та суспільний спосіб оволодіння ресурсами й результатами праці.',
+    definition: 'Набуття власності; конкретно-суспільний спосіб оволодіння річчю.',
+  },
+  'пропозиція': {
+    simple: 'Кількість товару, яку виробники бажають і здатні поставити на ринок за різних цін.',
+    definition:
+      'Кількість товарів і послуг, які виробники бажають і можуть поставити на ринок за різними цінами.',
+  },
+  'ринок': {
+    simple: 'Система економічних відносин обміну товарів і послуг на основі грошей.',
+    definition:
+      'Система економічних відносин, пов’язаних з обміном товарів та послуг на основі товарно-грошових і фінансово-кредитних відносин.',
+  },
+  'робоча сила': {
+    simple: 'Здатність людини до праці (фізичні та розумові здібності).',
+    definition:
+      'Сукупність фізичних і розумових здібностей людини, які використовуються в процесі створення благ.',
+  },
+  'синдикат': {
+    simple: 'Об’єднання, де фірми зберігають виробничу самостійність, але збут ведуть спільно.',
+    definition:
+      'Об’єднання підприємств з однорідною продукцією, які зберігають виробничу самостійність, але втрачають можливість самостійної реалізації (збуту).',
+  },
+  'споживча вартість': {
+    simple: 'Здатність товару задовольняти певну людську потребу (корисність).',
+    definition: 'Здатність товару задовольняти будь-яку потребу людини.',
+  },
+  'споживчий кредит': {
+    simple: 'Кредит фізичним особам на купівлю споживчих товарів і послуг.',
+    definition:
+      'Кредит, що надається банком приватним особам для придбання предметів особистого споживання довгострокового користування.',
+  },
+  'структурний / фактичний / циклічний дефіцит': {
+    simple: 'Фактичний — реальний дефіцит; Структурний — при потенційному ВВП; Циклічний — їхня різниця.',
+    definition:
+      'Фактичний — реальні видатки мінус надходження; Структурний — розрахунковий дефіцит при потенційному ВВП; Циклічний = Фактичний мінус Структурний.',
+  },
+  'субвенції': {
+    simple: 'Цільова грошова допомога з бюджету (зокрема місцевим бюджетам) на конкретні цілі.',
+    definition:
+      'Державна цільова грошова допомога місцевим органам влади та окремим галузям для розвитку.',
+  },
+  'субсидія': {
+    simple: 'Цільова грошова допомога держави громадянам, організаціям або установам.',
+    definition: 'Державна грошова допомога організаціям, установам, громадянам.',
+  },
+  'суспільне виробництво': {
+    simple: 'Організована діяльність людей зі створення матеріальних і нематеріальних благ.',
+    definition:
+      'Сукупна організована діяльність людей із перетворення речовин і сил природи з метою створення матеріальних і нематеріальних благ.',
+  },
+  'товар': {
+    simple: 'Економічне благо, створене для обміну (купівлі-продажу) на ринку.',
+    definition:
+      'Економічне благо, що задовольняє певну потребу людини і використовується для обміну (купівлі-продажу) на ринку.',
+  },
+  'товарне виробництво': {
+    simple: 'Організація господарства, за якої продукти створюються спеціально для обміну/продажу.',
+    definition:
+      'Форма організації суспільного господарства, за якої продукти виробляються спеціально для обміну (продажу на ринку).',
+  },
+  'трест': {
+    simple: 'Об’єднання, у якому учасники втрачають виробничу, комерційну і юридичну самостійність.',
+    definition:
+      'Найбільш централізована форма монополістичних об’єднань, у межах якої підприємства втрачають виробничу, комерційну та юридичну самостійність.',
+  },
+  'фактори виробництва': {
+    simple: 'Реально залучені ресурси для створення благ (праця, капітал, земля, підприємництво).',
+    definition:
+      'Усі необхідні елементи (реально задіяні ресурси), які використовуються для виробництва матеріальних та духовних благ.',
+  },
+  'фізіологічний мінімум': {
+    simple: 'Мінімальний дохід для базового фізичного виживання.',
+    definition:
+      'Вартісна величина середнього сукупного доходу на одну особу, що забезпечує мінімальний рівень харчування, нижче якого людина існувати не може.',
+  },
+  'фінанси': {
+    simple: 'Відносини щодо формування, розподілу та використання фондів грошових коштів.',
+    definition:
+      'Система економічних відносин між різними суб’єктами щодо акумуляції, розподілу та використання фондів грошових засобів.',
+  },
+  'функціональний розподіл доходів': {
+    simple: 'Розподіл доходів за факторами виробництва (зарплата, рента, процент, прибуток).',
+    definition:
+      'Розподіл доходів за факторами виробництва (праця, земля, капітал, підприємницькі здібності).',
+  },
