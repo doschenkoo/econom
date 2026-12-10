@@ -29,7 +29,6 @@ import {
 const STORAGE_KEY = 'econ_user_v3';
 const LEGACY_STORAGE_KEY = 'econ_user';
 const INTRO_UNLOCKED_KEY = 'econ_nani_intro_unlocked_v3';
-const GATE_PASSWORD = '0984';
 
 const AVATAR_PRESETS = [
   { id: 'av-lavender', label: 'Лаванда', emoji: '🎓', bg: 'bg-[#A184E5]/20 text-[#2E2546]' },
@@ -966,112 +965,22 @@ function PaletteBackdrop() {
 }
 
 function GateScreen({ unlocked, onUnlock }) {
-  const [codeMode, setCodeMode] = useState(false);
-  const [movedLeft, setMovedLeft] = useState(false);
-  const [bubbleVisible, setBubbleVisible] = useState(false);
-  const [pin, setPin] = useState('');
-  const [errorText, setErrorText] = useState('');
-  const [slotFlash, setSlotFlash] = useState('');
-
   const handleGateTap = () => {
-    if (codeMode) return;
-    setCodeMode(true);
-    setMovedLeft(true);
-    setBubbleVisible(true);
-    setErrorText('');
-    setPin('');
+    onUnlock();
   };
-
-  const renderSlots = (currentPin, flashType = '') => {
-    for (let i = 0; i < 4; i++) {
-      const slot = document.getElementById(`slot-${i}`);
-      if (!slot) continue;
-      slot.classList.remove('filled', 'error');
-      if (flashType === 'error') {
-        slot.classList.add('error');
-        slot.innerHTML = '';
-      } else if (i < currentPin.length) {
-        slot.classList.add('filled');
-        slot.innerHTML =
-          '<span style="width:12px;height:12px;border-radius:999px;background:#2E2546;display:block;"></span>';
-      } else {
-        slot.innerHTML = '';
-      }
-    }
-  };
-
-  useEffect(() => {
-    renderSlots(pin, slotFlash);
-  }, [pin, slotFlash]);
-
-  const appendDigit = (digit) => {
-    if (pin.length >= 4) return;
-    const nextPin = pin + digit;
-    setPin(nextPin);
-    setErrorText('');
-    setSlotFlash('');
-    if (nextPin.length === 4) {
-      verifyPin(nextPin);
-    }
-  };
-
-  const clearPin = () => {
-    setPin('');
-    setErrorText('');
-    setSlotFlash('');
-  };
-
-  const verifyPin = (candidate = pin) => {
-    if (candidate === GATE_PASSWORD) {
-      setErrorText('');
-      setSlotFlash('');
-      onUnlock();
-    } else {
-      setErrorText('Невірний код! Спробуйте ще раз.');
-      setSlotFlash('error');
-      setTimeout(() => {
-        setPin('');
-        setSlotFlash('');
-      }, 450);
-    }
-  };
-
-  const keypadItems = [
-    { type: 'digit', value: '1' },
-    { type: 'digit', value: '2' },
-    { type: 'digit', value: '3' },
-    { type: 'digit', value: '4' },
-    { type: 'digit', value: '5' },
-    { type: 'digit', value: '6' },
-    { type: 'digit', value: '7' },
-    { type: 'digit', value: '8' },
-    { type: 'digit', value: '9' },
-    { type: 'clear', label: 'Очистити' },
-    { type: 'digit', value: '0' },
-    { type: 'ok', label: 'OK' },
-  ];
 
   return (
     <>
       <div
         id="gateScreen"
         onClick={handleGateTap}
-        className={`${unlocked ? 'unlocked' : ''} ${codeMode ? 'code-mode' : ''}`}
+        className={unlocked ? 'unlocked' : ''}
       >
         <div className="gate-stage">
           <div className="welcome-box" id="welcomeBox">
             <div className="gate-badge">Підготовка до економіки</div>
             <div className="cat-wrap">
-              <div
-                className={`pixel-bubble ${bubbleVisible ? 'visible' : ''}`}
-                id="pixelBubble"
-              >
-                Введи код, щоб відкрити матеріали!
-              </div>
-              <div
-                className={`cat-mover ${movedLeft ? 'moved-left' : ''}`}
-                id="catMover"
-              >
+              <div className="cat-mover" id="catMover">
                 <svg
                   className="nani-cat"
                   width="106"
@@ -1172,61 +1081,6 @@ function GateScreen({ unlocked, onUnlock }) {
               (натисніть на екран)
             </div>
           </div>
-
-          <div
-            className={`code-panel ${codeMode ? 'visible' : ''}`}
-            id="codePanel"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="code-title">Введіть 4-значний код доступу</div>
-            <div className="pin-slots" id="pinSlots">
-              <div className="pin-slot" id="slot-0"></div>
-              <div className="pin-slot" id="slot-1"></div>
-              <div className="pin-slot" id="slot-2"></div>
-              <div className="pin-slot" id="slot-3"></div>
-            </div>
-            <div className="code-error" id="codeError">
-              {errorText}
-            </div>
-            <div className="keypad" id="keypad">
-              {keypadItems.map((item, idx) => {
-                if (item.type === 'digit') {
-                  return (
-                    <button
-                      key={idx}
-                      type="button"
-                      className="key-btn"
-                      onClick={() => appendDigit(item.value)}
-                    >
-                      <span className="key-digit">{item.value}</span>
-                    </button>
-                  );
-                }
-                if (item.type === 'clear') {
-                  return (
-                    <button
-                      key={idx}
-                      type="button"
-                      className="key-btn"
-                      onClick={clearPin}
-                    >
-                      <span className="key-action">{item.label}</span>
-                    </button>
-                  );
-                }
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    className="key-btn key-action ok"
-                    onClick={() => verifyPin()}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
         </div>
       </div>
 
@@ -1250,12 +1104,6 @@ function GateScreen({ unlocked, onUnlock }) {
           opacity: 0;
           visibility: hidden;
           pointer-events: none;
-        }
-
-        #gateScreen.code-mode {
-          cursor: default;
-          justify-content: flex-start;
-          padding-top: 28px;
         }
 
         .gate-stage {
@@ -1291,7 +1139,7 @@ function GateScreen({ unlocked, onUnlock }) {
         .cat-wrap {
           display: flex;
           flex-direction: column;
-          align-items: flex-start;
+          align-items: center;
           width: 100%;
         }
 
@@ -1300,11 +1148,6 @@ function GateScreen({ unlocked, onUnlock }) {
           display: flex;
           flex-direction: column;
           align-items: center;
-          transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .cat-mover.moved-left {
-          transform: translateX(-46px) translateY(-10px);
         }
 
         @keyframes headNod {
@@ -1332,163 +1175,6 @@ function GateScreen({ unlocked, onUnlock }) {
           margin-top: 6px;
           font-weight: 500;
         }
-
-        .pixel-bubble {
-          display: none;
-          position: relative;
-          align-self: flex-end;
-          margin-right: 6px;
-          margin-bottom: 6px;
-          background: #F5F4E3;
-          color: #2E2546;
-          border: 3px solid #A184E5;
-          box-shadow: inset -3px -3px 0px rgba(194, 208, 57, 0.55), 4px 4px 0px rgba(46, 37, 70, 0.14);
-          padding: 10px 14px;
-          font-size: 13.5px;
-          font-weight: 700;
-          max-width: 235px;
-          text-align: left;
-          animation: popIn 0.25s ease;
-        }
-
-        .pixel-bubble.visible {
-          display: block;
-        }
-
-        .pixel-bubble::after {
-          content: "";
-          position: absolute;
-          bottom: -11px;
-          left: 24px;
-          border-left: 8px solid transparent;
-          border-right: 8px solid transparent;
-          border-top: 11px solid #A184E5;
-        }
-
-        .pixel-bubble::before {
-          content: "";
-          position: absolute;
-          bottom: -8px;
-          left: 26px;
-          border-left: 6px solid transparent;
-          border-right: 6px solid transparent;
-          border-top: 8px solid #F5F4E3;
-          z-index: 1;
-        }
-
-        @keyframes popIn {
-          from { opacity: 0; transform: translateY(6px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-
-        .code-panel {
-          display: none;
-          width: 100%;
-          margin-top: 10px;
-          background: rgba(245, 244, 227, 0.96);
-          border: 1.5px solid rgba(161, 132, 229, 0.38);
-          border-radius: 24px;
-          padding: 18px 18px 20px;
-          box-shadow: 0 12px 30px rgba(46, 37, 70, 0.1);
-          animation: popIn 0.3s ease;
-        }
-
-        .code-panel.visible {
-          display: block;
-        }
-
-        .code-title {
-          font-size: 15px;
-          font-weight: 700;
-          color: #2E2546;
-          margin-bottom: 12px;
-        }
-
-        .pin-slots {
-          display: flex;
-          justify-content: center;
-          gap: 10px;
-          margin-bottom: 10px;
-        }
-
-        .pin-slot {
-          width: 46px;
-          height: 54px;
-          border-radius: 12px;
-          border: 2px solid rgba(161, 132, 229, 0.45);
-          background: #FFFFFF;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-
-        .pin-slot.filled {
-          border-color: #A184E5;
-          background: #C2D039;
-        }
-
-        .pin-slot.error {
-          border-color: #2E2546;
-          background: rgba(161, 132, 229, 0.3);
-        }
-
-        .code-error {
-          min-height: 20px;
-          font-size: 13px;
-          font-weight: 700;
-          color: #2E2546;
-          margin-bottom: 10px;
-        }
-
-        .keypad {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 8px;
-          max-width: 260px;
-          margin: 0 auto;
-        }
-
-        .key-btn {
-          height: 48px;
-          border-radius: 12px;
-          border: 1.5px solid rgba(161, 132, 229, 0.35);
-          background: #FFFFFF;
-          cursor: pointer;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          transition: transform 0.12s ease, background-color 0.15s ease;
-        }
-
-        .key-btn:hover {
-          background: #C2D039;
-        }
-
-        .key-btn:active {
-          transform: scale(0.97);
-        }
-
-        .key-digit {
-          font-size: 17px;
-          font-weight: 800;
-          color: #2E2546;
-        }
-
-        .key-action {
-          font-size: 13px;
-          font-weight: 700;
-          color: #2E2546;
-        }
-
-        .key-action.ok {
-          background: #A184E5;
-          color: #F5F4E3;
-          border-color: #A184E5;
-        }
-
-        .key-action.ok:hover {
-          background: #8E6FD8;
-        }
       `}</style>
     </>
   );
@@ -1506,7 +1192,6 @@ export default function App() {
   const [user, setUser] = useState(null);
   const [authMode, setAuthMode] = useState('login');
   const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
   const [authError, setAuthError] = useState('');
   const [loadingAuth, setLoadingAuth] = useState(false);
 
@@ -1755,12 +1440,7 @@ export default function App() {
   const handleAuthSubmit = async (e) => {
     e.preventDefault();
     setAuthError('');
-    const cleanUsername = username.trim();
-    const cleanPassword = password.trim();
-    if (!cleanUsername || !cleanPassword) {
-      setAuthError('Введіть логін та пароль.');
-      return;
-    }
+    const cleanUsername = username.trim() || 'student_01';
     setLoadingAuth(true);
     try {
       if (authMode === 'register') {
@@ -1776,7 +1456,7 @@ export default function App() {
         }
         const { data: created, error: insertErr } = await supabase
           .from('profiles')
-          .insert([{ username: cleanUsername, password: cleanPassword, learned_ids: [], mastered_ids: [], notes: {} }])
+          .insert([{ username: cleanUsername, learned_ids: [], mastered_ids: [], notes: {} }])
           .select()
           .single();
         if (insertErr) throw insertErr;
@@ -1790,11 +1470,23 @@ export default function App() {
           .from('profiles')
           .select('*')
           .eq('username', cleanUsername)
-          .eq('password', cleanPassword)
           .maybeSingle();
         if (loginErr) throw loginErr;
         if (!found) {
-          setAuthError('Невірний логін або пароль.');
+          const localUser = {
+            id: `local_${cleanUsername.toLowerCase()}`,
+            username: cleanUsername,
+            localOnly: true,
+            learned_ids: progress.learnedIds,
+            mastered_ids: progress.masteredIds,
+            explored_simple_ids: progress.exploredSimpleIds,
+            checked_ids: progress.checkedIds,
+            game_score: progress.gameScore,
+            notes: progress.notes,
+          };
+          setUser(localUser);
+          syncProfileFields(localUser);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(localUser));
           setLoadingAuth(false);
           return;
         }
@@ -1823,7 +1515,6 @@ export default function App() {
       const localUser = {
         id: `local_${cleanUsername.toLowerCase()}`,
         username: cleanUsername,
-        password: cleanPassword,
         localOnly: true,
         learned_ids: progress.learnedIds,
         mastered_ids: progress.masteredIds,
@@ -2115,16 +1806,6 @@ export default function App() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="student_01"
-                className="w-full rounded-2xl border border-[#A184E5]/40 bg-white px-3.5 py-2.5 text-sm text-[#2E2546] focus:outline-none focus:ring-2 focus:ring-[#A184E5]"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-[#2E2546] mb-1">Пароль</label>
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
                 className="w-full rounded-2xl border border-[#A184E5]/40 bg-white px-3.5 py-2.5 text-sm text-[#2E2546] focus:outline-none focus:ring-2 focus:ring-[#A184E5]"
               />
             </div>
